@@ -1,6 +1,6 @@
 {
   "strategy": "dual_momentum_126_ampliado",
-  "round": 1,
+  "round": 2,
   "source": {
     "url": "https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md",
     "published": "2026-12-05",
