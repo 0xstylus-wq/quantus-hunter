@@ -95,8 +95,14 @@ def validate(plan):
         rule=p['rule']
         if set(rule)!=set(base) or rule==base or rule['kind']!=base['kind']:
             raise ValueError('La variante debe modificar parámetros de la regla registrada')
-        if any(type(v)!=int or v<1 for k,v in rule.items() if k!='kind'):
-            raise ValueError('Parámetros enteros positivos requeridos')
+        # La familia willr lleva bb_kind (string) y trend (bool) además de enteros; el resto
+        # de familias exige sólo parámetros enteros positivos.
+        allowed_nonint = {'bb_kind','trend'} if rule['kind']=='willr' else set()
+        for k,v in rule.items():
+            if k=='kind': continue
+            if k in allowed_nonint: continue
+            if type(v)!=int or v<1:
+                raise ValueError('Parámetros enteros positivos requeridos')
         if rule['kind']=='cross' and rule['fast']>=rule['slow']:
             raise ValueError('El cruce requiere fast < slow')
         if rule.get('top',1)>len(syms):
@@ -118,6 +124,67 @@ def load_bars(snapshot, strategy, syms):
         first_common = max(rows[0]['date'] for rows in data.values())
         data = {s:[r for r in rows if r['date']>=first_common] for s,rows in data.items()}
     return data
+
+
+def willr_book(data, rule, start=None, end=None, rates=None, fee=.0005):
+    """Libro diario causal para Williams %R auténtico (señal al cierre, ejecución open siguiente).
+
+    Esta envoltura existe porque la regla de reversión está implementada en bb_extra2 y no en
+    lab.portfolio.simulate. Mantiene el mismo modelo autofinanciado que los demás pilotos:
+    señal con cierre i, orden pendiente para la apertura i+1, fees sobre noción operada y
+    mark-to-market diario. La historia previa a `start` se acumula como warm-up de indicadores;
+    el libro arranca plano en 1.0 en la primera rueda evaluada (igual que lab.portfolio.simulate),
+    por lo que una señal previa a la ventana no genera órdenes dentro de ella.
+    """
+    from bb_extra2 import make_fns as make_bb_fns
+
+    if rule.get('kind') != 'willr' or set(data) != {'QQQ'}:
+        raise ValueError('La variante Williams está registrada sólo para QQQ')
+    rows = data['QQQ']
+    buy, exit_fn = make_bb_fns(rule)(rows)
+    book=[]; cash=1.0; shares=0.; pending=None; decision_date=None
+    prev_equity=None; prev_close=None
+    for i,row in enumerate(rows):
+        d=row['date']
+        if end and d>end: break
+        trading = not start or d>=start
+        # Ejecutar la orden decidida en el cierre anterior a la apertura de esta rueda.
+        orders=[]; costs=0.
+        if pending is not None and trading:
+            target=pending
+            # Resolver sobre patrimonio post-comisión, igual que lab.portfolio.simulate.
+            equity=cash+shares*row['o']
+            for _ in range(10):
+                notionals={ 'QQQ':target*equity-shares*row['o'] } if target else {'QQQ':-shares*row['o']}
+                equity=cash+shares*row['o']-fee*sum(abs(v) for v in notionals.values())
+            amount=notionals['QQQ']
+            if abs(amount)>=1e-12:
+                px=row['o']; qty=amount/px; cost=abs(amount)*fee
+                orders.append(dict(signal=decision_date,symbol='QQQ',quantity=qty,price=px,fee=cost))
+                shares += qty; cash -= amount+cost; costs += cost
+        pending=None
+        # Atribución overnight/intraday igual que lab.portfolio.simulate (sin tasas ni financing).
+        gap = {'QQQ':shares*(row['o']-prev_close)} if prev_close is not None else {}
+        intra = {'QQQ':shares*(row['c']-row['o'])}
+        equity=cash+shares*row['c']
+        if trading:
+            ret=(equity/prev_equity-1) if prev_equity else 0.
+            book.append(dict(date=d,cash=cash,positions={'QQQ':shares} if abs(shares)>1e-12 else {},
+                             fills=orders,equity=equity,ret=ret,exposure=(equity-cash)/equity,
+                             overnight=gap,intraday=intra,interest=0.,
+                             drawdown=None,costs=costs,financing=0.))
+        # Señal con el cierre de la rueda; se ejecuta en la apertura siguiente. La máquina de
+        # estados replica run_bb_kind: comprar sólo estando planos y vender sólo estando invertidos.
+        # Sólo se registran señales dentro de la ventana evaluada (warm-up = indicadores, no posiciones).
+        if trading and i>=30:
+            if shares<=1e-12 and buy(i): pending=1.0; decision_date=d
+            elif shares>1e-12 and exit_fn(i,[r['c'] for r in rows[:i+1]]): pending=0.0; decision_date=d
+        prev_equity=equity; prev_close=row['c']
+    # Recalcular drawdown sobre la curva del libro.
+    peak=1.0
+    for row in book:
+        peak=max(peak,row['equity']); row['drawdown']=1-row['equity']/peak
+    return book
 
 
 def execute(plan,snapshot,archive,out):
@@ -144,6 +211,8 @@ def execute(plan,snapshot,archive,out):
         with (snapshot/'DFF.csv').open() as src:
             rates={r['observation_date']:float(r['DFF'])/100 for r in csv.DictReader(src) if r['DFF'] not in ('.','')}
         def book(rule,start,end):
+            if rule.get('kind')=='willr':
+                return willr_book(data,rule,start,end,rates,fee=.0005)
             return simulate(data,rule,start,end,rates,fee=.0005,spread=manifest['borrow_spread_bps']/10000)
         # Reproduce the original over the historical publication horizon before testing variants.
         replication=book(base,plan['reference']['start'],plan['reference']['end'])
@@ -199,11 +268,15 @@ def execute(plan,snapshot,archive,out):
 
 def report(folder,plan,r):
     p=r['replication']
+    willr = plan['strategy']=='willr5_90_exit_sma5'
+    cash_note = ('El libro NO remunera efectivo a DFF (convención del torneo u10 para mantener '
+                 'comparabilidad con el motor corregido); la caja rende cero.' if willr else
+                 'El libro remunera efectivo a DFF previo y cobra DFF + 100 pb sobre deuda. '
+                 'Las cifras publicadas pueden usar otra ejecución, otra curva de riesgo o efectivo sin remunerar.')
     lines=[f"# Investigación de {plan['strategy']}",'',f"Snapshot y reglas en spec.json. Ronda {plan['round']}.",
            '',f"Réplica original: CAGR {p['cagr']:.2%}, caída {p['dd']:.2%}. Diferencias frente a publicación: " +
            (f"{100*r['delta_cagr']:+.2f} y {100*r['delta_dd']:+.2f} puntos, respectivamente." if r['delta_cagr'] is not None else "universos diferentes."),
-           '', 'El libro remunera efectivo a DFF previo y cobra DFF + 100 pb sobre deuda. '
-           'Las cifras publicadas pueden usar otra ejecución, otra curva de riesgo o efectivo sin remunerar.',
+           '', cash_note,
            '', '| Ventana | Cartera | CAGR neto | Caída máxima | Fills |','|---|---|---:|---:|---:|']
     if plan['strategy']=='dual_momentum_126_ampliado':
         lines[4] = (f"Extensión a diez ETFs: CAGR {p['cagr']:.2%}, caída {p['dd']:.2%}. "

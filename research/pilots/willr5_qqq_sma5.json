@@ -1,0 +1,40 @@
+{
+  "strategy": "willr5_90_exit_sma5",
+  "round": 3,
+  "source": {
+    "url": "https://github.com/0xstylus-wq/quantus-hunter/blob/c4b0e57/RANKING_U10_DESDE_2020.md",
+    "published": "2026-12-05",
+    "captured": "2026-12-05",
+    "sha256": "2fe2e6880b950ea0abe7d7fb9f589d797160cf3f2db02970fa68b9ea4a7e5c4b",
+    "excerpt": "Williams %R(5) auténtico sobre QQQ: comprar cuando %R >= 90; salir al cierre por encima de SMA5. Ficha congelada antes de observación prospectiva."
+  },
+  "reference": {
+    "start": "2020-01-02",
+    "end": "2026-12-04",
+    "cagr": 0.0564,
+    "dd": 0.1826,
+    "scope": "QQQ; Williams %R(5) real, no proxy lowest_close"
+  },
+  "train_start": "2000-01-03",
+  "variants": [
+    {
+      "hypothesis": "Ampliar Williams %R de 5 a 14 ruedas reduce el whipsaw y conserva la reversión con menor rotación en QQQ.",
+      "prediction": "lower_turnover",
+      "rule": {
+        "kind": "willr",
+        "bb_kind": "willr",
+        "willr_n": 14,
+        "buy_above": 90,
+        "exit_sma": 5,
+        "trend": false
+      }
+    }
+  ],
+  "windows": [
+    {
+      "train_end": "2019-12-31",
+      "start": "2020-01-02",
+      "end": "2026-12-04"
+    }
+  ]
+}

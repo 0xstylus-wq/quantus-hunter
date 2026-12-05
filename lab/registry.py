@@ -11,6 +11,8 @@ PILOTS = {
     'gc10x200_spy_deathcross': ('tendencia',['SPY'],dict(kind='cross',fast=10,slow=200,confirm=1)),
     'dual_momentum_126': ('rotación',US,dict(kind='momentum',lookback=126,skip=21,every=21,top=1)),
     'dual_momentum_126_ampliado': ('rotación',list(UNIVERSE),dict(kind='momentum',lookback=126,skip=21,every=21,top=1)),
+    # Williams %R auténtico (bb_extra2.willr_n) sobre QQQ; la ficha publicada era un proxy lowest_close.
+    'willr5_90_exit_sma5': ('reversión',['QQQ'],dict(kind='willr',bb_kind='willr',willr_n=5,buy_above=90,exit_sma=5,trend=False)),
 }
 
 
