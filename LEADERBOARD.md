@@ -1,6 +1,8 @@
 # Caza de estrategias — Leaderboard v6 (2026-12-04, mining exhaustivo 188k specs cerrado)
 
 > **Resultados históricos.** Las cifras publicadas preceden a la corrección del motor y del proceso de selección. Requieren un nuevo cálculo antes de usarse para clasificar estrategias.
+>
+> **Re-cálculo ejecutado 2026-12-05** con el motor corregido y datos canónicos versionados: ver [REEVALUACION_2026-12-05.md](REEVALUACION_2026-12-05.md). Resumen: 9/10 veredictos WF sobreviven (con dd MTM mayores), `dip_2down_nosl_all4` pasa a DEGRADADA, las 126 supervivientes caen de Calmar ≤23.9 a ≤0.242 y el gc10x200 "reina" colapsa (artefacto de look-ahead). Las cifras de abajo NO fueron actualizadas: son histórico.
 
 
 Pipeline: descubrimiento web -> specs declarativas -> engine.py (fuente unica del loop, gap-through) -> auditoria flags -> stress de costos top-15 (FIX tp_sl/max_hold_days: paridad s=0 diff 0.00) -> walk-forward post-fix -> **mining exhaustivo 188.672 specs** (ver MINING_EXHAUSTIVO.md + SINTESIS_FINAL_MINING.md).

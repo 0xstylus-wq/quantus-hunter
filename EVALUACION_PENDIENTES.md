@@ -1,6 +1,8 @@
 # Evaluación de Pendientes — Estrategias 1 y 2 + Queue completo (2026-12-05)
 
 > **Resultados históricos.** Las cifras publicadas preceden a la corrección del motor y del proceso de selección. Requieren un nuevo cálculo antes de usarse para clasificar estrategias.
+>
+> **Re-cálculo ejecutado 2026-12-05**: ver [REEVALUACION_2026-12-05.md](REEVALUACION_2026-12-05.md). dual_momentum lb=126 y vol_target se reproducen (meseta exacta en VT; DM W2 sigue batiendo al B&H eq-peso en CAGR+dd), pero bajo el criterio congelado del método lab las 9 comparaciones quedaron inconclusas → la convicción "ALTA" de este documento degrada a "prometedora, no probada prospectivamente". gc10x200 (Calmar 4.08) colapsó a ~0.46: era look-ahead. Las cifras de abajo NO fueron actualizadas: son histórico.
 
 
 ## Resumen ejecutivo
