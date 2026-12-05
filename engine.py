@@ -210,9 +210,13 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
                         exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
                     if ex['kind']=='below_sma' and j>e and ind['sma_x'][j-1] is not None and closes[j-1] < ind['sma_x'][j-1]:
                         exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
-                    if ex['kind']=='death_cross' and j>e and None not in (ind.get('sma_fast',[None]*n)[j], ind.get('sma_slow',[None]*n)[j], ind.get('sma_fast',[None]*n)[j-1], ind.get('sma_slow',[None]*n)[j-1]):
-                        # salida cuando la rapida vuelve a quedar bajo la lenta (espejo del setup golden_cross)
-                        if ind['sma_fast'][j] <= ind['sma_slow'][j] and ind['sma_fast'][j-1] > ind['sma_slow'][j-1]:
+                    if ex['kind']=='death_cross' and j>e and None not in (ind.get('sma_fast',[None]*n)[j-1], ind.get('sma_slow',[None]*n)[j-1], ind.get('sma_fast',[None]*n)[j-2], ind.get('sma_slow',[None]*n)[j-2]):
+                        # FIX lookahead 2026-12-05 (auditoria P0-5): el cruce se detecta con los
+                        # cierres de j-1 y j-2 (datos disponibles ANTES del open de j) y se ejecuta
+                        # al open de j. Antes se usaba sma[j] (cierre de la vela de ejecución), lo
+                        # que era imposible en vivo: +135pp ficticios en golden_cross 20x100 SPY.
+                        # Mismo patron que above_sma/below_sma (lineas superiores), que ya era correcto.
+                        if ind['sma_fast'][j-1] <= ind['sma_slow'][j-1] and ind['sma_fast'][j-2] > ind['sma_slow'][j-2]:
                             exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
                     if ex['kind']=='max_hold' and j >= e + ex.get('days', 999):
                         exit_px, exit_i, reason = closes[j], j, 'TIME'; break
@@ -236,6 +240,50 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
     return per, marked
 
 
+def _mtm_drawdown(rows, trades):
+    """Drawdown max sobre la curva de equity MARK-TO-MARKET diaria (FIX auditoria P0-1 2026-12-05).
+
+    Antes el dd se medía solo en las fronteras de trade (eq *= retorno al cerrar), lo que ocultaba
+    por completo las caídas intra-trade: una posición que baja -60% y luego recupera a +8% mostraba
+    dd~0.3%. Eso hacía que las 126 supervivientes del mining reportaran Calmar 93-527 (imposibles).
+
+    Reconstrucción: los trades del engine son secuenciales y no solapan (i avanza a exit_i+1 tras
+    cada salida), así que para cada día se puede saber (a) el realized acumulado de los trades ya
+    cerrados y (b) si hay posición abierta marcándola a cierre. equity_dia = realized_prev * ratio_dia.
+    """
+    if not trades:
+        return 0.0, 1.0
+    n = len(rows)
+    # prefijo de retornos por trade: pre[k] = producto de px_out/px_in de los trades 0..k-1
+    pre = [1.0] * (len(trades) + 1)
+    for k, t in enumerate(trades):
+        pre[k + 1] = pre[k] * (t['px_out'] / t['px_in'])
+    # mapa día -> (indice_del_trade_activo, close/px_in); None si en efectivo
+    active = [None] * n
+    for ti, t in enumerate(trades):
+        i0, i1, px_in = t['entry_i'], t['exit_i'], t['px_in']
+        # posición abierta desde la entrada hasta el día previo a la salida (se marca a cierre)
+        for j in range(i0, min(i1, n)):
+            active[j] = (ti, rows[j]['c'] / px_in)
+    eq = 1.0
+    peak = 1.0
+    dd = 0.0
+    for j in range(n):
+        a = active[j]
+        if a is None:
+            # en efectivo: equity = realized de todos los trades cerrados hasta este día
+            # (los trades que ya terminaron antes de j)
+            done = sum(1 for t in trades if t['exit_i'] < j)
+            eq_j = pre[done]
+        else:
+            ti, ratio = a
+            eq_j = pre[ti] * ratio   # realized previo * valor actual de la posición abierta
+        peak = max(peak, eq_j)
+        if peak > 0:
+            dd = max(dd, (peak - eq_j) / peak * 100)
+    return dd, eq
+
+
 def run_strategy(strat, data, commission=COMMISSION):
     """data: {sym: rows}. Corre la estrategia en cada simbolo y agrega por simbolo.
     Wrapper sobre run_trades_detailed (unica fuente del loop)."""
@@ -245,14 +293,17 @@ def run_strategy(strat, data, commission=COMMISSION):
         rows = data[sym]
         closes = [r['c'] for r in rows]
         wins = [t for t in trades if t['gross'] > 0]
-        eq_g = eq_n = peak = 1.0; dd = 0.0
+        eq_g = eq_n = peak = 1.0; dd_exit_only = 0.0
         for t in trades:
             eq_g *= (1+t['gross']/100); eq_n *= (1+t['net']/100)
-            peak = max(peak, eq_n); dd = max(dd, (peak-eq_n)/peak*100)
+            peak = max(peak, eq_n); dd_exit_only = max(dd_exit_only, (peak-eq_n)/peak*100)
+        # FIX P0-1: dd real mark-to-market diario (el anterior solo medía en fronteras de trade)
+        dd_mtm, _ = _mtm_drawdown(rows, trades)
         bh = (closes[-1]/max(closes[30],1)-1)*100  # desde ~2005 o primer dato usable
         per_sym[sym] = dict(n=len(trades),
                             wr=100.0*len(wins)/len(trades) if trades else None,
-                            ret_gross=(eq_g-1)*100, ret_net=(eq_n-1)*100, dd=dd, bh=bh,
+                            ret_gross=(eq_g-1)*100, ret_net=(eq_n-1)*100, dd=dd_mtm, bh=bh,
+                            dd_exit_only=round(dd_exit_only, 2),
                             avg=sum(t['gross'] for t in trades)/len(trades) if trades else 0.0,
                             open_pos=any(t['reason']=='OPEN' for t in trades))
     return per_sym

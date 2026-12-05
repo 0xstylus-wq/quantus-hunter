@@ -196,9 +196,11 @@ def run_strategy_slip(strat, data, commission=0.0, slip_s=0.0):
                         exit_px, exit_i, reason = r["o"], j, "EXIT"; break
                     if ex["kind"] == "below_sma" and j > e and ind["sma_x"][j - 1] is not None and closes[j - 1] < ind["sma_x"][j - 1]:
                         exit_px, exit_i, reason = r["o"], j, "EXIT"; break
-                    if ex["kind"] == "death_cross" and j > e and None not in (ind.get("sma_fast", [None]*n)[j], ind.get("sma_slow", [None]*n)[j]):
-                        # FIX paridad engine 2026-12-04: salida espejo del setup golden_cross
-                        if ind["sma_fast"][j] <= ind["sma_slow"][j] and ind["sma_fast"][j - 1] > ind["sma_slow"][j - 1]:
+                    if ex["kind"] == "death_cross" and j > e and None not in (ind.get("sma_fast", [None]*n)[j - 1], ind.get("sma_slow", [None]*n)[j - 1], ind.get("sma_fast", [None]*n)[j - 2], ind.get("sma_slow", [None]*n)[j - 2]):
+                        # FIX lookahead 2026-12-05 (auditoria P0-5): parity con engine.py — el cruce
+                        # se detecta con cierres de j-1/j-2 y se ejecuta al open de j. Antes usaba
+                        # sma[j] (cierre de la vela de ejecución) = look-ahead imposible en vivo.
+                        if ind["sma_fast"][j - 1] <= ind["sma_slow"][j - 1] and ind["sma_fast"][j - 2] > ind["sma_slow"][j - 2]:
                             exit_px, exit_i, reason = r["o"], j, "EXIT"; break
                     if ex["kind"] == "max_hold" and j >= e + ex["days"]:
                         exit_px, exit_i, reason = closes[j], j, "TIME"; break

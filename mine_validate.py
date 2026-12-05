@@ -84,12 +84,27 @@ def main():
 
     import engine
     data = engine.load_universe()
-    specs_by_name = {sp["name"]: sp for sp in json.load(open(os.path.join(BASE, "cache", "mine_specs.json")))}
+    # FIX auditoria P0-6 2026-12-05: el join por NOMBRE era ambiguo — hay solo 5.400 nombres
+    # unicos para 188.672 specs, y en un dict las claves duplicadas dejan la ULTIMA insertada.
+    # Verificado: 100/100 supervivientes tienen nombre ambiguo; el walk-forward y el stress de
+    # costes se ejecutaban sobre specs DISTINTAS a las que sobrevivieron (8/10 incorrectas).
+    # mine_filter.py ya joineaba por firma md5; este modulo nunca recibio el fix.
+    import hashlib
+    def _firma(sp):
+        return hashlib.md5(json.dumps({k: sp[k] for k in ("universe", "filter", "setup", "exit", "sl", "side")},
+                                      sort_keys=True).encode()).hexdigest()[:12]
+    specs_by_firma = {}
+    for sp in json.load(open(os.path.join(BASE, "cache", "mine_specs.json"))):
+        specs_by_firma[_firma(sp)] = sp
 
     validated = []
+    sin_spec = 0
     for i, r in enumerate(supervivientes):
-        spec = specs_by_name.get(r["name"])
-        if not spec: continue
+        spec = specs_by_firma.get(r.get("firma")) if r.get("firma") else None
+        if not spec:
+            # fallback explicito y RUIDOSO: si falta la firma, no adivinar por nombre (era el bug)
+            sin_spec += 1
+            continue
         wf = walkforward(spec, data)
         verdict = wf_verdict(wf)
         cs = cost_stress(spec, data)
@@ -105,6 +120,8 @@ def main():
     from collections import Counter
     vc = Counter(v["wf_verdict"] for v in validated)
     print(f"\nveredictos walk-forward: {dict(vc)}")
+    if sin_spec:
+        print(f"AVISO: {sin_spec} supervivientes sin spec reconstruible por firma (NO se validaron)")
 
     estables = [v for v in validated if v["wf_verdict"] == "ESTABLE"]
     print(f"ESTABLES post-validacion profunda: {len(estables)}")
