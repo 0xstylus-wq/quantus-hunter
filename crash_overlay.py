@@ -33,7 +33,7 @@ sys.path.insert(0, str(BASE))
 
 import engine
 import ranking_u10 as R
-from lab.diagnose import excess_interval
+from lab.diagnose import excess_interval, calmar_interval
 from lab.market import verify as verify_snapshot
 
 UNIVERSE10 = R.UNIVERSE10
@@ -117,13 +117,29 @@ def apply_overlay(port, overlay):
 
 
 def bootstrap_paired(base_port, over_port):
+    """Bootstrap pareado de CAGR (exceso) y de Calmar/dd (exceso + reducción de dd).
+
+    A = overlay, B = base. calmar_significativo=True significa que el overlay mejora el Calmar;
+    dd_reduction_significativo=True significa que el overlay reduce el drawdown de forma medible.
+    """
     rows_b = [dict(date=d, ret=r) for d, r in zip(base_port['dates'], base_port['rets'])]
     rows_o = [dict(date=d, ret=r) for d, r in zip(over_port['dates'], over_port['rets'])]
+    out = {}
     try:
         lo, hi = excess_interval(rows_o, rows_b, draws=DRAWS, block=BLOCK)
-        return dict(ci=[round(lo,4), round(hi,4)], significativo=bool(lo > 0))
+        out['cagr_ci'] = [round(lo,4), round(hi,4)]
+        out['cagr_significativo'] = bool(lo > 0)
     except ValueError as e:
-        return dict(error=str(e))
+        out['cagr_error'] = str(e)
+    try:
+        cm = calmar_interval(rows_o, rows_b, draws=DRAWS, block=BLOCK)
+        out['calmar_ci'] = [round(x,4) for x in cm['calmar_ci']]
+        out['calmar_significativo'] = cm['calmar_significativo']
+        out['dd_reduction_ci'] = [round(x,4) for x in cm['dd_reduction_ci']]
+        out['dd_reduction_significativo'] = cm['dd_reduction_significativo']
+    except ValueError as e:
+        out['calmar_error'] = str(e)
+    return out
 
 
 def resolve_port(row, data):
@@ -198,9 +214,12 @@ def main():
         print(f"\n{name} [{v.get('tipo')}]")
         print(f"  base   : CAGR {mb['cagr']}% dd {mb['dd']}% Calmar {mb['calmar']} Sharpe {mb['sharpe']}")
         print(f"  overlay: CAGR {mo['cagr']}% dd {mo['dd']}% Calmar {mo['calmar']} Sharpe {mo['sharpe']}")
-        ci = bs.get('ci')
-        cis = f"[{ci[0]*100:+.1f}, {ci[1]*100:+.1f}] pp" if ci else bs.get('error')
-        print(f"  bootstrap overlay-base: {cis} sig={bs.get('significativo')}")
+        cci = bs.get('cagr_ci'); cdis = f"[{cci[0]*100:+.1f}, {cci[1]*100:+.1f}] pp" if cci else bs.get('cagr_error')
+        print(f"  bootstrap CAGR excess (over-base): {cdis} sig={bs.get('cagr_significativo')}")
+        kci = bs.get('calmar_ci'); dci = bs.get('dd_reduction_ci')
+        if kci:
+            print(f"  bootstrap Calmar excess (over-base): [{kci[0]:+.3f}, {kci[1]:+.3f}] sig={bs.get('calmar_significativo')}")
+            print(f"  bootstrap dd reduction (base-over): [{dci[0]*100:+.2f}, {dci[1]*100:+.2f}] pp sig={bs.get('dd_reduction_significativo')}")
 
     mp = R.curve_metrics(passive['eq'], passive['rets'])
     mpo = R.curve_metrics(passive_over['eq'], passive_over['rets'])
@@ -208,6 +227,10 @@ def main():
     print(f"\npasivo u10 (referencia)")
     print(f"  base   : CAGR {mp['cagr']}% dd {mp['dd']}% Calmar {mp['calmar']}")
     print(f"  overlay: CAGR {mpo['cagr']}% dd {mpo['dd']}% Calmar {mpo['calmar']}")
+    kci = bp.get('calmar_ci'); dci = bp.get('dd_reduction_ci')
+    if kci:
+        print(f"  bootstrap Calmar excess (over-base): [{kci[0]:+.3f}, {kci[1]:+.3f}] sig={bp.get('calmar_significativo')}")
+        print(f"  bootstrap dd reduction (base-over): [{dci[0]*100:+.2f}, {dci[1]*100:+.2f}] pp sig={bp.get('dd_reduction_significativo')}")
 
     out = BASE/'cache/crash_overlay_2026-12-05.json'
     out.write_text(json.dumps(dict(

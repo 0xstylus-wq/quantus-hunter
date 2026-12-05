@@ -61,3 +61,94 @@ def excess_interval(book, passive, draws=1000, block=21):
         dist.append(math.exp(252*sums[0]/n)-math.exp(252*sums[1]/n))
     dist.sort()
     return [dist[int(.025*draws)],dist[int(.975*draws)]]
+
+
+def _path_metrics(rets, block_years=252.):
+    """CAGR anualizado y dd MTM de una curva reconstruida a partir de retornos diarios.
+
+    La curva se normaliza a 1.0 inicial; el dd es mark-to-market al cierre sobre el pico vigente.
+    Devuelve (cagr, dd) o (None, None) si la curva es inválida.
+    """
+    n = len(rets)
+    if n < 2:
+        return None, None
+    eq = 1.0
+    peak = 1.0
+    dd = 0.0
+    for r in rets:
+        eq *= (1.0 + r)
+        if eq <= 0:
+            return None, None
+        if eq > peak:
+            peak = eq
+        d = 1.0 - eq/peak
+        if d > dd:
+            dd = d
+    years = n/block_years
+    if years <= 0 or eq <= 0:
+        return None, None
+    cagr = eq**(1.0/years) - 1.0
+    return cagr, dd
+
+
+def calmar_interval(book_a, book_b, draws=1000, block=21):
+    """IC pareado de bloques del EXCESO de Calmar (A − B) y del exceso de reducción de dd (B − A).
+
+    Diseño preregistrado para probar si un overlay mejora el Calmar de una estrategia base:
+      * Moving-block PAREADO: se remuestrean los MISMOS bloques de `block` sesiones para ambas
+        series, preservando la correlación cross-series (alta cuando overlay ≈ base).
+      * Para cada draw se RECONSTRUYE la curva de equity completa a partir de los retornos
+        remuestreados y se recalculan CAGR y dd MTM de cada curva. Esto respeta la dependencia
+        de trayectoria del drawdown (a diferencia de promediar dd por bloques).
+      * Se reportan dos intervalos:
+          - calmar_excess = Calmar(A) − Calmar(B): positivo significa que A tiene mejor Calmar.
+          - dd_reduction  = dd(B) − dd(A):     positivo significa que A reduce el drawdown.
+    book_a y book_b son listas de filas con 'ret' (y opcionalmente 'date'); deben tener las
+    mismas sesiones en el mismo orden. Semilla fija 97531, igual que excess_interval.
+
+    Limitación honesta: el dd remuestreado puede subestimar drawdowns extremos si un bloque
+    contiene toda la caída; el block=21 mitiga esto al preservar estructura de corto plazo, pero
+    no es una garantía. Úsese como diagnóstico complementario, no como prueba única.
+    """
+    if [r['date'] for r in book_a] != [r['date'] for r in book_b]:
+        raise ValueError('El bootstrap requiere las mismas sesiones')
+    n = len(book_a)
+    if n < 2*block:
+        raise ValueError('Ventana insuficiente para el bootstrap')
+    rets_a = [r['ret'] for r in book_a]
+    rets_b = [r['ret'] for r in book_b]
+    rng = random.Random(97531)
+    calmar_excess, dd_reduction = [], []
+    for _ in range(draws):
+        # Remuestrear los mismos bloques para ambas series (pareado).
+        idx_a, idx_b = [], []
+        for offset in range(0, n, block):
+            length = min(block, n-offset)
+            j = rng.randrange(n-length+1)
+            idx_a.extend(range(j, j+length))
+            idx_b.extend(range(j, j+length))  # mismos índices -> pareado
+        ra = [rets_a[i] for i in idx_a]
+        rb = [rets_b[i] for i in idx_b]
+        ca, dda = _path_metrics(ra)
+        cb, ddb = _path_metrics(rb)
+        if ca is None or cb is None:
+            continue
+        # Calmar con dd protegido contra cero. Si una curva no tiene drawdown (dda~0), su Calmar
+        # es infinito en teoría; para que el exceso sea finito y interpretable se usa un piso de
+        # dd de 1e-4 (≈1 pb), convención declarada. Esto evita inf-inf=nan cuando ambas curvas
+        # son planas y preserva el orden cuando sólo una tiene drawdown real.
+        DD_FLOOR = 1e-4
+        cal_a = ca/max(dda, DD_FLOOR)
+        cal_b = cb/max(ddb, DD_FLOOR)
+        calmar_excess.append(cal_a - cal_b)
+        dd_reduction.append(ddb - dda)
+    if not calmar_excess:
+        raise ValueError('Ningún draw válido en el bootstrap')
+    calmar_excess.sort(); dd_reduction.sort()
+    m = len(calmar_excess)
+    return dict(
+        calmar_ci=[calmar_excess[int(.025*m)], calmar_excess[int(.975*m)]],
+        calmar_significativo=bool(calmar_excess[int(.025*m)] > 0),
+        dd_reduction_ci=[dd_reduction[int(.025*m)], dd_reduction[int(.975*m)]],
+        dd_reduction_significativo=bool(dd_reduction[int(.025*m)] > 0),
+        draws=m)
