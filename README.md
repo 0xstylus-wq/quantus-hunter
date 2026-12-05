@@ -5,6 +5,10 @@
 
 Pipeline automatizado de caza, backtest y auditoría de estrategias de trading sobre ETFs US (SPY/QQQ/DIA/IWM), con mining exhaustivo de ~189k especificaciones y validación estadística dura.
 
+## Ejecutar el laboratorio de Qwen
+
+El flujo versionado, los comandos y las convenciones de datos y riesgo están en [QWEN.md](QWEN.md).
+
 ## Qué hace
 
 1. **Descubrimiento** (`discover.py`): scrapea fuentes web (Reddit, arXiv, HN, YouTube, Substack) buscando estrategias, sin API keys.

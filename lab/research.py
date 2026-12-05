@@ -3,7 +3,6 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -104,10 +103,21 @@ def validate(plan):
             raise ValueError('top excede el universo')
         if not p['hypothesis'].strip() or p['prediction'] not in ('lower_turnover','lower_drawdown'):
             raise ValueError('Falta hipótesis o predicción medible')
+    if plan['reference']['end']<plan['reference']['start']:
+        raise ValueError('Horizonte de referencia inválido')
     for field in ('url','published','captured','excerpt'):
         if not plan['source'].get(field):
             raise ValueError(f'Fuente incompleta: {field}')
     return family,syms,base
+
+
+def load_bars(snapshot, strategy, syms):
+    data = {s:engine.load_csv(snapshot/f'{s}.csv') for s in syms}
+    if strategy == 'dual_momentum_126':
+        # The published original anchors the 21-session schedule to IWM inception.
+        first_common = max(rows[0]['date'] for rows in data.values())
+        data = {s:[r for r in rows if r['date']>=first_common] for s,rows in data.items()}
+    return data
 
 
 def execute(plan,snapshot,archive,out):
@@ -124,9 +134,13 @@ def execute(plan,snapshot,archive,out):
         family,syms,base=validate(plan)
         if max(w['end'] for w in plan['windows'])>min(manifest['symbols'][s]['end'] for s in syms):
             raise ValueError('Snapshot insuficiente para la ventana solicitada')
+        if plan['reference']['end']>manifest['through']:
+            raise ValueError('Faltan datos para replicar la publicación')
         reserve(db,family,plan['round'],plan['variants'])
         save(folder/'spec.json',identity)
-        data={s:engine.load_csv(snapshot/f'{s}.csv') for s in syms}
+        revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        save(folder/'revision.json',dict(checkout=revision,method=method,snapshot=snapshot.name))
+        data=load_bars(snapshot,plan['strategy'],syms)
         with (snapshot/'DFF.csv').open() as src:
             rates={r['observation_date']:float(r['DFF'])/100 for r in csv.DictReader(src) if r['DFF'] not in ('.','')}
         def book(rule,start,end):
@@ -137,6 +151,8 @@ def execute(plan,snapshot,archive,out):
         save(folder/'original.json.gz',replication,True)
         results=dict(replication=measured, published=plan['reference'], delta_cagr=measured['cagr']-plan['reference']['cagr'],
                      delta_dd=measured['dd']-plan['reference']['dd'],windows=[])
+        if plan['strategy']=='dual_momentum_126_ampliado':
+            results.update(delta_cagr=None,delta_dd=None)
         for w in plan['windows']:
             fits=[]
             for p in plan['variants']:
@@ -184,11 +200,14 @@ def execute(plan,snapshot,archive,out):
 def report(folder,plan,r):
     p=r['replication']
     lines=[f"# Investigación de {plan['strategy']}",'',f"Snapshot y reglas en spec.json. Ronda {plan['round']}.",
-           '',f"Réplica original: CAGR {p['cagr']:.2%}, caída {p['dd']:.2%}. Diferencias frente a publicación: "
-           f"{100*r['delta_cagr']:+.2f} y {100*r['delta_dd']:+.2f} puntos, respectivamente.",
+           '',f"Réplica original: CAGR {p['cagr']:.2%}, caída {p['dd']:.2%}. Diferencias frente a publicación: " +
+           (f"{100*r['delta_cagr']:+.2f} y {100*r['delta_dd']:+.2f} puntos, respectivamente." if r['delta_cagr'] is not None else "universos diferentes."),
            '', 'El libro remunera efectivo a DFF previo y cobra DFF + 100 pb sobre deuda. '
            'Las cifras publicadas pueden usar otra ejecución, otra curva de riesgo o efectivo sin remunerar.',
            '', '| Ventana | Cartera | CAGR neto | Caída máxima | Fills |','|---|---|---:|---:|---:|']
+    if plan['strategy']=='dual_momentum_126_ampliado':
+        lines[4] = (f"Extensión a diez ETFs: CAGR {p['cagr']:.2%}, caída {p['dd']:.2%}. "
+                    "La referencia publicada corresponde a cuatro ETFs. La comparación directa se entrega en el piloto dual_momentum_126.")
     for w in r['windows']:
         for name,m in w['scores'].items():
             lines.append(f"| {w['window']['start']} | {name} | {m['cagr']:.2%} | {m['dd']:.2%} | {m['fills']} |")
