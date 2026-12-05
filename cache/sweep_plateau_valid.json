@@ -1,0 +1,498 @@
+{
+ "validacion": [
+  {
+   "fam": "dip",
+   "name": "sma200_pullback_3down",
+   "status": "OK",
+   "bundle": {
+    "n": 820,
+    "net": 61.1
+   },
+   "recalc": {
+    "n": 820,
+    "net": 61.1
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "sma50_pullback_3down",
+   "status": "OK",
+   "bundle": {
+    "n": 167,
+    "net": 80.0
+   },
+   "recalc": {
+    "n": 167,
+    "net": 80.0
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_2down_above200",
+   "status": "OK",
+   "bundle": {
+    "n": 467,
+    "net": 128.0
+   },
+   "recalc": {
+    "n": 467,
+    "net": 128.0
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_4down_above200",
+   "status": "OK",
+   "bundle": {
+    "n": 82,
+    "net": 23.2
+   },
+   "recalc": {
+    "n": 82,
+    "net": 23.2
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_3down_hold5",
+   "status": "OK",
+   "bundle": {
+    "n": 197,
+    "net": 68.4
+   },
+   "recalc": {
+    "n": 197,
+    "net": 68.4
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_3down_tp4_sl2",
+   "status": "OK",
+   "bundle": {
+    "n": 151,
+    "net": 77.2
+   },
+   "recalc": {
+    "n": 151,
+    "net": 77.2
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_3down_nofilter",
+   "status": "OK",
+   "bundle": {
+    "n": 331,
+    "net": 140.4
+   },
+   "recalc": {
+    "n": 331,
+    "net": 140.4
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_3down_atr2sl",
+   "status": "OK",
+   "bundle": {
+    "n": 220,
+    "net": 44.8
+   },
+   "recalc": {
+    "n": 220,
+    "net": 44.8
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_2down_hold3",
+   "status": "OK",
+   "bundle": {
+    "n": 443,
+    "net": 2.7
+   },
+   "recalc": {
+    "n": 443,
+    "net": 2.7
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "dip_3down_exit_sma50",
+   "status": "OK",
+   "bundle": {
+    "n": 124,
+    "net": 48.3
+   },
+   "recalc": {
+    "n": 124,
+    "net": 48.3
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "sma100_pullback_3down",
+   "status": "OK",
+   "bundle": {
+    "n": 199,
+    "net": 100.4
+   },
+   "recalc": {
+    "n": 199,
+    "net": 100.4
+   }
+  },
+  {
+   "fam": "dip",
+   "name": "web:spec::dip_2down_nosl_all4",
+   "status": "OK",
+   "bundle": {
+    "n": 2532,
+    "net": 361.7
+   },
+   "recalc": {
+    "n": 2532,
+    "net": 361.7
+   }
+  },
+  {
+   "fam": "cruce",
+   "name": "golden_cross_200x50_in",
+   "status": "OK",
+   "bundle": {
+    "n": 64,
+    "net": 419.5
+   },
+   "recalc": {
+    "n": 64,
+    "net": 419.5
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "rsi2_below_10",
+   "status": "OK",
+   "bundle": {
+    "n": 194,
+    "net": 79.5
+   },
+   "recalc": {
+    "n": 194,
+    "net": 79.5
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "rsi2_below_5",
+   "status": "OK",
+   "bundle": {
+    "n": 100,
+    "net": 45.3
+   },
+   "recalc": {
+    "n": 100,
+    "net": 45.3
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "rsi2_below_10_x2",
+   "status": "OK",
+   "bundle": {
+    "n": 194,
+    "net": 206.0
+   },
+   "recalc": {
+    "n": 194,
+    "net": 206.0
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "rsi2_below_10_all4",
+   "status": "OK",
+   "bundle": {
+    "n": 808,
+    "net": 85.9
+   },
+   "recalc": {
+    "n": 808,
+    "net": 85.9
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "rsi2_below_10_volsl3x",
+   "status": "OK",
+   "bundle": {
+    "n": 215,
+    "net": 26.8
+   },
+   "recalc": {
+    "n": 215,
+    "net": 26.8
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "rsi2_all4_sl3_tp6",
+   "status": "OK",
+   "bundle": {
+    "n": 666,
+    "net": 182.7
+   },
+   "recalc": {
+    "n": 666,
+    "net": 182.7
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "rsi2_below_20_fastexit",
+   "status": "OK",
+   "bundle": {
+    "n": 221,
+    "net": 16.4
+   },
+   "recalc": {
+    "n": 221,
+    "net": 16.4
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "web:spec::QS RSI2-15 same-close hold1d",
+   "status": "OK",
+   "bundle": {
+    "n": 689,
+    "net": 48.6
+   },
+   "recalc": {
+    "n": 689,
+    "net": 48.6
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "web:spec::ReproQuant RSI2-10 SMA200 hold3d",
+   "status": "OK",
+   "bundle": {
+    "n": 201,
+    "net": 9.5
+   },
+   "recalc": {
+    "n": 201,
+    "net": 9.5
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "web:spec::rsi2_tp6_sl3_lvl20",
+   "status": "OK",
+   "bundle": {
+    "n": 1526,
+    "net": 220.8
+   },
+   "recalc": {
+    "n": 1526,
+    "net": 220.8
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "web:spec::rsi2_tp6_sl3_lvl15",
+   "status": "OK",
+   "bundle": {
+    "n": 1370,
+    "net": 150.8
+   },
+   "recalc": {
+    "n": 1370,
+    "net": 150.8
+   }
+  },
+  {
+   "fam": "rsi2",
+   "name": "web:spec::rsi2_lvl15_tp8_sl3_hold30",
+   "status": "OK",
+   "bundle": {
+    "n": 1182,
+    "net": 290.5
+   },
+   "recalc": {
+    "n": 1182,
+    "net": 290.5
+   }
+  },
+  {
+   "fam": "bollinger",
+   "name": "bb20_k2_trend",
+   "status": "OK",
+   "bundle": {
+    "n": 289,
+    "net": 62.6
+   },
+   "recalc": {
+    "n": 289,
+    "net": 62.6
+   }
+  },
+  {
+   "fam": "bollinger",
+   "name": "bb20_k15_trend",
+   "status": "OK",
+   "bundle": {
+    "n": 415,
+    "net": 103.1
+   },
+   "recalc": {
+    "n": 415,
+    "net": 103.1
+   }
+  },
+  {
+   "fam": "bollinger",
+   "name": "bb20_2_exit_mid",
+   "status": "OK",
+   "bundle": {
+    "n": 482,
+    "net": 84.2
+   },
+   "recalc": {
+    "n": 482,
+    "net": 84.2
+   }
+  },
+  {
+   "fam": "bollinger",
+   "name": "bb20_2_trend_exit_mid",
+   "status": "OK",
+   "bundle": {
+    "n": 305,
+    "net": 67.7
+   },
+   "recalc": {
+    "n": 305,
+    "net": 67.7
+   }
+  },
+  {
+   "fam": "bollinger",
+   "name": "bb20_2_trend_exit_upper",
+   "status": "OK",
+   "bundle": {
+    "n": 225,
+    "net": 407.6
+   },
+   "recalc": {
+    "n": 225,
+    "net": 407.6
+   }
+  },
+  {
+   "fam": "williams",
+   "name": "willr90_exit_sma10",
+   "status": "OK",
+   "bundle": {
+    "n": 477,
+    "net": 117.5
+   },
+   "recalc": {
+    "n": 477,
+    "net": 117.5
+   }
+  },
+  {
+   "fam": "williams",
+   "name": "willr5_90_exit_sma5",
+   "status": "OK",
+   "bundle": {
+    "n": 1400,
+    "net": 313.4
+   },
+   "recalc": {
+    "n": 1400,
+    "net": 313.4
+   }
+  },
+  {
+   "fam": "williams",
+   "name": "web:spec::WilliamsR5 QQQ low-close exit sma5",
+   "status": "OK",
+   "bundle": {
+    "n": 617,
+    "net": 709.7
+   },
+   "recalc": {
+    "n": 617,
+    "net": 709.7
+   }
+  },
+  {
+   "fam": "cutler",
+   "name": "web:spec::Cutler RSI3-10 QQQ exit sma5",
+   "status": "OK",
+   "bundle": {
+    "n": 448,
+    "net": 1149.2
+   },
+   "recalc": {
+    "n": 448,
+    "net": 1149.2
+   }
+  },
+  {
+   "fam": "cutler",
+   "name": "web:spec::cutler_qqq_sl2_tp6",
+   "status": "OK",
+   "bundle": {
+    "n": 419,
+    "net": 152.2
+   },
+   "recalc": {
+    "n": 419,
+    "net": 152.2
+   }
+  },
+  {
+   "fam": "cutler",
+   "name": "web:spec::cutler_qqq_sl3_tp8",
+   "status": "OK",
+   "bundle": {
+    "n": 354,
+    "net": 200.1
+   },
+   "recalc": {
+    "n": 354,
+    "net": 200.1
+   }
+  },
+  {
+   "fam": "cutler",
+   "name": "web:spec::cutler_all4_exitsma5",
+   "status": "OK",
+   "bundle": {
+    "n": 1747,
+    "net": 264.7
+   },
+   "recalc": {
+    "n": 1747,
+    "net": 264.7
+   }
+  },
+  {
+   "fam": "cutler",
+   "name": "web:spec::cutler_qqq_exitsma5_sl3",
+   "status": "OK",
+   "bundle": {
+    "n": 516,
+    "net": 55.0
+   },
+   "recalc": {
+    "n": 516,
+    "net": 55.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,495 @@
+{
+ "meta": {
+  "n_strategies": 51,
+  "engine_rules": {
+   "commission": 0.0005,
+   "entry_default": "next_open (apertura siguiente a la se\u00f1al de cierre)",
+   "same_close": "entrada al mismo cierre si spec[entry]==same_close",
+   "sl_check": "SL se evalua contra el LOW de cada vela desde la entrada inclusive; orden SL antes que TP dentro de la misma vela (pesimista)",
+   "exit_above_sma": "sale a la APERTURA de la primera vela j>e donde el cierre anterior supero la SMA (usa sma[j-1])",
+   "oos_split": "_split corta filas por anio<2016 / >=2016 y corre run_strategy sobre cada mitad INDEPENDIENTE (warmup de indicadores reinicia en OOS)",
+   "overlap": "una sola posicion a la vez por simbolo: setups durante posicion abierta se ignoran; re-entrada al dia siguiente de salir",
+   "agg_metric": "ret_net agregado = media GEOMETRICA de las rentabilidades acumuladas por simbolo (no suma de P&L), capital 100% en posicion, cash entre trades"
+  },
+  "files": {
+   "engine": "hunting/engine.py",
+   "catalog": "hunting/catalog.py",
+   "runner": "hunting/run_all.py",
+   "bb_runners": "hunting/bb_extra.py hunting/bb_extra2.py",
+   "simulator_loop": "hunting/simulator.py::run_trades"
+  }
+ },
+ "sin_fuente": {
+  "web:spec::QS SPY 3-down-1-day-hold": {
+   "url": "https://quantifiedstrategies.com/spy-trading-strategies/",
+   "title": "QS SPY 3-down-1-day-hold",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "lower_closes",
+     "k": 3
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "max_hold",
+     "days": 1
+    },
+    "sl": null
+   }
+  },
+  "web:spec::QS RSI2-15 same-close hold1d": {
+   "url": "https://quantifiedstrategies.com/rsi-trading-strategy/",
+   "title": "QS RSI2-15 same-close hold1d",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 2,
+     "level": 15
+    },
+    "entry": "same_close",
+    "exit": {
+     "kind": "max_hold",
+     "days": 1
+    },
+    "sl": null
+   }
+  },
+  "web:spec::TurnaroundTue gap1 close-hold1d": {
+   "url": "https://quantifiedstrategies.com/turnaround-tuesday/",
+   "title": "TurnaroundTue gap1 close-hold1d",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "gap_down",
+     "pct": 1.0
+    },
+    "entry": "same_close",
+    "exit": {
+     "kind": "max_hold",
+     "days": 1
+    },
+    "sl": null
+   }
+  },
+  "web:spec::QS buy-weakness 5day-low hold1d": {
+   "url": "https://quantifiedstrategies.com/buy-the-dip/",
+   "title": "QS buy-weakness 5day-low hold1d",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "lowest_close",
+     "n": 5
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "max_hold",
+     "days": 1
+    },
+    "sl": null
+   }
+  },
+  "web:spec::IBS QQQ trend rp20 SMA200 hold3d": {
+   "url": "https://quantifiedstrategies.com/ibs-strategy/",
+   "title": "IBS QQQ trend rp20 SMA200 hold3d",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "QQQ"
+    ],
+    "filter": {
+     "kind": "sma",
+     "n": 200
+    },
+    "setup": {
+     "kind": "range_position",
+     "n": 1,
+     "buy_below": 0.2
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "max_hold",
+     "days": 3
+    },
+    "sl": null
+   }
+  },
+  "web:spec::QS 5day-low SMA200 exit sma5": {
+   "url": "https://quantifiedstrategies.com/mean-reversion-strategy/",
+   "title": "QS 5day-low SMA200 exit sma5",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY"
+    ],
+    "filter": {
+     "kind": "sma",
+     "n": 200
+    },
+    "setup": {
+     "kind": "lowest_close",
+     "n": 5
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "above_sma",
+     "n": 5
+    },
+    "sl": null
+   }
+  },
+  "web:spec::ReproQuant RSI2-10 SMA200 hold3d": {
+   "url": "https://www.reproquant.com/studies/spy-rsi-2-200dma-mean-reversion/",
+   "title": "ReproQuant RSI2-10 SMA200 hold3d",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY"
+    ],
+    "filter": {
+     "kind": "sma",
+     "n": 200
+    },
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 2,
+     "level": 10
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "max_hold",
+     "days": 3
+    },
+    "sl": null
+   }
+  },
+  "web:spec::Cutler RSI3-10 QQQ exit sma5": {
+   "url": "https://quantifiedstrategies.com/cutlers-rsi/",
+   "title": "Cutler RSI3-10 QQQ exit sma5",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "QQQ"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 3,
+     "level": 10
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "above_sma",
+     "n": 5
+    },
+    "sl": null
+   }
+  },
+  "web:spec::WilliamsR5 QQQ low-close exit sma5": {
+   "url": "https://quantifiedstrategies.com/williams-r/",
+   "title": "WilliamsR5 QQQ low-close exit sma5",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "QQQ"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "lowest_close",
+     "n": 5
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "above_sma",
+     "n": 5
+    },
+    "sl": null
+   }
+  },
+  "web:spec::rsi2_tp6_sl3_lvl20": {
+   "url": "meseta-sweep-a",
+   "title": "rsi2_tp6_sl3_lvl20",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY",
+     "QQQ",
+     "DIA",
+     "IWM"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 2,
+     "level": 20
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "tp_sl",
+     "tp_pct": 6,
+     "max_hold_days": 20
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 3
+    }
+   }
+  },
+  "web:spec::rsi2_tp6_sl3_lvl15": {
+   "url": "meseta-sweep-a",
+   "title": "rsi2_tp6_sl3_lvl15",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY",
+     "QQQ",
+     "DIA",
+     "IWM"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 2,
+     "level": 15
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "tp_sl",
+     "tp_pct": 6,
+     "max_hold_days": 20
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 3
+    }
+   }
+  },
+  "web:spec::dip_2down_nosl_all4": {
+   "url": "meseta-sweep-a",
+   "title": "dip_2down_nosl_all4",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY",
+     "QQQ",
+     "DIA",
+     "IWM"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "lower_closes",
+     "k": 2
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "above_sma",
+     "n": 8
+    },
+    "sl": null
+   }
+  },
+  "web:spec::cutler_qqq_sl2_tp6": {
+   "url": "cutler-variants",
+   "title": "cutler_qqq_sl2_tp6",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "QQQ"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 3,
+     "level": 10
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "tp_sl",
+     "tp_pct": 6,
+     "max_hold_days": 20
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 2
+    }
+   }
+  },
+  "web:spec::cutler_qqq_sl3_tp8": {
+   "url": "cutler-variants",
+   "title": "cutler_qqq_sl3_tp8",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "QQQ"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 3,
+     "level": 10
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "tp_sl",
+     "tp_pct": 8,
+     "max_hold_days": 20
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 3
+    }
+   }
+  },
+  "web:spec::cutler_all4_exitsma5": {
+   "url": "cutler-variants",
+   "title": "cutler_all4_exitsma5",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY",
+     "QQQ",
+     "DIA",
+     "IWM"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 3,
+     "level": 10
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "above_sma",
+     "n": 5
+    },
+    "sl": null
+   }
+  },
+  "web:spec::cutler_qqq_sl3_tp8_hold20": {
+   "url": "cutler-holdfix",
+   "title": "cutler_qqq_sl3_tp8_hold20",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "QQQ"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 3,
+     "level": 10
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "tp_sl",
+     "tp_pct": 8,
+     "max_hold_days": 20
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 3
+    }
+   }
+  },
+  "web:spec::cutler_qqq_exitsma5_sl3": {
+   "url": "cutler-holdfix",
+   "title": "cutler_qqq_exitsma5_sl3",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "QQQ"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 3,
+     "level": 10
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "above_sma",
+     "n": 5
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 3
+    }
+   }
+  },
+  "web:spec::rsi2_lvl15_tp8_sl3_hold30": {
+   "url": "sweep-f",
+   "title": "rsi2_lvl15_tp8_sl3_hold30",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY",
+     "QQQ",
+     "DIA",
+     "IWM"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 2,
+     "level": 15
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "tp_sl",
+     "tp_pct": 8,
+     "max_hold_days": 30
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 3
+    }
+   }
+  },
+  "web:spec::rsi2_lvl15_tp6_sl3_nohold": {
+   "url": "sweep-f",
+   "title": "rsi2_lvl15_tp6_sl3_nohold",
+   "has_body": false,
+   "spec": {
+    "universe": [
+     "SPY",
+     "QQQ",
+     "DIA",
+     "IWM"
+    ],
+    "filter": null,
+    "setup": {
+     "kind": "rsi_dip",
+     "n": 2,
+     "level": 15
+    },
+    "entry": "next_open",
+    "exit": {
+     "kind": "tp_sl",
+     "tp_pct": 6,
+     "max_hold_days": 20
+    },
+    "sl": {
+     "mode": "pct",
+     "v": 3
+    }
+   }
+  }
+ },
+ "bollinger_no_leaderboard": {}
+}

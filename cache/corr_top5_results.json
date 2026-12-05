@@ -1,0 +1,40 @@
+{
+ "corr_full": {
+  "cutler|willr5": 0.8531,
+  "cutler|golden": 0.3908,
+  "cutler|bb2": 0.4373,
+  "cutler|dip2": 0.7279,
+  "willr5|golden": 0.4394,
+  "willr5|bb2": 0.4702,
+  "willr5|dip2": 0.7858,
+  "golden|bb2": 0.7588,
+  "golden|dip2": 0.567,
+  "bb2|dip2": 0.609
+ },
+ "n_common_days": {
+  "cutler|willr5": 2873,
+  "cutler|golden": 5821,
+  "cutler|bb2": 4857,
+  "cutler|dip2": 4502,
+  "willr5|golden": 5988,
+  "willr5|bb2": 5181,
+  "willr5|dip2": 4626,
+  "golden|bb2": 5978,
+  "golden|dip2": 6297,
+  "bb2|dip2": 5815
+ },
+ "effective_n_bets": 1.95,
+ "eigenvalues": [
+  3.429,
+  0.955,
+  0.245,
+  0.234,
+  0.137
+ ],
+ "portfolio": {
+  "compound_net_pct": 975.6,
+  "max_dd_pct": 25.2,
+  "dd_date": "2020-03-23",
+  "feb_mar_2020_geo_pct": -15.9
+ }
+}

@@ -1,0 +1,7 @@
+"RSI(2)" OR "RSI 2" Connors backtest
+"backtested" "win rate" strategy
+"buy the dip" three down days backtest
+"moving average crossover" backtest results
+Bollinger band mean reversion backtest ETF
+from:QuantConnect backtest
+golden cross S&P 500 backtest annualized

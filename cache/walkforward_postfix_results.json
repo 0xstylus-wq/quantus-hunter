@@ -1,0 +1,502 @@
+{
+ "protocol": [
+  {
+   "w": "W1 2011-2015",
+   "test": "2011-2015"
+  },
+  {
+   "w": "W2 2016-2020",
+   "test": "2016-2020"
+  },
+  {
+   "w": "W3 2021-2026",
+   "test": "2021-2026"
+  }
+ ],
+ "bh": {
+  "W1 2011-2015": {
+   "geo": 76.8,
+   "per_sym": {
+    "SPY": {
+     "total": 77.8,
+     "dd": 18.6
+    },
+    "QQQ": {
+     "total": 114.5,
+     "dd": 16.1
+    },
+    "DIA": {
+     "total": 68.0,
+     "dd": 16.0
+    },
+    "IWM": {
+     "total": 52.6,
+     "dd": 28.9
+    }
+   },
+   "max_dd": 28.9
+  },
+  "W2 2016-2020": {
+   "geo": 119.8,
+   "per_sym": {
+    "SPY": {
+     "total": 104.9,
+     "dd": 33.7
+    },
+    "QQQ": {
+     "total": 198.9,
+     "dd": 28.6
+    },
+    "DIA": {
+     "total": 99.7,
+     "dd": 36.7
+    },
+    "IWM": {
+     "total": 90.8,
+     "dd": 41.1
+    }
+   },
+   "max_dd": 41.1
+  },
+  "W3 2021-2026": {
+   "geo": 91.2,
+   "per_sym": {
+    "SPY": {
+     "total": 113.5,
+     "dd": 24.5
+    },
+    "QQQ": {
+     "total": 119.6,
+     "dd": 35.1
+    },
+    "DIA": {
+     "total": 86.2,
+     "dd": 20.8
+    },
+    "IWM": {
+     "total": 53.1,
+     "dd": 31.9
+    }
+   },
+   "max_dd": 35.1
+  }
+ },
+ "strategies": {
+  "web:spec::Cutler RSI3-10 QQQ exit sma5": {
+   "kind": "key",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 87,
+     "wr": 73.6,
+     "net_geo": 71.7,
+     "dd": 9.1
+    },
+    "W2 2016-2020": {
+     "n": 59,
+     "wr": 69.5,
+     "net_geo": 9.2,
+     "dd": 13.9
+    },
+    "W3 2021-2026": {
+     "n": 109,
+     "wr": 70.6,
+     "net_geo": 94.2,
+     "dd": 6.6
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 448,
+     "wr": 70.1,
+     "net_geo": 1149.2,
+     "dd": 24.4
+    },
+    "bundle": {
+     "n": 448,
+     "net_geo": 1149.2,
+     "dd": 24.4
+    },
+    "match_n": true
+   },
+   "verdict": "COLAPSO",
+   "censored_open_trades": {
+    "W1 2011-2015": 0,
+    "W2 2016-2020": 0,
+    "W3 2021-2026": 0
+   }
+  },
+  "web:spec::WilliamsR5 QQQ low-close exit sma5": {
+   "kind": "rest",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 122,
+     "wr": 71.3,
+     "net_geo": 64.6,
+     "dd": 10.4
+    },
+    "W2 2016-2020": {
+     "n": 89,
+     "wr": 73.0,
+     "net_geo": 58.4,
+     "dd": 6.8
+    },
+    "W3 2021-2026": {
+     "n": 142,
+     "wr": 69.7,
+     "net_geo": 90.8,
+     "dd": 15.4
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 617,
+     "wr": 68.4,
+     "net_geo": 709.7,
+     "dd": 34.5
+    },
+    "bundle": {
+     "n": 617,
+     "net_geo": 709.7,
+     "dd": 34.5
+    },
+    "match_n": true
+   },
+   "verdict": "ESTABLE",
+   "censored_open_trades": {
+    "W1 2011-2015": 0,
+    "W2 2016-2020": 0,
+    "W3 2021-2026": 0
+   }
+  },
+  "golden_cross_200x50_in": {
+   "kind": "key",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 9,
+     "wr": 77.8,
+     "net_geo": 53.3,
+     "dd": 0.5
+    },
+    "W2 2016-2020": {
+     "n": 9,
+     "wr": 55.6,
+     "net_geo": 5.0,
+     "dd": 41.5
+    },
+    "W3 2021-2026": {
+     "n": 10,
+     "wr": 80.0,
+     "net_geo": 48.2,
+     "dd": 14.2
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 64,
+     "wr": 68.8,
+     "net_geo": 419.5,
+     "dd": 41.5
+    },
+    "bundle": {
+     "n": 64,
+     "net_geo": 419.5,
+     "dd": 41.5
+    },
+    "match_n": true
+   },
+   "verdict": "DEGRADADA",
+   "censored_open_trades": {
+    "W1 2011-2015": 3,
+    "W2 2016-2020": 4,
+    "W3 2021-2026": 3
+   }
+  },
+  "bb20_2_trend_exit_upper": {
+   "kind": "key",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 46,
+     "wr": 89.1,
+     "net_geo": 45.8,
+     "dd": 4.5
+    },
+    "W2 2016-2020": {
+     "n": 46,
+     "wr": 87.0,
+     "net_geo": 47.0,
+     "dd": 29.4
+    },
+    "W3 2021-2026": {
+     "n": 46,
+     "wr": 73.9,
+     "net_geo": 19.8,
+     "dd": 22.3
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 225,
+     "wr": 83.1,
+     "net_geo": 407.6,
+     "dd": 29.4
+    },
+    "bundle": {
+     "n": 225,
+     "net_geo": 407.6,
+     "dd": 29.4
+    },
+    "match_n": true
+   },
+   "verdict": "DEGRADADA"
+  },
+  "web:spec::dip_2down_nosl_all4": {
+   "kind": "key",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 474,
+     "wr": 70.3,
+     "net_geo": 63.0,
+     "dd": 15.9
+    },
+    "W2 2016-2020": {
+     "n": 423,
+     "wr": 74.2,
+     "net_geo": 21.9,
+     "dd": 44.2
+    },
+    "W3 2021-2026": {
+     "n": 570,
+     "wr": 68.1,
+     "net_geo": 55.5,
+     "dd": 19.3
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 2532,
+     "wr": 69.0,
+     "net_geo": 361.7,
+     "dd": 44.2
+    },
+    "bundle": {
+     "n": 2532,
+     "net_geo": 361.7,
+     "dd": 44.2
+    },
+    "match_n": true
+   },
+   "verdict": "ESTABLE",
+   "censored_open_trades": {
+    "W1 2011-2015": 0,
+    "W2 2016-2020": 1,
+    "W3 2021-2026": 0
+   }
+  },
+  "ibs_buy02_exit08_notrend": {
+   "kind": "rest",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 487,
+     "wr": 66.3,
+     "net_geo": 33.8,
+     "dd": 13.7
+    },
+    "W2 2016-2020": {
+     "n": 463,
+     "wr": 65.9,
+     "net_geo": 36.7,
+     "dd": 31.0
+    },
+    "W3 2021-2026": {
+     "n": 618,
+     "wr": 65.5,
+     "net_geo": 37.3,
+     "dd": 18.0
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 2775,
+     "wr": 65.8,
+     "net_geo": 344.4,
+     "dd": 48.3
+    },
+    "bundle": {
+     "n": 2775,
+     "net_geo": 344.4,
+     "dd": 48.3
+    },
+    "match_n": true
+   },
+   "verdict": "ESTABLE"
+  },
+  "willr5_90_exit_sma5": {
+   "kind": "key",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 247,
+     "wr": 77.7,
+     "net_geo": 39.8,
+     "dd": 14.6
+    },
+    "W2 2016-2020": {
+     "n": 188,
+     "wr": 80.3,
+     "net_geo": 22.7,
+     "dd": 22.8
+    },
+    "W3 2021-2026": {
+     "n": 314,
+     "wr": 68.5,
+     "net_geo": 28.8,
+     "dd": 18.9
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 1400,
+     "wr": 71.7,
+     "net_geo": 313.4,
+     "dd": 23.5
+    },
+    "bundle": {
+     "n": 1400,
+     "net_geo": 313.4,
+     "dd": 23.5
+    },
+    "match_n": true
+   },
+   "verdict": "ESTABLE"
+  },
+  "web:spec::rsi2_lvl15_tp8_sl3_hold30": {
+   "kind": "rest",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 189,
+     "wr": 47.6,
+     "net_geo": 53.5,
+     "dd": 14.6
+    },
+    "W2 2016-2020": {
+     "n": 176,
+     "wr": 50.6,
+     "net_geo": 48.9,
+     "dd": 22.5
+    },
+    "W3 2021-2026": {
+     "n": 253,
+     "wr": 44.3,
+     "net_geo": 58.8,
+     "dd": 33.9
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 1182,
+     "wr": 41.6,
+     "net_geo": 290.5,
+     "dd": 59.0
+    },
+    "bundle": {
+     "n": 1182,
+     "net_geo": 290.5,
+     "dd": 59.0
+    },
+    "match_n": true
+   },
+   "verdict": "ESTABLE",
+   "censored_open_trades": {
+    "W1 2011-2015": 0,
+    "W2 2016-2020": 4,
+    "W3 2021-2026": 2
+   }
+  },
+  "web:spec::cutler_all4_exitsma5": {
+   "kind": "rest",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 317,
+     "wr": 68.1,
+     "net_geo": 37.3,
+     "dd": 17.1
+    },
+    "W2 2016-2020": {
+     "n": 263,
+     "wr": 70.3,
+     "net_geo": 2.3,
+     "dd": 31.0
+    },
+    "W3 2021-2026": {
+     "n": 405,
+     "wr": 66.9,
+     "net_geo": 51.7,
+     "dd": 13.3
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 1747,
+     "wr": 68.5,
+     "net_geo": 264.7,
+     "dd": 31.0
+    },
+    "bundle": {
+     "n": 1747,
+     "net_geo": 264.7,
+     "dd": 31.0
+    },
+    "match_n": true
+   },
+   "verdict": "DEGRADADA",
+   "censored_open_trades": {
+    "W1 2011-2015": 0,
+    "W2 2016-2020": 1,
+    "W3 2021-2026": 0
+   }
+  },
+  "web:spec::rsi2_tp6_sl3_lvl20": {
+   "kind": "rest",
+   "windows": {
+    "W1 2011-2015": {
+     "n": 243,
+     "wr": 52.3,
+     "net_geo": 52.0,
+     "dd": 15.6
+    },
+    "W2 2016-2020": {
+     "n": 238,
+     "wr": 54.6,
+     "net_geo": 57.5,
+     "dd": 23.2
+    },
+    "W3 2021-2026": {
+     "n": 325,
+     "wr": 46.8,
+     "net_geo": 37.9,
+     "dd": 36.5
+    }
+   },
+   "full_check": {
+    "recomputed": {
+     "n": 1526,
+     "wr": 46.1,
+     "net_geo": 220.8,
+     "dd": 52.2
+    },
+    "bundle": {
+     "n": 1526,
+     "net_geo": 220.8,
+     "dd": 52.2
+    },
+    "match_n": true
+   },
+   "verdict": "ESTABLE",
+   "censored_open_trades": {
+    "W1 2011-2015": 3,
+    "W2 2016-2020": 3,
+    "W3 2021-2026": 2
+   }
+  }
+ },
+ "bundle_check": {}
+}

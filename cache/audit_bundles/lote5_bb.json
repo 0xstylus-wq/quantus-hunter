@@ -1,0 +1,139 @@
+{
+ "meta": {
+  "n_strategies": 51,
+  "engine_rules": {
+   "commission": 0.0005,
+   "entry_default": "next_open (apertura siguiente a la se\u00f1al de cierre)",
+   "same_close": "entrada al mismo cierre si spec[entry]==same_close",
+   "sl_check": "SL se evalua contra el LOW de cada vela desde la entrada inclusive; orden SL antes que TP dentro de la misma vela (pesimista)",
+   "exit_above_sma": "sale a la APERTURA de la primera vela j>e donde el cierre anterior supero la SMA (usa sma[j-1])",
+   "oos_split": "_split corta filas por anio<2016 / >=2016 y corre run_strategy sobre cada mitad INDEPENDIENTE (warmup de indicadores reinicia en OOS)",
+   "overlap": "una sola posicion a la vez por simbolo: setups durante posicion abierta se ignoran; re-entrada al dia siguiente de salir",
+   "agg_metric": "ret_net agregado = media GEOMETRICA de las rentabilidades acumuladas por simbolo (no suma de P&L), capital 100% en posicion, cash entre trades"
+  },
+  "files": {
+   "engine": "hunting/engine.py",
+   "catalog": "hunting/catalog.py",
+   "runner": "hunting/run_all.py",
+   "bb_runners": "hunting/bb_extra.py hunting/bb_extra2.py",
+   "simulator_loop": "hunting/simulator.py::run_trades"
+  }
+ },
+ "strategies": {
+  "bb20_k2_trend": {
+   "kind": "catalog_bb",
+   "agg": {
+    "n": 289,
+    "wr": 75.1,
+    "ret_gross": 51.6,
+    "ret_net": 51.6,
+    "dd": 31.0,
+    "bh_avg": 736
+   },
+   "per_sym": null,
+   "insample": null,
+   "outsample": null,
+   "error": null,
+   "audit_flags": {
+    "status": "OK",
+    "flags": []
+   },
+   "spec": null,
+   "source": null,
+   "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+  },
+  "bb20_k15_trend": {
+   "kind": "catalog_bb",
+   "agg": {
+    "n": 415,
+    "wr": 75.9,
+    "ret_gross": 83.6,
+    "ret_net": 83.6,
+    "dd": 34.5,
+    "bh_avg": 736
+   },
+   "per_sym": null,
+   "insample": null,
+   "outsample": null,
+   "error": null,
+   "audit_flags": {
+    "status": "OK",
+    "flags": []
+   },
+   "spec": null,
+   "source": null,
+   "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+  },
+  "ibs_buy02_exit08_notrend": {
+   "kind": "catalog_bb2",
+   "agg": {
+    "n": 2778,
+    "wr": 66.0,
+    "ret_gross": 128.9,
+    "ret_net": 128.9,
+    "dd": 49.5,
+    "bh_avg": 736
+   },
+   "per_sym": null,
+   "insample": null,
+   "outsample": null,
+   "error": null,
+   "audit_flags": {
+    "status": "OK",
+    "flags": []
+   },
+   "spec": null,
+   "source": null,
+   "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+  },
+  "willr90_exit_sma10": {
+   "kind": "catalog_bb2",
+   "agg": {
+    "n": 478,
+    "wr": 76.8,
+    "ret_gross": 93.6,
+    "ret_net": 93.6,
+    "dd": 34.1,
+    "bh_avg": 736
+   },
+   "per_sym": null,
+   "insample": null,
+   "outsample": null,
+   "error": null,
+   "audit_flags": {
+    "status": "OK",
+    "flags": []
+   },
+   "spec": null,
+   "source": null,
+   "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+  },
+  "cmo_neg40_exit_pos_trend": {
+   "kind": "catalog_bb2",
+   "agg": {
+    "n": 336,
+    "wr": 67.8,
+    "ret_gross": 58.1,
+    "ret_net": 58.1,
+    "dd": 58.2,
+    "bh_avg": 736
+   },
+   "per_sym": null,
+   "insample": null,
+   "outsample": null,
+   "error": null,
+   "audit_flags": {
+    "status": "OK",
+    "flags": []
+   },
+   "spec": null,
+   "source": null,
+   "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+  }
+ },
+ "source_code": {
+  "engine_py": "\"\"\"\nMotor de backtest generico para estrategias de reversion/en-tendencia sobre ETFs US.\n\nCada estrategia es un dict con campos declarativos:\n  name        : nombre\n  universe    : lista de simbolos (SPY, QQQ, DIA, IWM)\n  timeframe   : '1d' (unico soportado por ahora)\n  filter      : None | {'kind':'sma','n':200}          -> close > SMA(n)\n  setup       : {'kind':'lower_closes','k':3}          -> k cierres decrecientes\n              | {'kind':'higher_closes','k':3}         -> k cierres crecientes (short no soportado: se marca N/A)\n              | {'kind':'rsi_dip','n':14,'level':30}   -> RSI < level\n              | {'kind':'lowest_close','n':5}          -> cierre <= min de \u00faltimos n cierres (buy-weakness)\n              | {'kind':'range_position','n':1,'buy_below':0.2}  -> IBS: cierre pegado al m\u00ednimo del rango n-d\u00edas\n              | {'kind':'gap_down','pct':1.0}          -> apertura X% bajo cierre anterior\n              | {'kind':'close_below_sma','n':20}      -> cierre debajo de SMA(n) (compra caida)\n              | {'kind':'never'}                       -> sin setup propio: el filtro actua como r\u00e9gimen continuo\n                (ej. filter={'kind':'sma_above_true'} con 'in regime' = comprar; solo para rotaci\u00f3n/estacionalidad)\n  entry       : 'next_open' (default) | 'same_close'\n  exit        : {'kind':'above_sma','n':5,'at':'next_open'}   primer cierre > SMA(n), salir apertura siguiente\n              | {'kind':'below_sma','n':10,...}\n              | {'kind':'tp_sl','tp_pct':.. }                  take profit % (salida al toque intradia)\n              | {'kind':'max_hold','days':N}                   cerrar a las N velas\n  sl          : None | {'mode':'pct','v':0.4} | {'mode':'vol14','mult':2} | {'mode':'atr14','mult':2}\n  leverage    : float (default 1) -> se reporta apalancado y no apalancado\n  source      : url/credito\n\nModelo pesimista: si la vela toca SL y a la vez hay senal de salida, gana el SL.\nComision por lado configurable (default 5 bps). Precios ajustados (adjclose-scaling).\n\"\"\"\nimport csv, os, math\n\nDATA_DIR = os.path.join(os.path.dirname(__file__), \"data\")\nCOMMISSION = 0.0005\n\ndef load_csv(path):\n    rows = []\n    with open(path) as f:\n        for line in f:\n            p = line.strip().split(',')\n            if len(p) != 6 or not p[0][:4].isdigit(): continue\n            d, o, h, l, c, adjc = p\n            fac = float(adjc) / float(c)\n            rows.append(dict(date=d, o=float(o)*fac, h=float(h)*fac, l=float(l)*fac, c=float(adjc)))\n    return rows\n\ndef sma(v, n):\n    out = [None]*len(v); s = 0.0\n    for i, x in enumerate(v):\n        s += x\n        if i >= n: s -= v[i-n]\n        if i >= n-1: out[i] = s/n\n    return out\n\ndef rsi(closes, n=14):\n    out = [None]*len(closes)\n    g=l=0.0\n    for i in range(1, len(closes)):\n        d = closes[i]-closes[i-1]\n        if i <= n:\n            g += max(d,0); l += max(-d,0)\n            if i == n:\n                ag, al = g/n, l/n\n                out[i] = 100 - 100/(1+ag/al) if al else 100.0\n        else:\n            ag = (ag*(n-1) + max(d,0))/n\n            al = (al*(n-1) + max(-d,0))/n\n            out[i] = 100 - 100/(1+ag/al) if al else 100.0\n    return out\n\ndef vol14(closes, i):\n    if i < 14: return None\n    return sum(abs(closes[k]/closes[k-1]-1.0) for k in range(i-13, i+1))/14.0\n\ndef atr(rows, i, n=14):\n    if i < n: return None\n    s = 0.0\n    for k in range(i-n+1, i+1):\n        r = rows[k]; pc = rows[k-1]['c']\n        s += max(r['h']-r['l'], abs(r['h']-pc), abs(r['l']-pc))\n    return s/n\n\ndef setup_ok_at(rows, closes, ind, spec, i):\n    k = spec['kind']\n    if k == 'never':\n        return False\n    if k in ('lowest_close', 'highest_close'):\n        # cierre en el m\u00ednimo (o m\u00e1ximo) de los \u00faltimos n cierres; soporta lookback_back para salidas\n        nb = spec.get('n', 5)\n        if i < nb - 1: return False\n        window = closes[i-nb+1:i+1]\n        return closes[i] <= min(window) if k == 'lowest_close' else closes[i] >= max(window)\n    if k == 'range_position':\n        # IBS-like: posici\u00f3n del cierre dentro del rango n-d\u00edas < buy_below (o > si sell_above)\n        nb = spec.get('n', 1)\n        if i < nb - 1: return False\n        hh = max(r['h'] for r in rows[i-nb+1:i+1])\n        ll = min(r['l'] for r in rows[i-nb+1:i+1])\n        if hh == ll: return False\n        rp = (closes[i] - ll) / (hh - ll)\n        if 'buy_below' in spec: return rp < spec['buy_below']\n        return rp > spec.get('sell_above', 0.85)\n    if k == 'rsi_dip':\n        r = ind['rsi'][i]\n        return r is not None and r < spec['level']\n    if k == 'lower_closes':\n        m = spec['k']\n        if i < m: return False\n        return all(closes[i-j] < closes[i-j-1] for j in range(m)) and (i-m) >= 0 and closes[i-m] > closes[i-m+1] or _lc(closes,i,m)\n    if k == 'higher_closes':\n        m = spec['k']\n        return all(closes[i-j] > closes[i-j-1] for j in range(m)) and i >= m and closes[i-m] < closes[i-m+1]\n    if k == 'gap_down':\n        return (rows[i]['o']/closes[i-1]-1)*100 <= -spec['pct']\n    if k == 'close_below_sma':\n        s = ind['sma_f'][i]\n        return s is not None and closes[i] < s\n    raise ValueError(f\"setup kind {k}\")\n\ndef _lc(closes, i, m):\n    \"\"\"m cierres estrictamente decrecientes (c[i]<c[i-1]<...<c[i-m+1])\"\"\"\n    return all(closes[i-j] < closes[i-j-1] for j in range(1, m))\n\ndef run_strategy(strat, data, commission=COMMISSION):\n    \"\"\"data: {sym: rows}. Corre la estrategia en cada simbolo y agrega por simbolo.\"\"\"\n    per_sym = {}\n    for sym in strat.get('universe', []):\n        if sym not in data: continue\n        rows = data[sym]\n        closes = [r['c'] for r in rows]\n        n = len(rows)\n        f = strat.get('filter')\n        ind = {}\n        ind['sma_f'] = sma(closes, f['n']) if f and f['kind']=='sma' else [None]*n\n        need_rsi = strat['setup']['kind'] == 'rsi_dip'\n        ind['rsi'] = rsi(closes, strat['setup'].get('n',14)) if need_rsi else [None]*n\n        ex = strat['exit']\n        exit_sma_n = None\n        if ex['kind'] in ('above_sma','below_sma'): exit_sma_n = ex['n']\n        ind['sma_x'] = sma(closes, exit_sma_n) if exit_sma_n else [None]*n\n\n        setups = set()\n        for i in range(30, n):\n            if f and f['kind']=='sma' and (ind['sma_f'][i] is None or closes[i] <= ind['sma_f'][i]): continue\n            if setup_ok_at(rows, closes, ind, strat['setup'], i):\n                setups.add(i)\n\n        trades = []\n        i = 0\n        while i < n-1:\n            if i in setups:\n                s = i\n                e = i if strat.get('entry') == 'same_close' else i+1\n                if e >= n: break\n                px_in = closes[s] if strat.get('entry')=='same_close' else rows[e]['o']\n                slv = strat.get('sl')\n                if slv is None: sl = -1.0\n                elif slv['mode']=='pct':  sl = px_in*(1-slv['v']/100.0)\n                elif slv['mode']=='vol14':\n                    v = vol14(closes, s)\n                    if v is None: i+=1; continue\n                    sl = px_in*(1-slv['mult']*v)\n                elif slv['mode']=='atr14':\n                    a = atr(rows, s)\n                    if a is None: i+=1; continue\n                    sl = px_in*(1-slv['mult']*a/px_in)\n                else: raise ValueError(slv['mode'])\n                tp = ex.get('tp_pct')\n                exit_px, exit_i, reason = None, None, None\n                j = e\n                while j < n:\n                    r = rows[j]\n                    if sl > 0 and r['l'] <= sl:\n                        exit_px, exit_i, reason = sl, j, 'SL'; break\n                    if tp and r['h'] >= px_in*(1+tp/100.0):\n                        exit_px, exit_i, reason = px_in*(1+tp/100.0), j, 'TP'; break\n                    if ex['kind']=='above_sma' and j>e and ind['sma_x'][j-1] is not None and closes[j-1] > ind['sma_x'][j-1]:\n                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break\n                    if ex['kind']=='below_sma' and j>e and ind['sma_x'][j-1] is not None and closes[j-1] < ind['sma_x'][j-1]:\n                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break\n                    if ex['kind']=='max_hold' and j >= e + ex.get('days', 999):\n                        exit_px, exit_i, reason = closes[j], j, 'TIME'; break\n                    if ex['kind']=='tp_sl' and ex.get('max_hold_days') and j >= e + ex['max_hold_days']:\n                        exit_px, exit_i, reason = closes[j], j, 'TIME'; break\n                    j += 1\n                if exit_px is None:\n                    exit_px, exit_i, reason = rows[n-1]['c'], n-1, 'OPEN'\n                gross = (exit_px/px_in - 1.0)*100\n                net = ((exit_px*(1-commission))/(px_in/(1-commission)) - 1.0)*100\n                lev = strat.get('leverage', 1)\n                trades.append(dict(entry=rows[e]['date'], exit=rows[exit_i]['date'], reason=reason,\n                                   gross=gross*lev if lev!=1 else gross, net=net*lev if lev!=1 else net))\n                i = exit_i + 1 if reason != 'OPEN' else n\n            else:\n                i += 1\n\n        wins = [t for t in trades if t['gross'] > 0]\n        eq_g = eq_n = peak = 1.0; dd = 0.0\n        for t in trades:\n            eq_g *= (1+t['gross']/100); eq_n *= (1+t['net']/100)\n            peak = max(peak, eq_n); dd = max(dd, (peak-eq_n)/peak*100)\n        bh = (closes[-1]/max(closes[30],1)-1)*100  # desde ~2005 o primer dato usable\n        per_sym[sym] = dict(n=len(trades),\n                            wr=100.0*len(wins)/len(trades) if trades else None,\n                            ret_gross=(eq_g-1)*100, ret_net=(eq_n-1)*100, dd=dd, bh=bh,\n                            avg=sum(t['gross'] for t in trades)/len(trades) if trades else 0.0,\n                            open_pos=any(t['reason']=='OPEN' for t in trades))\n    return per_sym\n\ndef sweep_missing_sl(strat, data, grid=(None,0.25,0.5,1.0,2.0,3.0,4.0,6.0)):\n    \"\"\"Si la estrategia no declara SL (como Scherman), barre el rango y reporta cada variante.\"\"\"\n    out = {}\n    for g in grid:\n        s = dict(strat)\n        s['sl'] = None if g is None else {'mode':'pct','v':g}\n        key = 'sinSL' if g is None else f\"{g}\"\n        out[key] = run_strategy(s, data)\n    return out\n\ndef oos_check(strat, data, split_year=2016):\n    \"\"\"In-sample antes de split_year, out-of-sample despues. Compara sin SL y con el SL declarado.\"\"\"\n    res = {}\n    for tag, rows_map in _split(data, split_year).items():\n        s = dict(strat)\n        res[tag] = run_strategy(s, rows_map)\n    return res\n\ndef _split(data, year):\n    a = {k: [r for r in v if int(r['date'][:4]) <  year] for k,v in data.items()}\n    b = {k: [r for r in v if int(r['date'][:4]) >= year] for k,v in data.items()}\n    return {'IS': a, 'OOS': b}\n\ndef load_universe(symbols=(\"SPY\",\"QQQ\",\"DIA\",\"IWM\")):\n    data = {}\n    for s in symbols:\n        p = os.path.join(DATA_DIR, f\"{s}.csv\")\n        if os.path.exists(p): data[s] = load_csv(p)\n    return data\n",
+  "bb_extra_py": "#!/usr/bin/env python3\n\"\"\"Motor gen\u00e9rico: Bollinger band mean-reversion (regla viral de reddit 2026:\n'Surviving 2008 and 2022 with a 10% Drawdown' \u2014 comprar bajo banda inferior, salir al cerrar\nsobre la media m\u00f3vil central). Se suma al cat\u00e1logo v\u00eda run_all.\"\"\"\nimport sys, os, json, time\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nfrom engine import load_universe, _split\n\nCOMMISSION = 0.001\n\n\ndef sma_series(v, n):\n    out = [None] * len(v)\n    s = 0.0\n    for i, x in enumerate(v):\n        s += x\n        if i >= n: s -= v[i - n]\n        if i >= n - 1: out[i] = s / n\n    return out\n\n\ndef std_series(v, n):\n    m = sma_series(v, n)\n    out = [None] * len(v)\n    for i in range(n - 1, len(v)):\n        var = sum((x - m[i]) ** 2 for x in v[i - n + 1:i + 1]) / (n - 1)\n        out[i] = var ** 0.5\n    return out\n\n\ndef bb_reversion(rows, n=20, k=2.0, trend=None, sl_pct=None):\n    \"\"\"Compra open siguiente si close < SMA(n)-k*std; sale open siguiente tras close > SMA(n).\"\"\"\n    closes = [r['c'] for r in rows]\n    m = sma_series(closes, n)\n    sd = std_series(closes, n)\n    trend_sma = sma_series(closes, 200) if trend else None\n    trades = []\n    i = n + 1\n    while i < len(rows) - 1:\n        buy_sig = m[i] and closes[i] < m[i] - k * sd[i]\n        if trend_sma and not (trend_sma[i] and closes[i] > trend_sma[i]):\n            buy_sig = False\n        if buy_sig:\n            e = i + 1\n            px_in = rows[e]['o']\n            sl = px_in * (1 - sl_pct / 100) if sl_pct else None\n            exit_px, exit_i = None, None\n            j = e\n            while j < len(rows):\n                rj = rows[j]\n                if sl and rj['l'] <= sl:\n                    exit_px, exit_i = sl, j; break\n                if j > e and m[j - 1] and closes[j - 1] > m[j - 1]:\n                    exit_px, exit_i = rj['o'], j; break\n                j += 1\n            if exit_px is None:\n                exit_px, exit_i = rows[-1]['c'], len(rows) - 1\n            gross = (exit_px / px_in - 1) * 100\n            net = ((exit_px * (1 - COMMISSION)) / (px_in / (1 - COMMISSION)) - 1) * 100\n            trades.append(dict(gross=gross, net=net))\n            i = exit_i + 1\n        else:\n            i += 1\n    wins = [t for t in trades if t['gross'] > 0]\n    eqg = eqn = peak = 1.0; dd = 0.0\n    for t in trades:\n        eqg *= (1 + t['gross'] / 100); eqn *= (1 + t['net'] / 100)\n        peak = max(peak, eqn); dd = max(dd, (peak - eqn) / peak * 100)\n    return dict(n=len(trades), wr=round(100.0 * len(wins) / len(trades), 1) if trades else None,\n                gross=round((eqg - 1) * 100, 1), net=round((eqn - 1) * 100, 1), dd=round(dd, 1))\n\n\nif __name__ == '__main__':\n    data = load_universe()\n    variants = [\n        (\"bb20_k2_trend\", dict(n=20, k=2.0, trend=True)),\n        (\"bb20_k2_notrend\", dict(n=20, k=2.0, trend=False)),\n        (\"bb20_k15_trend\", dict(n=20, k=1.5, trend=True)),\n        (\"bb20_k3_trend\", dict(n=20, k=3.0, trend=True)),\n        (\"bb20_k2_sl7\", dict(n=20, k=2.0, trend=True, sl_pct=7)),\n    ]\n    for name, kw in variants:\n        line = [name]\n        for sym in (\"SPY\", \"QQQ\", \"DIA\", \"IWM\"):\n            r = bb_reversion(data[sym], **kw)\n            line.append(f\"{sym}:n{r['n']}/wr{r['wr']}/net{r['net']:+.0f}/dd{r['dd']}\")\n        print(\" | \".join(line))\n",
+  "bb_extra2_py": "#!/usr/bin/env python3\n\"\"\"Estrategias adicionales de fuentes web 2026 (substack QuantifiedStrategies '20 rule-based',\nreddit, x.com/QuantifiedStrat): IBS, Williams %R, Stochastic, CMO. Specs ejecutables.\"\"\"\nimport sys, os\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n\n\ndef willr(rows, i, n=14):\n    if i < n - 1: return None\n    hh = max(r['h'] for r in rows[i-n+1:i+1])\n    ll = min(r['l'] for r in rows[i-n+1:i+1])\n    if hh == ll: return None\n    return (hh - rows[i]['c']) / (hh - ll) * 100  # 0=arriba, 100=abajo\n\n\ndef stoch_k(rows, i, n=14):\n    return willr(rows, i, n)  # %K bruto = 100 - Williams%R; usamos willr y umbral invertido\n\n\ndef cmo(closes, i, n=14):\n    if i < n: return None\n    up = dn = 0.0\n    for j in range(i-n+1, i+1):\n        d = closes[j] - closes[j-1]\n        if d > 0: up += d\n        elif d < 0: dn -= d\n    if up + dn == 0: return None\n    return (up - dn) / (up + dn) * 100\n\n\ndef ibs(rows, i):\n    r = rows[i]\n    if r['h'] == r['l']: return None\n    return (r['c'] - r['l']) / (r['h'] - r['l'])\n\n\nBB_CATALOG = {\n    # IBS: comprar si el cierre est\u00e1 pegado al m\u00ednimo del d\u00eda, salir al cerrar cerca del m\u00e1ximo.\n    \"ibs_buy01_exit07\": dict(bb_kind='ibs', buy_below=0.15, exit_above=0.7, trend=True),\n    \"ibs_buy02_exit08_notrend\": dict(bb_kind='ibs', buy_below=0.2, exit_above=0.8, trend=False),\n\n    # Williams %R extremo (comprar sobreventa <-80 => willr>80), salir al cruzar media 5.\n    \"willr80_exit_sma5\": dict(bb_kind='willr', buy_above=80, exit_sma=5, trend=True),\n    \"willr90_exit_sma10\": dict(bb_kind='willr', buy_above=90, exit_sma=10, trend=True),\n\n    # CMO (Chande Momentum) negativo extremo, salida en cero.\n    \"cmo_neg60_exit_pos\": dict(bb_kind='cmo', buy_below=-60, exit_sign=+1, trend=False),\n    \"cmo_neg40_exit_pos_trend\": dict(bb_kind='cmo', buy_below=-40, exit_sign=+1, trend=True),\n\n    # Bollinger post viral r/algotrading dic-2026 (\"Surviving 2008 y 2022 con DD 10%\"):\n    # compra cierre < banda inferior(20,2); variantes de salida middle vs upper.\n    \"bb20_2_exit_mid\": dict(bb_kind='bollinger', k_buy=2.0, k_exit=0.0),\n    \"bb20_2_trend_exit_mid\": dict(bb_kind='bollinger', k_buy=2.0, k_exit=0.0, trend=True),\n    \"bb20_2_trend_exit_upper\": dict(bb_kind='bollinger', k_buy=2.0, k_exit=2.0, trend=True),\n}\n\nCOMMISSION = 0.001\n\n\ndef _sma(v, n):\n    out = [None]*len(v); s = 0.0\n    for i, x in enumerate(v):\n        s += x\n        if i >= n: s -= v[i-n]\n        if i >= n-1: out[i] = s/n\n    return out\n\n\ndef run_bb_kind(rows, buy_sig_fn, exit_fn):\n    \"\"\"buy_sig_fn(i)->bool en cierre i; entrada open i+1. exit_fn(j, closes)->bool => salida open j+1 (o close j si \u00faltimo).\"\"\"\n    closes = [r['c'] for r in rows]\n    trades = []\n    i = 30\n    while i < len(rows) - 1:\n        if buy_sig_fn(i):\n            e = i + 1\n            px_in = rows[e]['o']\n            exit_px, exit_i = None, None\n            j = e\n            while j < len(rows):\n                if j > e and exit_fn(j-1, closes):\n                    exit_px, exit_i = rows[j]['o'], j; break\n                j += 1\n            if exit_px is None:\n                exit_px, exit_i = rows[-1]['c'], len(rows)-1\n            gross = (exit_px/px_in - 1)*100\n            net = ((exit_px*(1-COMMISSION))/(px_in/(1-COMMISSION)) - 1)*100\n            trades.append(dict(gross=gross, net=net))\n            i = exit_i + 1\n        else:\n            i += 1\n    wins = [t for t in trades if t['gross'] > 0]\n    eqg = eqn = peak = 1.0; dd = 0.0\n    for t in trades:\n        eqg *= (1+t['gross']/100); eqn *= (1+t['net']/100)\n        peak = max(peak, eqn); dd = max(dd, (peak-eqn)/peak*100)\n    return dict(n=len(trades), wr=round(100.0*len(wins)/len(trades), 1) if trades else None,\n                net=round((eqn-1)*100, 1), dd=round(dd, 1))\n\n\ndef make_fns(spec):\n    closes = None  # se pasa por closure en run\n    kind = spec['bb_kind']\n\n    def build(rows):\n        cl = [r['c'] for r in rows]\n        sma200 = _sma(cl, 200) if spec.get('trend') else None\n        if kind == 'ibs':\n            def buy(i):\n                v = ibs(rows, i)\n                ok = v is not None and v < spec['buy_below']\n                if spec.get('trend'): ok = ok and sma200[i] and cl[i] > sma200[i]\n                return ok\n            def ex(j, _):\n                v = ibs(rows, j)\n                return v is not None and v > spec['exit_above']\n        elif kind == 'willr':\n            smax = _sma(cl, spec['exit_sma'])\n            def buy(i):\n                v = willr(rows, i)\n                ok = v is not None and v >= spec['buy_above']\n                if spec.get('trend'): ok = ok and sma200[i] and cl[i] > sma200[i]\n                return ok\n            def ex(j, c):\n                return smax[j] is not None and c[j] > smax[j]\n        elif kind == 'cmo':\n            def buy(i):\n                v = cmo(cl, i)\n                return v is not None and v <= spec['buy_below']\n            def ex(j, c):\n                v = cmo(cl, j)\n                return v is not None and v >= 0\n        elif kind == 'bollinger':\n            # banda de Bollinger clasica (20, k): compra cierre < linea inferior,\n            # salida cierre > media (k=0 -> middle) o banda superior. Opcional filtro SMA200.\n            m = _sma(cl, spec.get('n', 20))\n            dev = []\n            import math as _m\n            for i in range(len(cl)):\n                if m[i] is None:\n                    dev.append(None); continue\n                w = cl[i-spec.get('n', 20)+1:i+1]\n                sd = _m.sqrt(sum((x-m[i])**2 for x in w)/len(w))\n                dev.append(sd)\n            k_buy, k_exit = spec['k_buy'], spec.get('k_exit', 0.0)\n\n            def buy(i):\n                if m[i] is None: return False\n                ok = cl[i] < m[i] - k_buy*dev[i]\n                if spec.get('trend'): ok = ok and cl[i] > (sma200[i] or 1e18)\n                return ok\n\n            def ex(j, c):\n                if m[j] is None: return False\n                return c[j] > m[j] + k_exit*dev[j]\n        else:\n            raise ValueError(kind)\n        return buy, ex\n    return build\n\n\nif __name__ == '__main__':\n    from engine import load_universe\n    data = load_universe()\n    for name, spec in BB_CATALOG.items():\n        line = [name]\n        prod = 1.0; tot_n = 0\n        for sym in (\"SPY\", \"QQQ\", \"DIA\", \"IWM\"):\n            buy, ex = make_fns(spec)(data[sym])\n            r = run_bb_kind(data[sym], buy, ex)\n            prod *= (1 + r['net']/100); tot_n += r['n']\n            line.append(f\"{sym}:n{r['n']}/wr{r['wr']}/net{r['net']:+.0f}\")\n        print(\" | \".join(line), f\"|| geo net {((prod**0.25)-1)*100:+.0f}%\")\n"
+ }
+}

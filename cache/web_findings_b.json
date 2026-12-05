@@ -1,0 +1,362 @@
+[
+ {
+  "title": "SPY RSI(2) < 15 close-entry + exit above yesterday's high",
+  "url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategy-using-rsi",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "QS flagship RSI article; also republished at /p/rsi-spy-trading-strategy-rsi2-on and cited by reproquant, quantpedia forums (high traction)",
+  "claimed_stats": "profit factor ~2.6, CAGR 9.1% (SPY); reproquant independent test: $80,712 final equity from $10k at 5bps costs, max DD -30.4%",
+  "spec": null,
+  "spec_confidence": "exact",
+  "notes": "Exact free rules: buy at close when RSI(2)<15; exit at close the day today's close exceeds yesterday's high. Engine approximation: setup rsi_dip + entry same_close; exit approximated by max_hold 1 (engine has no 'exit above prior high' primitive, so this is the closest executable form - flagged in engine terms as approximate even though source rules are complete). | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY RSI(2) mean reversion with 200-day SMA trend filter",
+  "url": "https://www.reproquant.com/studies/spy-rsi-2-200-day-moving-average-filter/",
+  "source_site": "reproquant.com",
+  "popularity": "independent reproducible study (Jul 2026), full code + CSV; built on the most-cited Connors variant",
+  "claimed_stats": "$41,195 final equity from $10k (vs $80,712 unfiltered), max DD -15.55% vs -30.41%, lower turnover/vol at 5bps costs",
+  "spec": null,
+  "spec_confidence": "missing_sl",
+  "notes": "Exact rules: enter next open when close>SMA200 and RSI(2)<10; exit at close when RSI(2)>70. Engine cannot express 'exit on RSI>70'; executable approximation = same spec with exit max_hold 5 (typical trade length). Source is a risk-shaping study, not a return enhancer. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "QQQ RSI(3) < 22 dip-buy with rising EMA100 + VWAP filter",
+  "url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'4 QQQ trading strategies' post; the headline strategy of the article",
+  "claimed_stats": "215 trades, profit factor 3.54 (QQQ)",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Full source rules: close at least 1% below rolling 10-day VWAP AND rising EMA100 vs 5 sessions ago AND RSI(3)<22 -> buy next open; exit at close when RSI(3)>55. Engine cannot express VWAP/EMA slope or RSI-exit, so spec keeps only the RSI(3) dip core; treat as skeleton of a stronger filter set. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "Cutler's RSI(3) < 10 on QQQ (next-open entry)",
+  "url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "Cutler RSI variant featured in same high-traffic QQQ article; Cutler's RSI(3) is a classic from 'The New Trading for a Robust Age'",
+  "claimed_stats": "454 trades, profit factor 2.1 (QQQ)",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Source: buy next open after RSI(3)<10; exit at next open after first higher close. Engine approximates 'first higher close' with setup-style one-day hold (max_hold 2). No stop in source. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY three consecutive down closes, one-day hold",
+  "url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'65 SPY Trading Strategies' mega-post (one of QS's most-linked articles); variant also in '7 strategies that enter at the close'",
+  "claimed_stats": "714 trades, 62% win rate, avg 0.26%/trade, max DD 17%",
+  "spec": null,
+  "spec_confidence": "exact",
+  "notes": "Buy at close after three consecutive lower closes; sell at close next day. Fully expressible. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY RSI pullback with previous-high exit (Connors variant)",
+  "url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "headline strategy of the 65-SPY-strategies mega-post; also in '10 strategies with drawdowns below 20%' variant list",
+  "claimed_stats": "388 trades, 77% win rate, avg 0.80%/trade, max DD 23%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "QS rules: RSI(3) dip below ~15 at close; exit when today's close exceeds yesterday's high. Engine lacks prior-high exit, approximated with short max_hold. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY normalized RSI pullback",
+  "url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "featured in both '65 SPY strategies' and '10 strategies with DD below 20%'",
+  "claimed_stats": "426 trades, 75% win rate, max DD 14%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "'Normalized RSI' scales RSI by volatility; engine has no normalization primitive, so approximated as plain RSI(5) dip. Exact rules paywalled. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY Turn-of-Month + moving-average filter (TOM+MA)",
+  "url": "https://quantifiedstrategies.substack.com/p/spy-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "appears in 3 QS posts (65 SPY strategies, 7 close-entry strategies, 10 low-drawdown strategies) - one of QS's most re-cited backtests",
+  "claimed_stats": "167 trades, 67% win rate, avg 1.2%/trade, max DD 15%; PF 2.8 in the close-entry post",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Not expressible: entry/exit are calendar-based (enter ~3 days before month end at close, exit ~3 days after month start) gated by an MA trend filter. Engine has no calendar setup primitive. Recorded because of very high source traction; a calendar-capable engine would run it directly."
+ },
+ {
+  "title": "Turnaround Tuesday (buy Monday close after >=1% drop, exit next day)",
+  "url": "https://quantifiedstrategies.substack.com/p/turnaround-tuesday-strategy-backtest",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "3 QS posts cover it (backtest post, 'best reversal strategy' May 2026 with 4 likes/4 comments, close-entry list); widely discussed anomaly since 2012",
+  "claimed_stats": "SPY: 212 trades, 56% win rate, avg 0.3%/trade at only 2.5% exposure; variants hold longer after Monday gap-downs",
+  "spec": null,
+  "spec_confidence": "exact",
+  "notes": "Engine gap_down setup (close < prior close by >=1%) + same-close entry + one-day hold reproduces the core anomaly without a weekday filter; source requires it fires on Mondays, engine version fires any day with >=1% down move - closest executable form. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "QQQ Internal Bar Strength (IBS) reversal: buy IBS<0.1, sell IBS>0.9",
+  "url": "https://quantifiedstrategies.substack.com/p/the-ibs-indicator-the-powerful-indicator",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "13 likes - among the most-liked QS posts; IBS is one of the most cited academic indicators (Pagonidis NAAIM paper)",
+  "claimed_stats": "QQQ: avg 0.9%/trade, ~70% win rate, ~14%/yr",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Not expressible: setup needs IBS=(close-low)/(high-low)<0.1 and exit on IBS>0.9; engine has no intraday-range indicator. Highest-value missing primitive in the engine (see report)."
+ },
+ {
+  "title": "SPY next-day edge from low IBS (<0.2)",
+  "url": "https://www.naaim.org/wp-content/uploads/2014-04-00V_Alexander_Pagonidis_The-IBS-Effect-Mean-Reversion-in-Equity-ETFs-1.pdf",
+  "source_site": "naaim.org (academic PDF)",
+  "popularity": "peer-reviewed-style NAAIM paper, widely cited as 'the IBS effect' in equity ETFs",
+  "claimed_stats": "SPY days with IBS<0.20 average +0.35% next day vs unconditional mean; effect significant across SPY/QQQ/DIA/IWM",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Academic support for an IBS entry filter with one-day hold - same engine-expressibility gap as above. Provides independent (non-QS) validation of the trade frequency/edge."
+ },
+ {
+  "title": "SPY IBS threshold strategy (entry IBS<0.2, exit IBS>0.8)",
+  "url": "https://tradinginvestingstrategies.substack.com/p/the-ibs-indicator",
+  "source_site": "tradinginvestingstrategies.substack.com",
+  "popularity": "dedicated IBS strategy post with equity curve since 1993; thresholds reconstructed (exact values paywalled)",
+  "claimed_stats": "SPY total +40% over benchmark, max DD <3%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Buy at close when IBS below entry threshold, exit at close above exit threshold. Same engine gap; recorded as second independent source for the IBS family."
+ },
+ {
+  "title": "QQQ daily range-position reversal (5-day low of closes)",
+  "url": "https://quantifiedstrategies.substack.com/p/10-internal-bar-strength-ibs-trading",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'10 IBS Trading Strategies' list post; strategy #4 of the series",
+  "claimed_stats": "QQQ: 185 trades, 76% win rate, PF 2.7, CAGR 5.6%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Source: buy when today's close is in the bottom decile of the last 5 days' range; exit after rebound. Engine approximates 'close at 5-day low' with lower_closes k=5 (not identical to range-position); flagged approximate. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY one-day range position + IBS reversal",
+  "url": "https://quantifiedstrategies.substack.com/p/10-internal-bar-strength-ibs-trading",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "strategy #3 of the 10-IBS list post",
+  "claimed_stats": "SPY: 457 trades, 62% win rate, PF 1.9, max DD 15%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Uses close position within today's range (an IBS variant) - not expressible with engine primitives."
+ },
+ {
+  "title": "QQQ trend-filtered daily-IBS reversal",
+  "url": "https://quantifiedstrategies.substack.com/p/10-internal-bar-strength-ibs-trading",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "strategy #5 of the 10-IBS list post; combines IBS with SMA trend filter",
+  "claimed_stats": "QQQ: 439 trades, 70% win rate, avg 0.8%/trade, PF 2.1, CAGR 12.5%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Original uses IBS<0.1 entry under SMA200 uptrend filter; engine keeps the trend-filter + short-dip skeleton (RSI proxy for IBS). Test as an example of 'trend filter improves mean reversion' family. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY New Low / buy-weakness strategy",
+  "url": "https://quantifiedstrategies.substack.com/p/new-low-trading-strategy",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "dedicated post (Jun 2026) + '2 strategies that buy weakness' variant with full stats table",
+  "claimed_stats": "QQQ New Low: 384 trades, 70% win rate, avg 0.8%/trade, PF 2.0, CAGR 10.9%, exposure 22%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Source: buy when QQQ makes a new low vs N days (N paywalled; commonly 20-50d in QS tests) and exit on rebound. Engine cannot express 'lowest close of N days' exactly; lower_closes k=5 is the nearest proxy - mark approximate. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "S&P 500 RSI-drop weakness strategy (normalized)",
+  "url": "https://quantifiedstrategies.substack.com/p/2-trading-strategies-that-buy-weakness",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'2 Trading Strategies That Buy Weakness' with full stats tables in free preview",
+  "claimed_stats": "S&P: 244 trades, 81% win rate, PF ~36 (likely typo for 3.6), CAGR 5.1%, max DD 14%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Exact rules paywalled; PF 36 as printed is implausible - treat claimed stats with caution. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY 5-day low buy-weakness strategy",
+  "url": "https://quantifiedstrategies.substack.com/p/buy-weakness-win-big-the-5-day-low",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "dedicated '5-Day Low Trading Strategy' post with full free stats table",
+  "claimed_stats": "SPY: 414 trades, 73% win rate, avg 0.7%/trade, PF 2.1, CAGR 8.4%, max DD -20%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Buy at close when SPY posts a 5-day low; exit rules paywalled (QS norm: rebound/time exit). Engine proxy as noted. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "Williams %R(5) oversold reversal on QQQ",
+  "url": "https://quantifiedstrategies.substack.com/p/profitable-williams-r-strategy-for",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'Williams %R Strategy (Only 2 Rules)' - 11 likes, high for QS; classic indicator with big retail following",
+  "claimed_stats": "QQQ: ~72% win rate at only 21% exposure time",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Williams %R(5) < -80 is a range-position signal (like IBS), not an RSI signal; engine proxy uses RSI(5)<20. Exact rules paywalled. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY consecutive-down-days mean reversion",
+  "url": "https://quantifiedstrategies.substack.com/p/consecutive-down-days-strategy",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "dedicated post; SMH variant 121 trades/78% WR (SMH outside our universe)",
+  "claimed_stats": "SPY: avg ~0.7%/trade, max DD 14%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Same family as the three-down-closes strategy but with next-open entry and longer hold; exact exit paywalled. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY RSI pullback gated by two moving averages (low-drawdown variant)",
+  "url": "https://quantifiedstrategies.substack.com/p/10-trading-strategies-with-historical",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'10 Trading Strategies With Historical Drawdowns Below 20%' list post (broad distribution)",
+  "claimed_stats": "SPY: 184 trades, 78% win rate, PF 2.8, CAGR 3.9%, max DD 10%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Source uses two MAs (fast>slow trend gate) + RSI pullback; engine supports only one SMA filter, so single SMA200 gate used. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY 200-day SMA timing (risk-control baseline)",
+  "url": "https://www.reproquant.com/studies/spy-200-day-moving-average/",
+  "source_site": "reproquant.com",
+  "popularity": "the single most common retail timing rule; multiple independent reproducible studies",
+  "claimed_stats": "lower vol and max DD vs buy-and-hold but lower CAGR/ending wealth (drawdown-control rule, not return enhancer)",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Pure regime filter with no discrete setup - engine would model it as perpetual position gated by SMA200; no 'always-on' setup primitive exists. Recorded as baseline reference point for the pipeline's trend-filter family."
+ },
+ {
+  "title": "SPY Golden Cross (SMA50 > SMA200)",
+  "url": "https://www.reproquant.com/studies/spy-golden-cross/",
+  "source_site": "reproquant.com",
+  "popularity": "'one of the most quoted signals in technical analysis'; QS also backtests it (Feb 2026 post, S&P since 1960)",
+  "claimed_stats": "31 trades / 33 years; reduced vol and DD vs buy-and-hold, behind on ending wealth; beat single-SMA filter",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Requires two-MA crossover setup (50 above 200); engine's single-SMA filter cannot express the cross. High-traction classic worth adding when a 'sma_cross' primitive exists."
+ },
+ {
+  "title": "Faber 10-month SMA tactical timing on S&P 500",
+  "url": "https://tactfolio.com/strategies/faber-10-month-moving-average",
+  "source_site": "tactfolio.com (paper: Faber 2007, 'A Quantitative Approach to Tactical Asset Allocation')",
+  "popularity": "one of the most cited trend rules in academic/practitioner literature; live-tracked model",
+  "claimed_stats": "cut S&P worst drawdown by more than half over the ETF era at cost of upside participation",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Monthly cadence (month-end close vs 10-month month-end MA) - engine is daily-bar event-driven; not cleanly expressible. Recorded for citation weight."
+ },
+ {
+  "title": "Donchian breakout trend following on SPY",
+  "url": "https://quantifiedstrategies.substack.com/p/donchian-trend-following-strategy",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "QS Jul 2026 post; Donchian/Turtle rules are among the most replicated systems ever (Richard Dennis experiment, elitetrader archives)",
+  "claimed_stats": "SPY/TLT/GLD: 68 trades, avg 6.8%/trade, 51% win rate, PF 3.1, CAGR 6.2%, exposure 66%, max DD 14%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Requires N-day-high breakout setup and M-day-low exit (classic Turtle: enter 20d high / 55d high, exit 10d/20d low). Engine has no Donchian-range primitive; closest proxy would be higher_closes k=3 which is not equivalent. High-value missing primitive #2."
+ },
+ {
+  "title": "Turtle Trading system rules (Donchian 20/55 + ATR stops)",
+  "url": "https://www.elitetrader.com/et/index.php?threads/turtle-trading-rules.38169/",
+  "source_site": "elitetrader.com",
+  "popularity": "the most famous trend-following system in trading folklore; rules widely mirrored (Alvarez Quant also tests Donchian variants)",
+  "claimed_stats": "original Dennis experiment: ~$2M -> $175M over 4+ years with trainee traders (anecdotal but legendary traction)",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "True Turtle: buy 20-day high breakout, exit 10-day low, 2N ATR stop. Engine proxy: 3 consecutive higher closes + SMA20 regime exit + atr14 stop - captures the trend-following shape but not exact Donchian levels. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY gap-down fade / gap-fill mean reversion",
+  "url": "https://quantifiedstrategies.substack.com/p/gap-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'Gap Trading Strategies' mega-post (Kagels gap-fill stats widely cited); most QS gap work is futures/intraday",
+  "claimed_stats": "large gaps fill with high probability; daily-ETF gap fades positive on average",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Engine gap_down + next_open is exactly the 'gap-and-go reversal' shape at daily frequency; exact QS rules use intraday data, so treat thresholds as ours (1.5%) rather than source's. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY Turn-of-Month base seasonal",
+  "url": "https://quantifiedstrategies.substack.com/p/turn-of-the-month-strategy",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "9 likes / 2 comments - above QS average; Ultimo effect documented since 1960s literature",
+  "claimed_stats": "S&P 500 since 1960: CAGR 7% vs 7.5% buy-hold with max DD 27% vs 56%; invested only ~33% of time (last 4 + first 3 trading days)",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Calendar-based; engine cannot express. Strongest calendar anomaly in the literature - recommend a 'calendar' setup primitive to unlock TOM, pre-holiday, June-effect (Russell), third-Friday families."
+ },
+ {
+  "title": "SPY normalized-RSI low-drawdown variant",
+  "url": "https://quantifiedstrategies.substack.com/p/10-trading-strategies-with-historical",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "from the 10-low-drawdown list post; normalized RSI also in 65-SPY list (426 trades)",
+  "claimed_stats": "max DD ~13% per QS low-DD table",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Duplicate family entry kept separate because the low-DD framing (DD<10-15%) is what makes these candidates attractive for a portfolio pipeline. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY TOM+MA as close-entry variant",
+  "url": "https://quantifiedstrategies.substack.com/p/trading-strategies-that-enter-at-the-close",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'7 Trading Strategies That Enter at the Close' list post; TOM+MA PF 2.8 headline",
+  "claimed_stats": "PF 2.8 (SPY)",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Same calendar-gated strategy as #8/#27 but with close-of-day entry; kept for the entry-timing evidence (close vs next open matters in QS tables)."
+ },
+ {
+  "title": "QQQ third-Friday short (open->close)",
+  "url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "strategy #3 of the QQQ 4-fer article; expiry-week seasonality is heavily discussed (0DTE literature)",
+  "claimed_stats": "322 trades, PF 1.7 short-side",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Short leg + calendar rule: engine docstring says higher_closes N/A for shorts and there is no short/calendar primitive - not expressible."
+ },
+ {
+  "title": "Intraday VWAP rebound on QQQ",
+  "url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "strategy #2 of the QQQ article; VWAP strategies are among the most searched retail topics (QS YouTube on it has strong views)",
+  "claimed_stats": "positive expectancy intraday per QS backtest",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Intraday strategy - out of scope for daily engine."
+ },
+ {
+  "title": "SPY RSI(2) Connors original (close>200dma, buy RSI(2)<10)",
+  "url": "https://quantifiedstrategies.substack.com/p/rsi-2-strategy-explained-larry-connors",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "the single most famous retail mean-reversion system (Connors 'Short Term Trading Strategies That Work'); QS explainer post + countless forums/YouTube",
+  "claimed_stats": "SPY since 1993: avg 0.9%/trade, CAGR ~9%, max DD 34%, time invested 28%",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Canonical Connors rules (free sources): buy at close when close>SMA200 and RSI(2)<10; exit when RSI(2) rises above 70 or after a fixed hold. Engine approximates the RSI>70 exit with max_hold. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ },
+ {
+  "title": "SPY/QQQ momentum rotation across 4 ETFs",
+  "url": "https://quantifiedstrategies.substack.com/p/one-simple-momentum-strategy-using",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "'One Simple Momentum Strategy Using 4 ETFs' (Apr 2026, 4 likes); momentum rotation is the most popular retail systematic family",
+  "claimed_stats": "beats equal-weight of SPY/EEM/TLT/GLD in QS backtest",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Cross-asset rotation needs universe beyond {SPY,QQQ,DIA,IWM} and a ranking setup - not expressible."
+ },
+ {
+  "title": "Russell 2000 (IWM) June calendar effect",
+  "url": "https://quantifiedstrategies.substack.com/p/10-trading-strategies-with-historical",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "from the low-drawdown list; index-rebalance seasonality is a documented anomaly (Goldman 'index effect')",
+  "claimed_stats": "low-DD seasonal window on small caps per QS table",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Calendar-gated long in June around Russell reconstitution - engine has no calendar primitive."
+ },
+ {
+  "title": "SPY normalized RSI + trend filter combo (low-DD table)",
+  "url": "https://quantifiedstrategies.substack.com/p/10-trading-strategies-with-historical",
+  "source_site": "quantifiedstrategies.substack.com",
+  "popularity": "same list post; multiple low-DD entries share the pattern 'mean reversion + SMA filter'",
+  "claimed_stats": "DD below 15% across table entries",
+  "spec": null,
+  "spec_confidence": "approx",
+  "notes": "Synthesized from the table's recurring pattern (RSI dip + SMA100/200 gate) rather than one exact paywalled rule set - a grid seed for the pipeline. | spec descartado: setup nulo (siempre-compra), fuera de primitivas"
+ }
+]

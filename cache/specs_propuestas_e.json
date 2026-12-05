@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "lote": "E",
+    "fecha": "2026-12-04",
+    "bundle": "cache/audit_bundles_v2/loteE_enriched.json",
+    "items_en_bundle": 13,
+    "items_unicos_tras_dedup": 9,
+    "notas_dedup_bundle": [
+      "El post r/algotrading 1qdqnyl (Bollinger 'Surviving 2008 y 2022') aparece 4 veces en el bundle bajo claves distintas: old.reddit.com/... (score 15.37), reddit.com/... (score 79.0) y www.reddit.com/... (score 15.37). Cuerpo identico; se analiza una sola vez.",
+      "El post r/swingtrading 1ppqxnf aparece bajo old.reddit.com/... con score 12.31."
+    ],
+    "verificacion": [
+      "Dedup contra cache/results.json (55 estrategias): las 3 variantes Bollinger del post 1qdqnyl YA estan en el leaderboard como bb20_2_exit_mid / bb20_2_trend_exit_mid / bb20_2_trend_exit_upper (kind catalog_bb2, ejecutadas via bb_extra2.py). El golden cross 50/200 del post 1eqnbrw YA esta como golden_cross_200x50_in (catalog.py lo declara explicitamente 'regla fiel del post 1eqnbrw').",
+      "Limitacion de fidelidad del motor: engine.py NO tiene kinds nativos para Bollinger Bands; los specs Bollinger se expresan via kind_bb/kind_bb2 (motores bb_extra.py / bb_extra2.py, consumidos por run_all.py). El formato declarativo base {universe,filter,setup,entry,exit,sl,leverage} no puede representar 'cierre bajo banda inferior BB(20,2)' ni 'salida sobre banda superior'.",
+      "El post 1ppqxnf describe shorteo ('Entry short when short MA crosses below long MA'); el motor NO soporta shorts (catalog.py: 'short no soportado'). La spec propuesta es la adaptacion long-only FIEL a la regla de entrada/salida del texto, con shortea descartada explicitamente."
+    ]
+  },
+
+  "specs_propuestas": [
+    {
+      "nombre_sugerido": "ma_cross_50_200_longonly_daily",
+      "fuente_key_bundle": "old.reddit.com/r/swingtrading/comments/1ppqxnf/tested_moving_average_crossover_strategy_across/",
+      "url": "https://old.reddit.com/r/swingtrading/comments/1ppqxnf/tested_moving_average_crossover_strategy_across/",
+      "source": "reddit",
+      "score_bundle": 12.31,
+      "accionable": true,
+      "completa": true,
+      "duplica_leaderboard": false,
+      "spec_motor": {
+        "universe": ["SPY"],
+        "filter": null,
+        "setup": {"kind": "golden_cross", "n": 50, "slow": 200},
+        "entry": "next_open",
+        "exit": {"kind": "death_cross"},
+        "sl": null,
+        "leverage": 1
+      },
+      "nota_motor_alternativo": "Equivale exactamente a la entrada del catalogo 'golden_cross_200x50_in' (misma regla de cruce y salida por death cross). Si se prefiere no re-ejecutar, puede marcarse como referencia cruzada; se propone igual porque el post 1ppqxnf es una fuente independiente con veredicto NEGATIVO que conviene contrastar contra los numeros del catalogo.",
+      "cita_textual": [
+        "Strategy logic I used in Python was fully rule based (short = 50, long = 200):",
+        "Entry long when short MA crosses above long MA",
+        "Exit long on the opposite cross short MA crosses below long MA"
+      ],
+      "decisiones_de_fidelidad": [
+        "Parametros exactos del post: rapida=50, lenta=200 (nada inventado).",
+        "Long-only: el motor no soporta shorts; se omite la pata 'Entry short when short MA crosses below long MA' y queda registrado como descarte parcial.",
+        "entry='next_open': el post no especifica ejecucion intradia; es el default del motor (senal al cierre, entrada apertura siguiente).",
+        "sl=null: el post no declara stop loss.",
+        "universe=['SPY']: el post testeo multiples mercados/timeframes y concluye que solo 1d fue positivo ('Crypto on 4h and 30m was strongly positive in my sample, and 1d was positive too'); para ETFs US diarios se usa SPY como proxy del mercado de acciones US. No se agrega QQQ/DIA/IWM porque el post no los menciona."
+      ],
+      "numeros_claimados_autor": {
+        "hay_numeros_precisos": false,
+        "detalle": "El autor NO da metricas numericas por estrategia en el body (remite a una imagen adjunta con todos los resultados). Claims cualitativos:",
+        "claims_cualitativos": [
+          "'This strategy looks great in theory, but in the actual backtest it mostly loses money outside of a few higher timeframe crypto cases.'",
+          "'Crypto on 4h and 30m was strongly positive in my sample, and 1d was positive too. But once you go lower timeframe the performance collapses hard.'",
+          "'US stocks were mostly negative across the board with only a tiny near flat pocket on 15m.'",
+          "'Futures and forex were consistently negative in my test set.'",
+          "Muestra: solo 1 ano de datos ('Tested Moving Average Crossover strategy across ALL timeframes & markets for 1 year'); comentario top senala '1 year of data isn't enough though'."
+        ],
+        "que_contrastar": "El catalogo ya tiene golden_cross_200x50_in con numeros propios (agg n=64, wr 68.8%, net +419.5%, dd 41.5%; OOS net +72.4%). El post predice lo contrario para acciones US en 1d ('mostly loses money'); la corrida de esta spec permite dirimir si la diferencia se debe a universo/periodo/muestra."
+      }
+    }
+  ],
+
+  "descartes": [
+    {
+      "fuente_key_bundle": "old.reddit.com/r/algotrading/comments/1qdqnyl/surviving_2008_and_2022_with_a_10_drawdown_a/",
+      "url": "https://old.reddit.com/r/algotrading/comments/1qdqnyl/surviving_2008_and_2022_with_a_10_drawdown_a/",
+      "titulo": "Surviving 2008 and 2022 with a 10% Drawdown: A 20-Year ETF Mean Reversion Study.",
+      "razon": "DUPLICADO + ya en leaderboard. Las 3 variantes del post (BB20/2 sin filtro salida banda media; con filtro SMA200 salida banda media; con filtro SMA200 salida banda superior) estan ejecutadas en results.json como bb20_2_exit_mid, bb20_2_trend_exit_mid y bb20_2_trend_exit_upper (catalog.py las declara 'Bollinger del post viral r/algotrading 1qdqnyl'). El bundle contiene este mismo post bajo 3 claves distintas (old.reddit / reddit / www.reddit), todas duplicadas entre si y contra el leaderboard.",
+      "numeros_claimados_autor": {
+        "hay_numeros_precisos": true,
+        "detalle_para_contrastar_con_bb20_2_trend_exit_upper_y_las_otras": [
+          "Variante final SPY (filtro SMA200 + salida banda superior): Total Return 271.18%, CAGR 7.22%, PF 5.44, WR 90.24% (37W/4L), MaxDD 15.24%, Sharpe 0.53, Sortino 0.90, Calmar 0.47, Avg Hold 74.1 dias, trades 41, Jan2006-Dic2025.",
+          "Variante multi-ETF SPY/QQQ/DIA/IWM (misma regla): Total Return 503.19%, CAGR 10.03%, PF 5.50, WR 85.19% (46W/8L), MaxDD 10.74%, Sharpe 0.80, Sortino 1.60, Calmar 0.93, trades 54.",
+          "Variante intermedia (filtro SMA200 + salida banda media): TR 57.62%, CAGR 2.44%, WR 77.97%, MaxDD 12.89%.",
+          "Variante base sin filtro: TR 102.69%, CAGR 3.67%, WR 75.00%, MaxDD 28.86%."
+        ],
+        " caveat": "Los numeros del leaderboard actual (bb20_2_trend_exit_upper: agg n=225, wr 83.1%, net +407.6%, dd 29.4%) difieren de los claimeados por el autor; contrastar en su momento, pero NO re-encolar."
+      }
+    },
+    {
+      "fuente_key_bundle": "reddit.com/r/algotrading/comments/1qdqnyl/surviving_2008_and_2022_with_a_10_drawdown_a",
+      "razon": "DUPLICADO del item anterior (mismo post 1qdqnyl, misma URL de hilo con variantes de subdominio). Mismo descarte."
+    },
+    {
+      "fuente_key_bundle": "www.reddit.com/r/algotrading/comments/1qdqnyl/surviving_2008_and_2022_with_a_10_drawdown_a/",
+      "razon": "DUPLICADO del item anterior (mismo post 1qdqnyl, tercera variante de subdominio en el bundle). Mismo descarte."
+    },
+    {
+      "fuente_key_bundle": "www.reddit.com/r/algotrading/comments/1eqnbrw/backtest_results_for_a_moving_average_strategy/",
+      "url": "https://www.reddit.com/r/algotrading/comments/1eqnbrw/backtest_results_for_a_moving_average_strategy/",
+      "titulo": "Backtest results for a moving average strategy",
+      "razon": "DUPLICADO del leaderboard. El post describe 'buy when the fast closes above the slow and exit when it crosses below' sobre S&P 500; catalog.py ya integra la version fiel como golden_cross_200x50_in ('regla fiel del post 1eqnbrw', comentario explicito en el catalogo) con resultados en results.json. Ademas: (a) el autor NO da los periodos exactos fast/slow en el texto — remite a un heatmap de optimizacion y advierte 'Probably a good bit of overfitting here'; proponer cualquier (n, slow) seria inventar parametros; (b) la estrategia 1 (single MA) no tiene entrada+salida completas con parametros ('a range of different moving average periods', sin numero).",
+      "numeros_claimados_autor": {
+        "hay_numeros_precisos": false,
+        "detalle": "Solo claims cualitativos: 'using a single moving average wasn't profitable, but a fast/slow moving average cross came out ahead of a buy and hold with a much better drawdown'. Sin metricas en el body (remite a imagenes y repo GitHub)."
+      }
+    },
+    {
+      "fuente_key_bundle": "old.reddit.com/r/Daytrading/comments/lm760i/technical_analysis_series_4_relative_strength/",
+      "url": "https://old.reddit.com/r/Daytrading/comments/lm760i/technical_analysis_series_4_relative_strength/",
+      "titulo": "Technical Analysis Series (4): Relative Strength Index (RSI)",
+      "razon": "NO ACCIONABLE: es un post EDUCATIVO sobre que es RSI y divergencias, sin regla operativa. No hay entrada ni salida definidas ('no completa'). La senal que sugiere (divergencia bullish/bajista precio-oscilador) no tiene kind en el motor; los ejemplos son en chart de 3 dias sobre Nike (accion individual), no ETFs US diarios.",
+      "numeros_claimados_autor": {"hay_numeros_precisos": false, "detalle": "Ninguno. Solo menciona el look-back estandar 14 y su preferencia personal por 21 — parametros de calculo del indicador, no de una estrategia."}
+    },
+    {
+      "fuente_key_bundle": "x.com/RuuOnChain/status/2096650137053667533",
+      "razon": "NO ACCIONABLE: promo de infraestructura (motor LEAN de QuantConnect). Cero regla de trading.",
+      "numeros_claimados_autor": {"hay_numeros_precisos": false, "detalle": null}
+    },
+    {
+      "fuente_key_bundle": "x.com/QuantConnect/status/2089336332757680386",
+      "razon": "NO ACCIONABLE sobre el universo objetivo: la estrategia es momentum cross-sectional enACCIONES US que no pagan dividendos ('Buy the strongest-momentum stocks among liquid US companies that pay no dividends, then rebalance monthly'). Requiere ranking de universo accionario + rebalanceo mensual; el motor solo soporta senales por-simbolo en ETFs diarios. Tampoco es completa para este pipeline (sin definicion de cuantos comprar / como rankear 'strongest-momentum' con parametros).",
+      "numeros_claimados_autor": {"hay_numeros_precisos": true, "detalle": "Sharpe 0.602 en backtest 10 anos ('beating the benchmarks with almost all parameter combinations'). Registrado por si se abre una ruta de rotación accionaria en el futuro; fuera de alcance actual."}
+    },
+    {
+      "fuente_key_bundle": "x.com/Cabedovestment/status/1901698957903790353",
+      "razon": "NO ACCIONABLE: promo de un proyecto QuantConnect ('PSR and Relative Strength' del libro What Works on Wall Street). El body no contiene la regla — solo enlaza al foro QC. Extraerla del link seria ir mas alla del texto del post (y PSR/RS cross-sectional no es representable con los kinds del motor sobre 4 ETFs).",
+      "numeros_claimados_autor": {"hay_numeros_precisos": false, "detalle": null}
+    },
+    {
+      "fuente_key_bundle": "x.com/Cabedovestment/status/1851723558180819210",
+      "razon": "NO ACCIONABLE: promo de estrategia mean-reversion del libro 'The Alpha Formula' en QuantConnect. El body no contiene la regla, solo el link al foro QC.",
+      "numeros_claimados_autor": {"hay_numeros_precisos": false, "detalle": null}
+    },
+    {
+      "fuente_key_bundle": "x.com/AlpacaHQ/status/1824144558990450697",
+      "razon": "NO ACCIONABLE: anuncio de integracion Alpaca+QuantConnect. Cero regla de trading.",
+      "numeros_claimados_autor": {"hay_numeros_precisos": false, "detalle": null}
+    },
+    {
+      "fuente_key_bundle": "x.com/Cabedovestment/status/1747542112952877251",
+      "razon": "NO ACCIONABLE: promo de 'Stocks on the Move' (momentum) en QuantConnect. El body no contiene la regla, solo el link al foro QC.",
+      "numeros_claimados_autor": {"hay_numeros_precisos": false, "detalle": null}
+    },
+    {
+      "fuente_key_bundle": "www.reddit.com/r/algotrading/comments/hyvzq1/the_4th_way_of_algorithmic_trading_signal/",
+      "razon": "NO ACCIONABLE: relato de journey sobre una tecnica proprietaria de signal processing ('parameterless', inspirada en teoria de informacion) aplicada principalmente a CRIPTO (ETH/BTC, BNB/BTC). No hay regla textual reproducible — el autor explicitamente no detalla el metodo ('I will not give you much detail about it'). Universo cripto + sin definicion de entrada/salida.",
+      "numeros_claimados_autor": {"hay_numeros_precisos": false, "detalle": "Solo menciona 'algorithm is running live for over 1.5 years' (texto truncado); resultados en imagenes, sin regla."}
+    }
+  ],
+
+  "resumen_ejecutivo": {
+    "specs_a_encolar": 1,
+    "descartados": 12,
+    "detalle_descartes": {"duplicado_leaderboard": 4, "no_accionable_educativo_o_promo": 7, "otro_universo_o_sin_regla": 1},
+    "recomendacion": "Encolar solo ma_cross_50_200_longonly_daily (fuente independiente con veredicto negativo util para contrastar golden_cross_200x50_in). El resto del lote E no aporta reglas nuevas: los posts bollinger y golden-cross ya estan en el leaderboard, y 8 de 13 items son promos/educativos sin regla."
+  }
+}

@@ -1,0 +1,1282 @@
+{
+ "web:spec::Cutler RSI3-10 QQQ exit sma5": {
+  "kind": "web",
+  "agg": {
+   "n": 448,
+   "wr": 70.1,
+   "ret_gross": 1855.4,
+   "ret_net": 1149.2,
+   "dd": 24.4,
+   "bh_avg": 677.0
+  },
+  "per_sym": {
+   "QQQ": {
+    "n": 448,
+    "wr": 70.1,
+    "ret_gross": 1855.4,
+    "ret_net": 1149.2,
+    "dd": 24.4,
+    "bh_avg": 677.0
+   }
+  },
+  "insample": {
+   "n": 277,
+   "wr": 70.4,
+   "ret_gross": 707.3,
+   "ret_net": 511.9,
+   "dd": 24.4,
+   "bh_avg": 23.0
+  },
+  "outsample": {
+   "n": 168,
+   "wr": 70.2,
+   "ret_gross": 150.9,
+   "ret_net": 112.1,
+   "dd": 13.9,
+   "bh_avg": 591.0
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "REVISAR",
+   "flags": [
+    "universo_unico"
+   ]
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "web:spec::WilliamsR5 QQQ low-close exit sma5": {
+  "kind": "web",
+  "agg": {
+   "n": 617,
+   "wr": 68.4,
+   "ret_gross": 1400.8,
+   "ret_net": 709.7,
+   "dd": 34.5,
+   "bh_avg": 677.0
+  },
+  "per_sym": {
+   "QQQ": {
+    "n": 617,
+    "wr": 68.4,
+    "ret_gross": 1400.8,
+    "ret_net": 709.7,
+    "dd": 34.5,
+    "bh_avg": 677.0
+   }
+  },
+  "insample": {
+   "n": 379,
+   "wr": 66.8,
+   "ret_gross": 280.1,
+   "ret_net": 160.2,
+   "dd": 34.5,
+   "bh_avg": 23.0
+  },
+  "outsample": {
+   "n": 234,
+   "wr": 71.4,
+   "ret_gross": 305.4,
+   "ret_net": 220.8,
+   "dd": 15.4,
+   "bh_avg": 591.0
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "REVISAR",
+   "flags": [
+    "slip_fragil",
+    "universo_unico"
+   ]
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "golden_cross_200x50_in": {
+  "kind": "catalog",
+  "agg": {
+   "n": 64,
+   "wr": 68.8,
+   "ret_gross": 427.9,
+   "ret_net": 419.5,
+   "dd": 41.5,
+   "bh_avg": 694.0
+  },
+  "per_sym": {
+   "SPY": {
+    "n": 13,
+    "wr": 76.9,
+    "ret_gross": 683.3,
+    "ret_net": 673.2,
+    "dd": 8.6,
+    "bh_avg": 727.0
+   },
+   "QQQ": {
+    "n": 16,
+    "wr": 68.8,
+    "ret_gross": 1534.9,
+    "ret_net": 1508.9,
+    "dd": 13.5,
+    "bh_avg": 677.0
+   },
+   "DIA": {
+    "n": 16,
+    "wr": 68.8,
+    "ret_gross": 253.8,
+    "ret_net": 248.2,
+    "dd": 26.2,
+    "bh_avg": 738.0
+   },
+   "IWM": {
+    "n": 19,
+    "wr": 63.2,
+    "ret_gross": 71.4,
+    "ret_net": 68.1,
+    "dd": 41.5,
+    "bh_avg": 633.0
+   }
+  },
+  "insample": {
+   "n": 41,
+   "wr": 68.3,
+   "ret_gross": 133.0,
+   "ret_net": 130.6,
+   "dd": 32.1,
+   "bh_avg": 102.0
+  },
+  "outsample": {
+   "n": 19,
+   "wr": 68.4,
+   "ret_gross": 73.2,
+   "ret_net": 72.4,
+   "dd": 41.5,
+   "bh_avg": 360.0
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "OK",
+   "flags": []
+  },
+  "spec": {
+   "universe": [
+    "SPY",
+    "QQQ",
+    "DIA",
+    "IWM"
+   ],
+   "filter": null,
+   "setup": {
+    "kind": "golden_cross",
+    "n": 50,
+    "slow": 200
+   },
+   "entry": "next_open",
+   "exit": {
+    "kind": "death_cross"
+   },
+   "sl": null,
+   "leverage": 1
+  },
+  "source": null,
+  "trade_sample": {
+   "SPY": {
+    "total": 13,
+    "trades": [
+     {
+      "entry": "2002-04-22",
+      "exit": "2002-05-17",
+      "reason": "EXIT",
+      "entry_i": 575,
+      "exit_i": 594,
+      "px_in": 72.09659332834416,
+      "px_out": 70.99313300200309,
+      "gross": -1.5305304666971664,
+      "net": -1.6289753188630685
+     },
+     {
+      "entry": "2003-05-13",
+      "exit": "2004-08-25",
+      "reason": "EXIT",
+      "entry_i": 842,
+      "exit_i": 1166,
+      "px_in": 61.678208980071325,
+      "px_out": 73.38971225844487,
+      "gross": 18.988072889985542,
+      "net": 18.869114564113776
+     },
+     {
+      "entry": "2004-10-28",
+      "exit": "2006-07-25",
+      "reason": "EXIT",
+      "entry_i": 1211,
+      "exit_i": 1648,
+      "px_in": 75.33169451636381,
+      "px_out": 87.01830914456643,
+      "gross": 15.513542743504871,
+      "net": 15.39805807914707
+     },
+     {
+      "entry": "2006-08-30",
+      "exit": "2007-12-28",
+      "reason": "EXIT",
+      "entry_i": 1674,
+      "exit_i": 2008,
+      "px_in": 90.3960013557418,
+      "px_out": 105.53889012191624,
+      "gross": 16.75172412392618,
+      "net": 16.6350015877333
+     },
+     {
+      "entry": "2009-06-19",
+      "exit": "2010-07-07",
+      "reason": "EXIT",
+      "entry_i": 2379,
+      "exit_i": 2642,
+      "px_in": 68.22751672807041,
+      "px_out": 77.45846843456319,
+      "gross": 13.529660977232872,
+      "net": 13.416159698670892
+     },
+     {
+      "entry": "2010-10-14",
+      "exit": "2011-08-17",
+      "reason": "EXIT",
+      "entry_i": 2712,
+      "exit_i": 2924,
+      "px_in": 88.95798622510284,
+      "px_out": 92.12896677954319,
+      "gross": 3.5645822134691363,
+      "net": 3.4610435224012415
+     },
+     {
+      "entry": "2012-01-24",
+      "exit": "2015-09-03",
+      "reason": "EXIT",
+      "entry_i": 3033,
+      "exit_i": 3942,
+      "px_in": 101.3691700993292,
+      "px_out": 163.22371966025386,
+      "gross": 61.01909436598414,
+      "net": 60.85811552639178
+     },
+     {
+      "entry": "2015-12-10",
+      "exit": "2016-01-15",
+      "reason": "EXIT",
+      "entry_i": 4010,
+      "exit_i": 4034,
+      "px_in": 171.73000594480803,
+      "px_out": 157.06797720715764,
+      "gross": -8.537837436727624,
+      "net": -8.629276733750245
+     },
+     {
+      "entry": "2019-03-27",
+      "exit": "2020-03-31",
+      "reason": "EXIT",
+      "entry_i": 4837,
+      "exit_i": 5092,
+      "px_in": 251.95732485872628,
+      "px_out": 238.3102970650611,
+      "gross": -5.416404465048652,
+      "net": -5.510964414684705
+     },
+     {
+      "entry": "2020-07-07",
+      "exit": "2022-03-16",
+      "reason": "EXIT",
+      "entry_i": 5159,
+      "exit_i": 5586,
+      "px_in": 289.7185064452864,
+      "px_out": 403.4897960439771,
+      "gross": 39.269596890655144,
+      "net": 39.13036211116372
+     },
+     {
+      "entry": "2023-01-27",
+      "exit": "2025-04-16",
+      "reason": "EXIT",
+      "entry_i": 5804,
+      "exit_i": 6360,
+      "px_in": 385.0170905721622,
+      "px_out": 523.0046168579402,
+      "gross": 35.839324971449685,
+      "net": 35.703519606309484
+     },
+     {
+      "entry": "2016-04-21",
+      "exit": "2018-12-12",
+      "reason": "EXIT",
+      "entry_i": 4100,
+      "exit_i": 4766,
+      "px_in": 177.6159432002911,
+      "px_out": 237.29484374578166,
+      "gross": 33.599968263092705,
+      "net": 33.46640169482169
+     },
+     {
+      "entry": "2025-06-30",
+      "exit": "2026-12-04",
+      "reason": "OPEN",
+      "entry_i": 6410,
+      "exit_i": 6771,
+      "px_in": 609.1016997321157,
+      "px_out": 729.450012,
+      "gross": 19.758328095425416,
+      "net": 19.63859970691204
+     }
+    ]
+   },
+   "QQQ": {
+    "total": 16,
+    "trades": [
+     {
+      "entry": "2003-01-27",
+      "exit": "2003-02-12",
+      "reason": "EXIT",
+      "entry_i": 768,
+      "exit_i": 780,
+      "px_in": 20.580986352113356,
+      "px_out": 20.261117525608732,
+      "gross": -1.554195804963343,
+      "net": -1.6526169977073124
+     },
+     {
+      "entry": "2003-03-04",
+      "exit": "2004-07-21",
+      "reason": "EXIT",
+      "entry_i": 793,
+      "exit_i": 1141,
+      "px_in": 20.757760332244896,
+      "px_out": 29.95304442947416,
+      "gross": 44.29805504086779,
+      "net": 44.1537930603407
+     },
+     {
+      "entry": "2004-11-10",
+      "exit": "2005-04-29",
+      "reason": "EXIT",
+      "entry_i": 1220,
+      "exit_i": 1337,
+      "px_in": 31.940345283928416,
+      "px_out": 29.755345054316752,
+      "gross": -6.840878550900021,
+      "net": -6.934014382568742
+     },
+     {
+      "entry": "2005-07-14",
+      "exit": "2006-06-15",
+      "reason": "EXIT",
+      "entry_i": 1389,
+      "exit_i": 1621,
+      "px_in": 32.90576451427082,
+      "px_out": 32.308336500670244,
+      "gross": -1.8155725065785333,
+      "net": -1.9137323879650614
+     },
+     {
+      "entry": "2006-10-24",
+      "exit": "2008-02-04",
+      "reason": "EXIT",
+      "entry_i": 1712,
+      "exit_i": 2032,
+      "px_in": 36.134811697191545,
+      "px_out": 39.11877777925224,
+      "gross": 8.257870850597548,
+      "net": 8.149640044214678
+     },
+     {
+      "entry": "2008-06-25",
+      "exit": "2008-07-11",
+      "reason": "EXIT",
+      "entry_i": 2131,
+      "exit_i": 2142,
+      "px_in": 40.40577021706538,
+      "px_out": 38.51482852973792,
+      "gross": -4.67988031701676,
+      "net": -4.775176606669806
+     },
+     {
+      "entry": "2009-06-02",
+      "exit": "2010-07-22",
+      "reason": "EXIT",
+      "entry_i": 2366,
+      "exit_i": 2653,
+      "px_in": 31.223544199349842,
+      "px_out": 39.402207837666595,
+      "gross": 26.1938990208775,
+      "net": 26.067736670331378
+     },
+     {
+      "entry": "2010-09-24",
+      "exit": "2011-08-19",
+      "reason": "EXIT",
+      "entry_i": 2698,
+      "exit_i": 2926,
+      "px_in": 42.94056064890103,
+      "px_out": 44.23581833157127,
+      "gross": 3.0163967658940916,
+      "net": 2.913406123227391
+     },
+     {
+      "entry": "2015-11-13",
+      "exit": "2016-02-08",
+      "reason": "EXIT",
+      "entry_i": 3992,
+      "exit_i": 4049,
+      "px_in": 103.10372293977505,
+      "px_out": 89.25500610863051,
+      "gross": -13.431830040932525,
+      "net": -13.5183765688491
+     },
+     {
+      "entry": "2011-12-06",
+      "exit": "2012-12-18",
+      "reason": "EXIT",
+      "entry_i": 3001,
+      "exit_i": 3260,
+      "px_in": 50.35641262909957,
+      "px_out": 58.52732637791669,
+      "gross": 16.226163307144258,
+      "net": 16.109966200377947
+     },
+     {
+      "entry": "2016-05-04",
+      "exit": "2018-12-04",
+      "reason": "EXIT",
+      "entry_i": 4109,
+      "exit_i": 4761,
+      "px_in": 97.70103005855796,
+      "px_out": 163.0432875263591,
+      "gross": 66.87980406003673,
+      "net": 66.7129659759277
+     },
+     {
+      "entry": "2023-03-13",
+      "exit": "2025-04-14",
+      "reason": "EXIT",
+      "entry_i": 5834,
+      "exit_i": 6358,
+      "px_in": 280.6958559331449,
+      "px_out": 461.2346094433667,
+      "gross": 64.31828247340489,
+      "net": 64.15400527050214
+     },
+     {
+      "entry": "2013-01-23",
+      "exit": "2015-10-02",
+      "reason": "EXIT",
+      "entry_i": 3283,
+      "exit_i": 3962,
+      "px_in": 60.35413754719156,
+      "px_out": 93.1510312436331,
+      "gross": 54.34075446906566,
+      "net": 54.186452299785245
+     },
+     {
+      "entry": "2020-05-20",
+      "exit": "2022-03-02",
+      "reason": "EXIT",
+      "entry_i": 5127,
+      "exit_i": 5576,
+      "px_in": 221.17112966062118,
+      "px_out": 333.40287857962556,
+      "gross": 50.74430333254607,
+      "net": 50.59359671528938
+     },
+     {
+      "entry": "2025-06-24",
+      "exit": "2026-12-04",
+      "reason": "OPEN",
+      "entry_i": 6406,
+      "exit_i": 6771,
+      "px_in": 533.7604988070705,
+      "px_out": 657.0,
+      "gross": 23.088913748462847,
+      "net": 22.96585560694282
+     },
+     {
+      "entry": "2019-04-02",
+      "exit": "2020-05-01",
+      "reason": "EXIT",
+      "entry_i": 4841,
+      "exit_i": 5114,
+      "px_in": 174.1366854973523,
+      "px_out": 206.7155013722031,
+      "gross": 18.70876075411816,
+      "net": 18.590081670554248
+     }
+    ]
+   },
+   "DIA": {
+    "total": 16,
+    "trades": [
+     {
+      "entry": "2001-02-07",
+      "exit": "2001-03-16",
+      "reason": "EXIT",
+      "entry_i": 277,
+      "exit_i": 303,
+      "px_in": 62.7998574129865,
+      "px_out": 57.32857902095577,
+      "gross": -8.71224652000453,
+      "net": -8.803511451546154
+     },
+     {
+      "entry": "2001-06-07",
+      "exit": "2001-08-16",
+      "reason": "EXIT",
+      "entry_i": 360,
+      "exit_i": 409,
+      "px_in": 63.69327345641753,
+      "px_out": 59.70713840805755,
+      "gross": -6.258329698013576,
+      "net": -6.352047932897975
+     },
+     {
+      "entry": "2002-03-07",
+      "exit": "2002-07-05",
+      "reason": "EXIT",
+      "entry_i": 544,
+      "exit_i": 627,
+      "px_in": 62.17287588289616,
+      "px_out": 53.775779371163324,
+      "gross": -13.50604486681448,
+      "net": -13.592517198458875
+     },
+     {
+      "entry": "2003-05-16",
+      "exit": "2004-08-18",
+      "reason": "EXIT",
+      "entry_i": 845,
+      "exit_i": 1161,
+      "px_in": 52.12831348767434,
+      "px_out": 61.133350147072214,
+      "gross": 17.274751582989722,
+      "net": 17.157506150094658
+     },
+     {
+      "entry": "2004-12-01",
+      "exit": "2005-06-02",
+      "reason": "EXIT",
+      "entry_i": 1234,
+      "exit_i": 1360,
+      "px_in": 64.7319435782889,
+      "px_out": 65.69458314862048,
+      "gross": 1.4871167419333364,
+      "net": 1.3856549969705867
+     },
+     {
+      "entry": "2005-06-28",
+      "exit": "2005-10-31",
+      "reason": "EXIT",
+      "entry_i": 1378,
+      "exit_i": 1465,
+      "px_in": 64.55790127088186,
+      "px_out": 65.65435289086295,
+      "gross": 1.6984003482090282,
+      "net": 1.5967273724609043
+     },
+     {
+      "entry": "2005-11-08",
+      "exit": "2008-01-09",
+      "reason": "EXIT",
+      "entry_i": 1471,
+      "exit_i": 2015,
+      "px_in": 66.41647957859934,
+      "px_out": 83.32237567890955,
+      "gross": 25.454369469106307,
+      "net": 25.328946463229585
+     },
+     {
+      "entry": "2009-06-29",
+      "exit": "2010-07-12",
+      "reason": "EXIT",
+      "entry_i": 2385,
+      "exit_i": 2645,
+      "px_in": 58.36322695599472,
+      "px_out": 72.169422419504,
+      "gross": 23.655641032184562,
+      "net": 23.53201630506263
+     },
+     {
+      "entry": "2019-03-15",
+      "exit": "2020-03-24",
+      "reason": "EXIT",
+      "entry_i": 4829,
+      "exit_i": 5087,
+      "px_in": 224.1615775144675,
+      "px_out": 174.79002336532372,
+      "gross": -22.02498514535004,
+      "net": -22.102940666450966
+     },
+     {
+      "entry": "2015-12-10",
+      "exit": "2016-01-21",
+      "reason": "EXIT",
+      "entry_i": 4010,
+      "exit_i": 4037,
+      "px_in": 141.29478190078666,
+      "px_out": 127.64906575781482,
+      "gross": -9.657622142446476,
+      "net": -9.74794193470957
+     },
+     {
+      "entry": "2010-09-21",
+      "exit": "2011-09-01",
+      "reason": "EXIT",
+      "entry_i": 2695,
+      "exit_i": 2935,
+      "px_in": 76.6929150058653,
+      "px_out": 84.8638677488489,
+      "gross": 10.654116801217818,
+      "net": 10.543490347945816
+     },
+     {
+      "entry": "2011-12-22",
+      "exit": "2015-08-24",
+      "reason": "EXIT",
+      "entry_i": 3013,
+      "exit_i": 3934,
+      "px_in": 89.34426069523873,
+      "px_out": 125.03372842464319,
+      "gross": 39.94601046747079,
+      "net": 39.80609944350597
+     },
+     {
+      "entry": "2016-04-14",
+      "exit": "2018-12-24",
+      "reason": "EXIT",
+      "entry_i": 4095,
+      "exit_i": 4774,
+      "px_in": 145.66722161269868,
+      "px_out": 192.5569781391936,
+      "gross": 32.189641573013475,
+      "net": 32.05748497885086
+     },
+     {
+      "entry": "2020-07-31",
+      "exit": "2022-03-11",
+      "reason": "EXIT",
+      "entry_i": 5177,
+      "exit_i": 5583,
+      "px_in": 236.34984189402763,
+      "px_out": 307.9343722417472,
+      "gross": 30.28753045657462,
+      "net": 30.15727549800069
+     },
+     {
+      "entry": "2025-07-11",
+      "exit": "2026-12-04",
+      "reason": "OPEN",
+      "entry_i": 6418,
+      "exit_i": 6771,
+      "px_in": 434.9582413120926,
+      "px_out": 509.01001,
+      "gross": 17.0250294521431,
+      "net": 16.908033678948332
+     },
+     {
+      "entry": "2022-12-13",
+      "exit": "2025-04-22",
+      "reason": "EXIT",
+      "entry_i": 5774,
+      "exit_i": 6363,
+      "px_in": 325.7365505105555,
+      "px_out": 377.12898137774624,
+      "gross": 15.77729941163768,
+      "net": 15.661551056550893
+     }
+    ]
+   },
+   "IWM": {
+    "total": 19,
+    "trades": [
+     {
+      "entry": "2001-06-14",
+      "exit": "2001-09-17",
+      "reason": "EXIT",
+      "entry_i": 264,
+      "exit_i": 325,
+      "px_in": 35.936279810264296,
+      "px_out": 29.54159005988024,
+      "gross": -17.794523484753068,
+      "net": -17.876708409899177
+     },
+     {
+      "entry": "2002-01-10",
+      "exit": "2002-07-16",
+      "reason": "EXIT",
+      "entry_i": 405,
+      "exit_i": 533,
+      "px_in": 35.5931493012066,
+      "px_out": 29.468091127837333,
+      "gross": -17.20853111798576,
+      "net": -17.291301889000543
+     },
+     {
+      "entry": "2003-05-13",
+      "exit": "2004-08-09",
+      "reason": "EXIT",
+      "entry_i": 741,
+      "exit_i": 1053,
+      "px_in": 30.667186585809578,
+      "px_out": 38.76124951476728,
+      "gross": 26.39323599610215,
+      "net": 26.266874358415038
+     },
+     {
+      "entry": "2004-11-01",
+      "exit": "2005-05-31",
+      "reason": "EXIT",
+      "entry_i": 1112,
+      "exit_i": 1257,
+      "px_in": 43.57921499000939,
+      "px_out": 46.364522925022044,
+      "gross": 6.391367847381346,
+      "net": 6.285003077375939
+     },
+     {
+      "entry": "2005-06-29",
+      "exit": "2006-07-24",
+      "reason": "EXIT",
+      "entry_i": 1278,
+      "exit_i": 1546,
+      "px_in": 48.23806919929449,
+      "px_out": 51.35370804155497,
+      "gross": 6.458879664914208,
+      "net": 6.35244739996923
+     },
+     {
+      "entry": "2006-10-19",
+      "exit": "2007-09-11",
+      "reason": "EXIT",
+      "entry_i": 1608,
+      "exit_i": 1831,
+      "px_in": 58.005726125386964,
+      "px_out": 59.5946934028643,
+      "gross": 2.7393283105233035,
+      "net": 2.6366146670448565
+     },
+     {
+      "entry": "2008-09-16",
+      "exit": "2008-10-09",
+      "reason": "EXIT",
+      "entry_i": 2087,
+      "exit_i": 2104,
+      "px_in": 52.93891843257076,
+      "px_out": 43.54408762537537,
+      "gross": -17.74654844745601,
+      "net": -17.82878133564566
+     },
+     {
+      "entry": "2009-06-19",
+      "exit": "2010-08-10",
+      "reason": "EXIT",
+      "entry_i": 2278,
+      "exit_i": 2565,
+      "px_in": 40.91019945265431,
+      "px_out": 52.395403268066254,
+      "gross": 28.074181913250882,
+      "net": 27.946139749883137
+     },
+     {
+      "entry": "2019-11-07",
+      "exit": "2020-03-19",
+      "reason": "EXIT",
+      "entry_i": 4893,
+      "exit_i": 4983,
+      "px_in": 146.5702289658481,
+      "px_out": 91.77901929630626,
+      "gross": -37.382222881229566,
+      "net": -37.44482500390405
+     },
+     {
+      "entry": "2023-07-05",
+      "exit": "2023-10-16",
+      "reason": "EXIT",
+      "entry_i": 5811,
+      "exit_i": 5883,
+      "px_in": 180.1559402279426,
+      "px_out": 166.1154981290365,
+      "gross": -7.793493837139875,
+      "net": -7.885677291676196
+     },
+     {
+      "entry": "2023-01-23",
+      "exit": "2023-04-26",
+      "reason": "EXIT",
+      "entry_i": 5699,
+      "exit_i": 5764,
+      "px_in": 177.37178346902184,
+      "px_out": 165.35330211381017,
+      "gross": -6.775869938360691,
+      "net": -6.869070762389795
+     },
+     {
+      "entry": "2019-04-29",
+      "exit": "2019-10-08",
+      "reason": "EXIT",
+      "entry_i": 4758,
+      "exit_i": 4871,
+      "px_in": 144.5233452900634,
+      "px_out": 135.2659917732334,
+      "gross": -6.405438165197575,
+      "net": -6.499009328391903
+     },
+     {
+      "entry": "2014-12-17",
+      "exit": "2015-09-04",
+      "reason": "EXIT",
+      "entry_i": 3662,
+      "exit_i": 3842,
+      "px_in": 97.36394816267841,
+      "px_out": 97.47938171895052,
+      "gross": 0.11855882844771237,
+      "net": 0.018465299258996204
+     },
+     {
+      "entry": "2016-05-23",
+      "exit": "2018-11-15",
+      "reason": "EXIT",
+      "entry_i": 4021,
+      "exit_i": 4648,
+      "px_in": 96.93804006743623,
+      "px_out": 134.48384269134587,
+      "gross": 38.73175339401374,
+      "net": 38.59305632355807
+     },
+     {
+      "entry": "2012-02-08",
+      "exit": "2014-10-01",
+      "reason": "EXIT",
+      "entry_i": 2943,
+      "exit_i": 3608,
+      "px_in": 67.93040594706714,
+      "px_out": 93.63696030500451,
+      "gross": 37.84248599657785,
+      "net": 37.704677971202784
+     },
+     {
+      "entry": "2020-08-12",
+      "exit": "2022-01-20",
+      "reason": "EXIT",
+      "entry_i": 5084,
+      "exit_i": 5447,
+      "px_in": 147.18361100762965,
+      "px_out": 193.65422263443486,
+      "gross": 31.573224293563683,
+      "net": 31.441683962576228
+     },
+     {
+      "entry": "2025-08-05",
+      "exit": "2026-11-20",
+      "reason": "EXIT",
+      "entry_i": 6334,
+      "exit_i": 6661,
+      "px_in": 217.7240658856007,
+      "px_out": 263.320007,
+      "gross": 20.942076811277644,
+      "net": 20.821164969985606
+     }
+    ]
+   }
+  }
+ },
+ "bb20_2_trend_exit_upper": {
+  "kind": "catalog_bb2",
+  "agg": {
+   "n": 225,
+   "wr": 83.1,
+   "ret_gross": 437.0,
+   "ret_net": 407.6,
+   "dd": 29.4,
+   "bh_avg": 693
+  },
+  "per_sym": null,
+  "insample": {
+   "n": 120,
+   "wr": 84.2,
+   "ret_gross": null,
+   "ret_net": 129.3,
+   "dd": null,
+   "bh_avg": null
+  },
+  "outsample": {
+   "n": 102,
+   "wr": 82.4,
+   "ret_gross": null,
+   "ret_net": 107.6,
+   "dd": null,
+   "bh_avg": null
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "OK",
+   "flags": []
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "web:spec::dip_2down_nosl_all4": {
+  "kind": "web",
+  "agg": {
+   "n": 2532,
+   "wr": 69.0,
+   "ret_gross": 769.6,
+   "ret_net": 361.7,
+   "dd": 44.2,
+   "bh_avg": 694.0
+  },
+  "per_sym": {
+   "SPY": {
+    "n": 642,
+    "wr": 69.3,
+    "ret_gross": 853.6,
+    "ret_net": 401.8,
+    "dd": 22.7,
+    "bh_avg": 727.0
+   },
+   "QQQ": {
+    "n": 631,
+    "wr": 68.9,
+    "ret_gross": 1505.0,
+    "ret_net": 753.8,
+    "dd": 34.3,
+    "bh_avg": 677.0
+   },
+   "DIA": {
+    "n": 621,
+    "wr": 69.1,
+    "ret_gross": 500.9,
+    "ret_net": 222.9,
+    "dd": 27.9,
+    "bh_avg": 738.0
+   },
+   "IWM": {
+    "n": 638,
+    "wr": 68.8,
+    "ret_gross": 521.8,
+    "ret_net": 228.5,
+    "dd": 44.2,
+    "bh_avg": 633.0
+   }
+  },
+  "insample": {
+   "n": 1517,
+   "wr": 68.1,
+   "ret_gross": 262.1,
+   "ret_net": 147.8,
+   "dd": 40.5,
+   "bh_avg": 102.0
+  },
+  "outsample": {
+   "n": 1004,
+   "wr": 70.8,
+   "ret_gross": 152.1,
+   "ret_net": 96.1,
+   "dd": 44.2,
+   "bh_avg": 360.0
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "REVISAR",
+   "flags": [
+    "slip_fragil"
+   ]
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "ibs_buy02_exit08_notrend": {
+  "kind": "catalog_bb2",
+  "agg": {
+   "n": 2775,
+   "wr": 65.8,
+   "ret_gross": 789.6,
+   "ret_net": 344.4,
+   "dd": 48.3,
+   "bh_avg": 693
+  },
+  "per_sym": null,
+  "insample": {
+   "n": 1677,
+   "wr": 65.8,
+   "ret_gross": null,
+   "ret_net": 137.7,
+   "dd": null,
+   "bh_avg": null
+  },
+  "outsample": {
+   "n": 1088,
+   "wr": 66.0,
+   "ret_gross": null,
+   "ret_net": 97.2,
+   "dd": null,
+   "bh_avg": null
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "REVISAR",
+   "flags": [
+    "slip_fragil"
+   ]
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "willr5_90_exit_sma5": {
+  "kind": "catalog_bb2",
+  "agg": {
+   "n": 1400,
+   "wr": 71.7,
+   "ret_gross": 486.7,
+   "ret_net": 313.4,
+   "dd": 23.5,
+   "bh_avg": 693
+  },
+  "per_sym": null,
+  "insample": {
+   "n": 890,
+   "wr": 71.0,
+   "ret_gross": null,
+   "ret_net": 172.5,
+   "dd": null,
+   "bh_avg": null
+  },
+  "outsample": {
+   "n": 504,
+   "wr": 73.0,
+   "ret_gross": null,
+   "ret_net": 59.4,
+   "dd": null,
+   "bh_avg": null
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "OK",
+   "flags": []
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "web:spec::rsi2_lvl15_tp8_sl3_hold30": {
+  "kind": "web",
+  "agg": {
+   "n": 1182,
+   "wr": 41.6,
+   "ret_gross": 424.8,
+   "ret_net": 290.5,
+   "dd": 59.0,
+   "bh_avg": 694.0
+  },
+  "per_sym": {
+   "SPY": {
+    "n": 270,
+    "wr": 44.1,
+    "ret_gross": 343.7,
+    "ret_net": 238.7,
+    "dd": 46.4,
+    "bh_avg": 727.0
+   },
+   "QQQ": {
+    "n": 341,
+    "wr": 37.8,
+    "ret_gross": 417.5,
+    "ret_net": 268.0,
+    "dd": 59.0,
+    "bh_avg": 677.0
+   },
+   "DIA": {
+    "n": 252,
+    "wr": 46.4,
+    "ret_gross": 336.3,
+    "ret_net": 239.1,
+    "dd": 39.7,
+    "bh_avg": 738.0
+   },
+   "IWM": {
+    "n": 319,
+    "wr": 39.8,
+    "ret_gross": 657.1,
+    "ret_net": 450.3,
+    "dd": 39.1,
+    "bh_avg": 633.0
+   }
+  },
+  "insample": {
+   "n": 741,
+   "wr": 38.9,
+   "ret_gross": 93.8,
+   "ret_net": 61.0,
+   "dd": 59.0,
+   "bh_avg": 102.0
+  },
+  "outsample": {
+   "n": 429,
+   "wr": 46.9,
+   "ret_gross": 175.2,
+   "ret_net": 147.2,
+   "dd": 33.9,
+   "bh_avg": 360.0
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "REVISAR",
+   "flags": [
+    "winrate_bajo"
+   ]
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "web:spec::cutler_all4_exitsma5": {
+  "kind": "web",
+  "agg": {
+   "n": 1747,
+   "wr": 68.5,
+   "ret_gross": 464.5,
+   "ret_net": 264.7,
+   "dd": 31.0,
+   "bh_avg": 694.0
+  },
+  "per_sym": {
+   "SPY": {
+    "n": 442,
+    "wr": 69.5,
+    "ret_gross": 372.3,
+    "ret_net": 203.5,
+    "dd": 29.5,
+    "bh_avg": 727.0
+   },
+   "QQQ": {
+    "n": 448,
+    "wr": 70.1,
+    "ret_gross": 1855.4,
+    "ret_net": 1149.2,
+    "dd": 24.4,
+    "bh_avg": 677.0
+   },
+   "DIA": {
+    "n": 430,
+    "wr": 65.3,
+    "ret_gross": 143.7,
+    "ret_net": 58.5,
+    "dd": 28.4,
+    "bh_avg": 738.0
+   },
+   "IWM": {
+    "n": 427,
+    "wr": 68.9,
+    "ret_gross": 351.1,
+    "ret_net": 194.3,
+    "dd": 31.0,
+    "bh_avg": 633.0
+   }
+  },
+  "insample": {
+   "n": 1065,
+   "wr": 68.8,
+   "ret_gross": 224.5,
+   "ret_net": 148.6,
+   "dd": 27.0,
+   "bh_avg": 102.0
+  },
+  "outsample": {
+   "n": 671,
+   "wr": 68.3,
+   "ret_gross": 84.2,
+   "ret_net": 55.7,
+   "dd": 31.0,
+   "bh_avg": 360.0
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "REVISAR",
+   "flags": [
+    "slip_fragil"
+   ]
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ },
+ "web:spec::rsi2_tp6_sl3_lvl20": {
+  "kind": "web",
+  "agg": {
+   "n": 1526,
+   "wr": 46.1,
+   "ret_gross": 369.9,
+   "ret_net": 220.8,
+   "dd": 52.2,
+   "bh_avg": 694.0
+  },
+  "per_sym": {
+   "SPY": {
+    "n": 350,
+    "wr": 49.1,
+    "ret_gross": 319.9,
+    "ret_net": 195.9,
+    "dd": 46.5,
+    "bh_avg": 727.0
+   },
+   "QQQ": {
+    "n": 443,
+    "wr": 41.5,
+    "ret_gross": 234.5,
+    "ret_net": 114.8,
+    "dd": 52.2,
+    "bh_avg": 677.0
+   },
+   "DIA": {
+    "n": 340,
+    "wr": 51.8,
+    "ret_gross": 612.9,
+    "ret_net": 407.4,
+    "dd": 46.2,
+    "bh_avg": 738.0
+   },
+   "IWM": {
+    "n": 393,
+    "wr": 43.5,
+    "ret_gross": 386.8,
+    "ret_net": 228.5,
+    "dd": 38.6,
+    "bh_avg": 633.0
+   }
+  },
+  "insample": {
+   "n": 950,
+   "wr": 44.0,
+   "ret_gross": 87.7,
+   "ret_net": 48.0,
+   "dd": 52.2,
+   "bh_avg": 102.0
+  },
+  "outsample": {
+   "n": 567,
+   "wr": 50.3,
+   "ret_gross": 163.0,
+   "ret_net": 128.2,
+   "dd": 36.5,
+   "bh_avg": 360.0
+  },
+  "error": null,
+  "audit_flags": {
+   "status": "REVISAR",
+   "flags": [
+    "slip_fragil"
+   ]
+  },
+  "spec": null,
+  "source": null,
+  "note_runner": "corre por runner bb_extra/bb_extra2 (sin fechas de trade expuestas)"
+ }
+}
