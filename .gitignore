@@ -29,3 +29,4 @@ Thumbs.db
 *.key
 id_rsa*
 .netrc
+research-state/
