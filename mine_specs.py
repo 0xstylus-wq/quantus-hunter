@@ -18,6 +18,7 @@ Diseno anti-fallo (lo importante es NO fallar en el diseno):
 
 Uso: python3 mine_specs.py [--out cache/mine_specs.json] [--side long|short|both]
 """
+import hashlib
 import json, os, sys, itertools
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -167,6 +168,15 @@ def build_specs(side="long", universe=None, include_sl=True):
                     }
                     specs.append(spec)
     return specs
+
+
+def signature(spec):
+    fields = ("universe", "filter", "setup", "exit", "sl", "side")
+    # Preserve historic IDs for default next-open 1x configurations.
+    payload = {k: spec[k] for k in fields}
+    if spec.get("entry", "next_open") != "next_open" or spec.get("leverage", 1) != 1:
+        payload.update(entry=spec.get("entry", "next_open"), leverage=spec.get("leverage", 1))
+    return hashlib.md5(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def main():

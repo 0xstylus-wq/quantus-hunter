@@ -1,5 +1,8 @@
 # Mining Exhaustivo — Reporte Final (2026-12-04)
 
+> **Resultados históricos.** Las cifras publicadas preceden a la corrección del motor y del proceso de selección. Requieren un nuevo cálculo antes de usarse para clasificar estrategias.
+
+
 ## Resumen ejecutivo
 
 Se minaron **188.672 specs** (135.168 long + 53.504 short) sobre SPY/QQQ/DIA/IWM con el

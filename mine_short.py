@@ -100,6 +100,11 @@ def run_short_strategy(strat, data, commission=COMMISSION):
                 j = e
                 while j < n:
                     r = rows[j]
+                    # exits espejo
+                    if ex['kind'] == 'below_sma' and j > e and ind['sma_x'][j-1] is not None and closes[j-1] < ind['sma_x'][j-1]:
+                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
+                    if ex['kind'] == 'above_sma' and j > e and ind['sma_x'][j-1] is not None and closes[j-1] > ind['sma_x'][j-1]:
+                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
                     # SL short: precio SUBE por encima del stop (gap-through pesimista)
                     if sl > 0 and r['h'] >= sl:
                         exit_px = r['o'] if r['o'] > sl else sl
@@ -107,11 +112,6 @@ def run_short_strategy(strat, data, commission=COMMISSION):
                     # TP short: precio baja hasta el target
                     if tp and r['l'] <= px_in * (1 - tp/100.0):
                         exit_px, exit_i, reason = px_in * (1 - tp/100.0), j, 'TP'; break
-                    # exits espejo
-                    if ex['kind'] == 'below_sma' and j > e and ind['sma_x'][j-1] is not None and closes[j-1] < ind['sma_x'][j-1]:
-                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
-                    if ex['kind'] == 'above_sma' and j > e and ind['sma_x'][j-1] is not None and closes[j-1] > ind['sma_x'][j-1]:
-                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
                     if ex['kind'] == 'max_hold' and j >= e + ex.get('days', 999):
                         exit_px, exit_i, reason = closes[j], j, 'TIME'; break
                     if ex['kind'] == 'tp_sl' and ex.get('max_hold_days') and j >= e + ex['max_hold_days']:
@@ -120,13 +120,13 @@ def run_short_strategy(strat, data, commission=COMMISSION):
                 if exit_px is None:
                     exit_px, exit_i, reason = rows[n-1]['c'], n-1, 'OPEN'
                 # PnL short: ganas cuando el precio baja
-                gross = (px_in/exit_px - 1.0) * 100
-                net = ((px_in*(1-commission))/(exit_px/(1-commission)) - 1.0) * 100
+                gross = (1.0 - exit_px/px_in) * 100
+                net = (1 - exit_px/px_in - commission * (1 + exit_px/px_in)) * 100
                 lev = strat.get('leverage', 1)
                 trades.append(dict(entry=rows[e]['date'], exit=rows[exit_i]['date'], reason=reason,
                                    entry_i=e, exit_i=exit_i, px_in=px_in, px_out=exit_px,
                                    gross=gross*lev if lev != 1 else gross, net=net*lev if lev != 1 else net))
-                i = exit_i + 1 if reason != 'OPEN' else n
+                i = exit_i if reason != 'OPEN' else n
             else:
                 i += 1
 
@@ -135,6 +135,8 @@ def run_short_strategy(strat, data, commission=COMMISSION):
         for t in trades:
             eq_g *= (1+t['gross']/100); eq_n *= (1+t['net']/100)
             peak = max(peak, eq_n); dd = max(dd, (peak-eq_n)/peak*100)
+        from engine import _mtm_drawdown
+        dd, eq_n = _mtm_drawdown(rows, trades, strat.get("leverage", 1), commission, short=True)
         bh = (closes[-1]/max(closes[30], 1)-1)*100
         per_sym[sym] = dict(n=len(trades),
                             wr=100.0*len(wins)/len(trades) if trades else None,

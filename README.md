@@ -1,5 +1,8 @@
 # Quantus Hunter
 
+> **Resultados históricos.** Las cifras publicadas preceden a la corrección del motor y del proceso de selección. Requieren un nuevo cálculo antes de usarse para clasificar estrategias.
+
+
 Pipeline automatizado de caza, backtest y auditoría de estrategias de trading sobre ETFs US (SPY/QQQ/DIA/IWM), con mining exhaustivo de ~189k especificaciones y validación estadística dura.
 
 ## Qué hace

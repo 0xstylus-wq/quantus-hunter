@@ -1,5 +1,8 @@
 # Caza de estrategias — Leaderboard v6 (2026-12-04, mining exhaustivo 188k specs cerrado)
 
+> **Resultados históricos.** Las cifras publicadas preceden a la corrección del motor y del proceso de selección. Requieren un nuevo cálculo antes de usarse para clasificar estrategias.
+
+
 Pipeline: descubrimiento web -> specs declarativas -> engine.py (fuente unica del loop, gap-through) -> auditoria flags -> stress de costos top-15 (FIX tp_sl/max_hold_days: paridad s=0 diff 0.00) -> walk-forward post-fix -> **mining exhaustivo 188.672 specs** (ver MINING_EXHAUSTIVO.md + SINTESIS_FINAL_MINING.md).
 
 **Veredicto del mining (v6):** ninguna regla bate al B&H en CAGR absoluto (3ra confirmacion independiente). El portafolio eq-peso {willr5_real, rsi2_tp6_sl3, gc20x100} SI bate en Calmar (0.17 vs 0.10) y Sharpe (0.57 vs 0.48) con dd max 36.8% vs 83%. Shorts standalone: descartados (0 estables en walk-forward). Leverage x2 sobre QQQ: CAGR 14.7%, dd 62.9%, Sharpe 0.64.

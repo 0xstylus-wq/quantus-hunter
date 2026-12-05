@@ -124,10 +124,7 @@ def main():
     # FIX auditor generador 2026-12-04 (bug P1, version final): los nombres NO son univocos.
     # mine_results.json ahora guarda 'firma' (md5 de universe+filter+setup+exit+sl+side) — 
     # joinear por firma garantiza que el bootstrap use la spec EXACTA del result.
-    import hashlib
-    def _firma(sp):
-        return hashlib.md5(json.dumps({k: sp[k] for k in ("universe", "filter", "setup", "exit", "sl", "side")},
-                                      sort_keys=True).encode()).hexdigest()[:12]
+    from mine_specs import signature as _firma
     specs_by_firma = {}
     for sp in json.load(open(os.path.join(BASE, "cache", "mine_specs.json"))):
         specs_by_firma[_firma(sp)] = sp
@@ -138,12 +135,7 @@ def main():
         firma = r.get("firma")
         spec = specs_by_firma.get(firma) if firma else None
         if not spec:
-            # fallback para results sin firma (los de agg=None no llegan aca, pero por las dudas):
-            cand = [sp for sp in json.load(open(os.path.join(BASE, "cache", "mine_specs.json")))
-                    if sp.get("fam") == r.get("fam") and sp.get("setup_tag") == r.get("setup_tag")
-                    and sp.get("exit_fam") == r.get("exit_fam") and sp.get("side") == "long"]
-            if not cand: continue
-            spec = cand[0]; colisiones += 1
+            raise ValueError(f"Firma ausente o desconocida: {firma}")
         # reconstruir retornos por trade (brutos, sin comision para el Sharpe de senal)
         per_sym, _ = engine.run_trades_detailed(spec, data, commission=0.0)
         rets = []

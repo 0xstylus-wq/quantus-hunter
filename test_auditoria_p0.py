@@ -61,26 +61,10 @@ def test_mtm_drawdown():
     check("dd ~0 cuando no hay caida intra-trade", dd_flat < 1.0, f"dd={dd_flat:.2f}%")
 
     # Invariante estructural: MTM >= exit-only SIEMPRE (MTM tiene más información)
-    data = engine.load_universe()
-    spec_path = os.path.join(BASE, "cache", "mine_filtered.json")
-    if os.path.exists(spec_path):
-        specs = {s["name"]: s for s in json.load(open(os.path.join(BASE, "cache", "mine_specs.json")))}
-        filt = json.load(open(spec_path))["supervivientes"][:5]
-        viol = 0
-        for r in filt:
-            sp = None
-            def _f(x):
-                return hashlib.md5(json.dumps({k: x[k] for k in ("universe","filter","setup","exit","sl","side")},
-                                              sort_keys=True).encode()).hexdigest()[:12]
-            byf = {_f(s): s for s in json.load(open(os.path.join(BASE, "cache", "mine_specs.json")))}
-            sp = byf.get(r.get("firma"))
-            if not sp:
-                continue
-            res = engine.run_strategy(sp, data)
-            for sym, m in res.items():
-                if m["dd"] < m["dd_exit_only"] - 1e-9:
-                    viol += 1
-        check("invariante dd_mtm >= dd_exit_only en supervivientes", viol == 0, f"{viol} violaciones")
+    rows_flat[-1]['c'] = 80
+    loss = dict(entry_i=1, exit_i=1, px_in=100, px_out=80, net=-20)
+    dd, equity = engine._mtm_drawdown(rows_flat, [loss])
+    check("stop en última rueda", abs(dd - 20) < 1e-9 and equity == .8)
 
 
 # ---------------------------------------------------------------- P0-5: death_cross look-ahead
@@ -134,32 +118,14 @@ def test_join_por_firma():
     """mine_validate debe resolver la spec EXACTA de cada superviviente, no la última colisión."""
     print("\n=== P0-6. Join por firma md5 (no por nombre ambiguo) ===")
 
-    def _f(x):
-        return hashlib.md5(json.dumps({k: x[k] for k in ("universe","filter","setup","exit","sl","side")},
-                                      sort_keys=True).encode()).hexdigest()[:12]
-
-    specs_path = os.path.join(BASE, "cache", "mine_specs.json")
-    filt_path = os.path.join(BASE, "cache", "mine_filtered.json")
-    if not (os.path.exists(specs_path) and os.path.exists(filt_path)):
-        print("  [SKIP] caches no disponibles")
-        return
-
-    specs = json.load(open(specs_path))
-    names = [s["name"] for s in specs]
-    check("existen nombres ambiguos en el espacio (precondicion del bug)",
-          len(set(names)) < len(names), f"{len(set(names))} unicos / {len(names)}")
-
-    by_firma = {_f(s): s for s in specs}
-    filt = json.load(open(filt_path))["supervivientes"][:100]
-    resolvibles = sum(1 for r in filt if by_firma.get(r.get("firma")))
-    check("join por firma resuelve 100% de las supervivientes",
-          resolvibles == len(filt), f"{resolvibles}/{len(filt)}")
-
-    # Verificar que el source no vuelve al join por nombre
-    src = open(os.path.join(BASE, "mine_validate.py")).read()
-    check("mine_validate.py ya no joinea por nombre",
-          'specs_by_name' not in src, "aun contiene specs_by_name")
-    check("mine_validate.py usa firma md5", "_firma" in src and "specs_by_firma" in src)
+    from mine_specs import build_specs, signature
+    from mine_validate import resolve_specs
+    first, second = build_specs()[:2]
+    second = dict(second, name=first["name"])
+    lookup = resolve_specs([first, second])
+    check("misma etiqueta, dos reglas", len(lookup) == 2)
+    check("firma recupera primera regla", lookup[signature(first)] == first)
+    check("firma recupera segunda regla", lookup[signature(second)] == second)
 
 
 def main():

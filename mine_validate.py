@@ -70,6 +70,11 @@ def cost_stress(spec, data):
         return {"error": str(e)[:80]}
 
 
+def resolve_specs(specs):
+    from mine_specs import signature
+    return {signature(s): s for s in specs}
+
+
 def main():
     in_path = os.path.join(BASE, "cache", "mine_filtered.json")
     out_path = os.path.join(BASE, "cache", "mine_validated.json")
@@ -89,13 +94,8 @@ def main():
     # Verificado: 100/100 supervivientes tienen nombre ambiguo; el walk-forward y el stress de
     # costes se ejecutaban sobre specs DISTINTAS a las que sobrevivieron (8/10 incorrectas).
     # mine_filter.py ya joineaba por firma md5; este modulo nunca recibio el fix.
-    import hashlib
-    def _firma(sp):
-        return hashlib.md5(json.dumps({k: sp[k] for k in ("universe", "filter", "setup", "exit", "sl", "side")},
-                                      sort_keys=True).encode()).hexdigest()[:12]
-    specs_by_firma = {}
-    for sp in json.load(open(os.path.join(BASE, "cache", "mine_specs.json"))):
-        specs_by_firma[_firma(sp)] = sp
+    with open(os.path.join(BASE, "cache", "mine_specs.json")) as src:
+        specs_by_firma = resolve_specs(json.load(src))
 
     validated = []
     sin_spec = 0

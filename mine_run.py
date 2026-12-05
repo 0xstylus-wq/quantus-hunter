@@ -66,9 +66,8 @@ def _run_one(spec):
         "ret_net": round((prod_n ** (1 / k) - 1) * 100, 2),
         "dd": round(dd_max, 1),
     }
-    import hashlib
-    firma = hashlib.md5(json.dumps({k: spec[k] for k in ("universe", "filter", "setup", "exit", "sl", "side")},
-                                   sort_keys=True).encode()).hexdigest()[:12]
+    from mine_specs import signature
+    firma = signature(spec)
     return {"name": spec["name"], "fam": spec.get("fam"), "side": spec.get("side"),
             "setup_tag": spec.get("setup_tag"), "exit_fam": spec.get("exit_fam"),
             "firma": firma, "per_sym": per_sym, "agg": agg}

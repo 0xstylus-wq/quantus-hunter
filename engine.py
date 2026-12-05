@@ -123,8 +123,8 @@ def setup_ok_at(rows, closes, ind, spec, i):
     if k == 'gap_down':
         return (rows[i]['o']/closes[i-1]-1)*100 <= -spec['pct']
     if k == 'close_below_sma':
-        s = ind['sma_f'][i]
-        return s is not None and closes[i] < s
+        s = ind['sma_setup'][i]
+        return s is not None and closes[i] < s * (1 - spec.get('pct', 0) / 100)
     if k == 'golden_cross':
         # SMA rapida (n) cruza hacia arriba a la lenta (slow): regimen alcista recien iniciado.
         # FIX audit fidelidad 2026-12: la spec anterior usaba close_below_sma sobre la misma
@@ -139,7 +139,7 @@ def _lc(closes, i, m):
     """m cierres estrictamente decrecientes (c[i]<c[i-1]<...<c[i-m+1])"""
     return all(closes[i-j] < closes[i-j-1] for j in range(1, m))
 
-def run_trades_detailed(strat, data, commission=COMMISSION):
+def run_trades_detailed(strat, data, commission=COMMISSION, slip_s=0.0):
     """FUENTE UNICA DE VERDAD del loop de ejecucion. Devuelve por simbolo la lista de trades
     con fechas, indices de vela (entrada/salida), precio y motivo — para que simulator/guide/
     costs consuman ESTO en vez de reimplementar el loop (fix arquitectonico 2026-12-04:
@@ -157,6 +157,8 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
         f = strat.get('filter')
         ind = {}
         ind['sma_f'] = sma(closes, f['n']) if f and f['kind']=='sma' else [None]*n
+        if strat['setup']['kind'] == 'close_below_sma':
+            ind['sma_setup'] = sma(closes, strat['setup'].get('n', 200))
         need_rsi = strat['setup']['kind'] == 'rsi_dip'
         ind['rsi'] = rsi(closes, strat['setup'].get('n',14), strat['setup'].get('rsi_kind','wilder')) if need_rsi else [None]*n
         if strat['setup']['kind'] == 'golden_cross':
@@ -179,9 +181,12 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
         while i < n-1:
             if i in setups:
                 s = i
-                e = i if strat.get('entry') == 'same_close' else i+1
-                if e >= n: break
-                px_in = closes[s] if strat.get('entry')=='same_close' else rows[e]['o']
+                if strat.get('entry', 'next_open') != 'next_open':
+                    raise ValueError("Una señal de cierre requiere next_open")
+                e = i + 1
+                px_in = rows[e]['o']
+                slip = slip_s * (atr(rows, s) or 0) / px_in if slip_s else 0
+                px_in *= 1 + slip
                 slv = strat.get('sl')
                 if slv is None: sl = -1.0
                 elif slv['mode']=='pct':  sl = px_in*(1-slv['v']/100.0)
@@ -199,6 +204,14 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
                 j = e
                 while j < n:
                     r = rows[j]
+                    if ex['kind']=='above_sma' and j>e and ind['sma_x'][j-1] is not None and closes[j-1] > ind['sma_x'][j-1]:
+                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
+                    if ex['kind']=='below_sma' and j>e and ind['sma_x'][j-1] is not None and closes[j-1] < ind['sma_x'][j-1]:
+                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
+                    if ex['kind'] == 'death_cross' and j > e:
+                        fast, slow = ind['sma_fast'], ind['sma_slow']
+                        if fast[j-1] <= slow[j-1] and fast[j-2] > slow[j-2]:
+                            exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
                     if sl > 0 and r['l'] <= sl:
                         # GAP-THROUGH FIX (audit ejecucion 2026-12): si el open ya salta el stop,
                         # se ejecuta en el open (peor que el stop), no en el stop exacto.
@@ -206,18 +219,6 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
                         exit_i, reason = j, 'SL'; break
                     if tp and r['h'] >= px_in*(1+tp/100.0):
                         exit_px, exit_i, reason = px_in*(1+tp/100.0), j, 'TP'; break
-                    if ex['kind']=='above_sma' and j>e and ind['sma_x'][j-1] is not None and closes[j-1] > ind['sma_x'][j-1]:
-                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
-                    if ex['kind']=='below_sma' and j>e and ind['sma_x'][j-1] is not None and closes[j-1] < ind['sma_x'][j-1]:
-                        exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
-                    if ex['kind']=='death_cross' and j>e and None not in (ind.get('sma_fast',[None]*n)[j-1], ind.get('sma_slow',[None]*n)[j-1], ind.get('sma_fast',[None]*n)[j-2], ind.get('sma_slow',[None]*n)[j-2]):
-                        # FIX lookahead 2026-12-05 (auditoria P0-5): el cruce se detecta con los
-                        # cierres de j-1 y j-2 (datos disponibles ANTES del open de j) y se ejecuta
-                        # al open de j. Antes se usaba sma[j] (cierre de la vela de ejecución), lo
-                        # que era imposible en vivo: +135pp ficticios en golden_cross 20x100 SPY.
-                        # Mismo patron que above_sma/below_sma (lineas superiores), que ya era correcto.
-                        if ind['sma_fast'][j-1] <= ind['sma_slow'][j-1] and ind['sma_fast'][j-2] > ind['sma_slow'][j-2]:
-                            exit_px, exit_i, reason = r['o'], j, 'EXIT'; break
                     if ex['kind']=='max_hold' and j >= e + ex.get('days', 999):
                         exit_px, exit_i, reason = closes[j], j, 'TIME'; break
                     if ex['kind']=='tp_sl' and ex.get('max_hold_days') and j >= e + ex['max_hold_days']:
@@ -225,6 +226,7 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
                     j += 1
                 if exit_px is None:
                     exit_px, exit_i, reason = rows[n-1]['c'], n-1, 'OPEN'
+                exit_px *= 1 - slip
                 gross = (exit_px/px_in - 1.0)*100
                 net = ((exit_px*(1-commission))/(px_in/(1-commission)) - 1.0)*100
                 lev = strat.get('leverage', 1)
@@ -232,7 +234,7 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
                                    entry_i=e, exit_i=exit_i, px_in=px_in, px_out=exit_px,
                                    gross=gross*lev if lev!=1 else gross, net=net*lev if lev!=1 else net))
                 idxs_seen.update(range(e, min(exit_i + 2, n)))   # velas de las marcas (para charts)
-                i = exit_i + 1 if reason != 'OPEN' else n
+                i = exit_i if reason != 'OPEN' else n
             else:
                 i += 1
         per[sym] = trades
@@ -240,54 +242,28 @@ def run_trades_detailed(strat, data, commission=COMMISSION):
     return per, marked
 
 
-def _mtm_drawdown(rows, trades):
-    """Drawdown max sobre la curva de equity MARK-TO-MARKET diaria (FIX auditoria P0-1 2026-12-05).
-
-    Antes el dd se medía solo en las fronteras de trade (eq *= retorno al cerrar), lo que ocultaba
-    por completo las caídas intra-trade: una posición que baja -60% y luego recupera a +8% mostraba
-    dd~0.3%. Eso hacía que las 126 supervivientes del mining reportaran Calmar 93-527 (imposibles).
-
-    Reconstrucción: los trades del engine son secuenciales y no solapan (i avanza a exit_i+1 tras
-    cada salida), así que para cada día se puede saber (a) el realized acumulado de los trades ya
-    cerrados y (b) si hay posición abierta marcándola a cierre. equity_dia = realized_prev * ratio_dia.
-    """
-    if not trades:
-        return 0.0, 1.0
-    n = len(rows)
-    # prefijo de retornos por trade: pre[k] = producto de px_out/px_in de los trades 0..k-1
-    pre = [1.0] * (len(trades) + 1)
-    for k, t in enumerate(trades):
-        pre[k + 1] = pre[k] * (t['px_out'] / t['px_in'])
-    # mapa día -> (indice_del_trade_activo, close/px_in); None si en efectivo
-    active = [None] * n
-    for ti, t in enumerate(trades):
-        i0, i1, px_in = t['entry_i'], t['exit_i'], t['px_in']
-        # posición abierta desde la entrada hasta el día previo a la salida (se marca a cierre)
-        for j in range(i0, min(i1, n)):
-            active[j] = (ti, rows[j]['c'] / px_in)
-    eq = 1.0
-    peak = 1.0
+def _mtm_drawdown(rows, trades, leverage=1, commission=0, short=False):
+    """Net liquidation at exits and close marks while open, including the last bar."""
+    equity = peak = 1.0
     dd = 0.0
-    for j in range(n):
-        a = active[j]
-        if a is None:
-            # en efectivo: equity = realized de todos los trades cerrados hasta este día
-            # (los trades que ya terminaron antes de j)
-            done = sum(1 for t in trades if t['exit_i'] < j)
-            eq_j = pre[done]
-        else:
-            ti, ratio = a
-            eq_j = pre[ti] * ratio   # realized previo * valor actual de la posición abierta
-        peak = max(peak, eq_j)
-        if peak > 0:
-            dd = max(dd, (peak - eq_j) / peak * 100)
-    return dd, eq
+    for trade in trades:
+        entry_equity = equity
+        for i in range(trade['entry_i'], trade['exit_i'] + 1):
+            if i == trade['exit_i']:
+                equity = entry_equity * (1 + trade['net'] / 100)
+            else:
+                ratio = rows[i]['c'] / trade['px_in']
+                change = 1 - ratio - commission if short else ratio * (1 - commission) - 1
+                equity = entry_equity * (1 + leverage * change)
+            peak = max(peak, equity)
+            dd = max(dd, 100 * (1 - equity / peak))
+    return dd, equity
 
 
-def run_strategy(strat, data, commission=COMMISSION):
+def run_strategy(strat, data, commission=COMMISSION, slip_s=0.0):
     """data: {sym: rows}. Corre la estrategia en cada simbolo y agrega por simbolo.
     Wrapper sobre run_trades_detailed (unica fuente del loop)."""
-    trades_per, _ = run_trades_detailed(strat, data, commission)
+    trades_per, _ = run_trades_detailed(strat, data, commission, slip_s)
     per_sym = {}
     for sym, trades in trades_per.items():
         rows = data[sym]
@@ -298,7 +274,7 @@ def run_strategy(strat, data, commission=COMMISSION):
             eq_g *= (1+t['gross']/100); eq_n *= (1+t['net']/100)
             peak = max(peak, eq_n); dd_exit_only = max(dd_exit_only, (peak-eq_n)/peak*100)
         # FIX P0-1: dd real mark-to-market diario (el anterior solo medía en fronteras de trade)
-        dd_mtm, _ = _mtm_drawdown(rows, trades)
+        dd_mtm, eq_n = _mtm_drawdown(rows, trades, strat.get("leverage", 1), commission)
         bh = (closes[-1]/max(closes[30],1)-1)*100  # desde ~2005 o primer dato usable
         per_sym[sym] = dict(n=len(trades),
                             wr=100.0*len(wins)/len(trades) if trades else None,
