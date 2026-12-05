@@ -1,0 +1,49 @@
+{
+  "strategy": "dual_momentum_126",
+  "round": 1,
+  "source": {
+    "url": "https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md",
+    "published": "2026-12-05",
+    "captured": "2026-12-05",
+    "sha256": "61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4",
+    "excerpt": "lb=126, top1, abs"
+  },
+  "reference": {
+    "start": "2000-05-26",
+    "end": "2026-12-04",
+    "cagr": 0.0884,
+    "dd": 0.504,
+    "scope": "cuatro ETFs originales"
+  },
+  "train_start": "2005-01-03",
+  "variants": [
+    {
+      "hypothesis": "Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.",
+      "prediction": "lower_turnover",
+      "rule": {
+        "kind": "momentum",
+        "lookback": 189,
+        "skip": 21,
+        "every": 21,
+        "top": 1
+      }
+    }
+  ],
+  "windows": [
+    {
+      "train_end": "2010-12-31",
+      "start": "2011-01-03",
+      "end": "2015-12-31"
+    },
+    {
+      "train_end": "2015-12-31",
+      "start": "2016-01-04",
+      "end": "2020-12-31"
+    },
+    {
+      "train_end": "2020-12-31",
+      "start": "2021-01-04",
+      "end": "2026-12-04"
+    }
+  ]
+}
