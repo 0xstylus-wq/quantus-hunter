@@ -1,0 +1,48 @@
+{
+  "strategy": "gc10x200_spy_deathcross",
+  "round": 2,
+  "source": {
+    "url": "https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md",
+    "published": "2026-12-05",
+    "captured": "2026-12-05",
+    "sha256": "61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4",
+    "excerpt": "golden_cross 10x200 SPY"
+  },
+  "reference": {
+    "start": "2000-01-03",
+    "end": "2026-12-04",
+    "cagr": 0.26,
+    "dd": 0.064,
+    "scope": "SPY"
+  },
+  "train_start": "2005-01-03",
+  "variants": [
+    {
+      "hypothesis": "Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.",
+      "prediction": "lower_turnover",
+      "rule": {
+        "kind": "cross",
+        "fast": 10,
+        "slow": 200,
+        "confirm": 2
+      }
+    }
+  ],
+  "windows": [
+    {
+      "train_end": "2010-12-31",
+      "start": "2011-01-03",
+      "end": "2015-12-31"
+    },
+    {
+      "train_end": "2015-12-31",
+      "start": "2016-01-04",
+      "end": "2020-12-31"
+    },
+    {
+      "train_end": "2020-12-31",
+      "start": "2021-01-04",
+      "end": "2026-12-04"
+    }
+  ]
+}

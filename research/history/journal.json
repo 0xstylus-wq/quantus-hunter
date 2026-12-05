@@ -1,0 +1,476 @@
+{
+ "events": [
+  [
+   1,
+   "2026-12-05T10:50:55.110084+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "requested",
+   "{\"method\":\"90b992c70724f72c2e419106520514dba52b6afc542b9d5beb5c32ae1af45dfc\",\"plan\":{\"reference\":{\"cagr\":0.26,\"dd\":0.064,\"end\":\"2026-12-04\",\"scope\":\"SPY\",\"start\":\"2000-01-03\"},\"round\":1,\"source\":{\"captured\":\"2026-12-05\",\"excerpt\":\"golden_cross 10x200 SPY\",\"published\":\"2026-12-05\",\"sha256\":\"61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4\",\"url\":\"https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md\"},\"strategy\":\"gc10x200_spy_deathcross\",\"train_start\":\"2005-01-03\",\"variants\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200}}],\"windows\":[{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"},{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"},{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}]},\"snapshot\":\"f17f301e51ad1f3360f95808a22e5d1b843f28ad4b276c7bafc4387e1393efae\"}"
+  ],
+  [
+   2,
+   "2026-12-05T10:50:55.281551+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "training",
+   "{\"end\":\"2010-12-31\",\"fit\":{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.06593740215752586,\"costs\":0.00958622458888189,\"dd\":0.14092998548401903,\"fills\":17,\"final\":1.4664935625660476,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11188423386368064}}"
+  ],
+  [
+   3,
+   "2026-12-05T10:50:55.828144+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":false,\"window\":{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"}}"
+  ],
+  [
+   4,
+   "2026-12-05T10:50:55.858119+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "training",
+   "{\"end\":\"2015-12-31\",\"fit\":{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.0702032909738799,\"costs\":0.01522676852845207,\"dd\":0.1730806513761689,\"fills\":23,\"final\":2.107552075553379,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11661818465841427}}"
+  ],
+  [
+   5,
+   "2026-12-05T10:50:56.497268+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":false,\"window\":{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"}}"
+  ],
+  [
+   6,
+   "2026-12-05T10:50:56.534580+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "training",
+   "{\"end\":\"2020-12-31\",\"fit\":{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.07810070593397711,\"costs\":0.0253358208766518,\"dd\":0.19667237133314097,\"fills\":31,\"final\":3.3268321098458573,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.12205596051626064}}"
+  ],
+  [
+   7,
+   "2026-12-05T10:50:57.337441+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":false,\"window\":{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}}"
+  ],
+  [
+   8,
+   "2026-12-05T10:50:57.338581+00:00",
+   "86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a",
+   "complete",
+   "{\"result\":\"724ca27529f77eaf589d2d953034f004be6a17f6c2e5eece3a2d490a6bf6042f\"}"
+  ],
+  [
+   9,
+   "2026-12-05T10:51:01.653219+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "requested",
+   "{\"method\":\"90b992c70724f72c2e419106520514dba52b6afc542b9d5beb5c32ae1af45dfc\",\"plan\":{\"reference\":{\"cagr\":0.0884,\"dd\":0.504,\"end\":\"2026-12-04\",\"scope\":\"cuatro ETFs originales\",\"start\":\"2000-05-26\"},\"round\":1,\"source\":{\"captured\":\"2026-12-05\",\"excerpt\":\"lb=126, top1, abs\",\"published\":\"2026-12-05\",\"sha256\":\"61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4\",\"url\":\"https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md\"},\"strategy\":\"dual_momentum_126_ampliado\",\"train_start\":\"2005-01-03\",\"variants\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1}}],\"windows\":[{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"},{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"},{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}]},\"snapshot\":\"f17f301e51ad1f3360f95808a22e5d1b843f28ad4b276c7bafc4387e1393efae\"}"
+  ],
+  [
+   10,
+   "2026-12-05T10:51:01.653215+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "requested",
+   "{\"method\":\"90b992c70724f72c2e419106520514dba52b6afc542b9d5beb5c32ae1af45dfc\",\"plan\":{\"reference\":{\"cagr\":0.0884,\"dd\":0.504,\"end\":\"2026-12-04\",\"scope\":\"cuatro ETFs originales\",\"start\":\"2000-05-26\"},\"round\":1,\"source\":{\"captured\":\"2026-12-05\",\"excerpt\":\"lb=126, top1, abs\",\"published\":\"2026-12-05\",\"sha256\":\"61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4\",\"url\":\"https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md\"},\"strategy\":\"dual_momentum_126\",\"train_start\":\"2005-01-03\",\"variants\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1}}],\"windows\":[{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"},{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"},{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}]},\"snapshot\":\"f17f301e51ad1f3360f95808a22e5d1b843f28ad4b276c7bafc4387e1393efae\"}"
+  ],
+  [
+   11,
+   "2026-12-05T10:51:01.945602+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "training",
+   "{\"end\":\"2010-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.05102235498362728,\"costs\":0.01751630918977271,\"dd\":0.2793380597715712,\"fills\":33,\"final\":1.3476774420897053,\"financing\":3.906103631301272e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.167532901959704}}"
+  ],
+  [
+   12,
+   "2026-12-05T10:51:02.090706+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "training",
+   "{\"end\":\"2010-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09281928354401714,\"costs\":0.01485671179825052,\"dd\":0.4050681187141958,\"fills\":25,\"final\":1.7026960531182578,\"financing\":9.148295681218752e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.25248452657092263}}"
+  ],
+  [
+   13,
+   "2026-12-05T10:51:02.597811+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"}}"
+  ],
+  [
+   14,
+   "2026-12-05T10:51:02.634445+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "training",
+   "{\"end\":\"2015-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.0773975921110972,\"costs\":0.04055064660563417,\"dd\":0.2908410943276559,\"fills\":63,\"final\":2.268561608034584,\"financing\":4.935643169815246e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.1703468067142118}}"
+  ],
+  [
+   15,
+   "2026-12-05T10:51:02.979605+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"}}"
+  ],
+  [
+   16,
+   "2026-12-05T10:51:03.037069+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "training",
+   "{\"end\":\"2015-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09586251218098618,\"costs\":0.06186364504264482,\"dd\":0.4050681187141958,\"fills\":71,\"final\":2.734283176040488,\"financing\":1.0456787286085237e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.22208572896134782}}"
+  ],
+  [
+   17,
+   "2026-12-05T10:51:03.401589+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"}}"
+  ],
+  [
+   18,
+   "2026-12-05T10:51:03.462976+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "training",
+   "{\"end\":\"2020-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.10588997936424493,\"costs\":0.07629999763925514,\"dd\":0.2908410943276559,\"fills\":89,\"final\":4.996857056486457,\"financing\":1.3200922423071262e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.18442840618453785}}"
+  ],
+  [
+   19,
+   "2026-12-05T10:51:04.063414+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"}}"
+  ],
+  [
+   20,
+   "2026-12-05T10:51:04.141588+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "training",
+   "{\"end\":\"2020-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.11515445175144312,\"costs\":0.142087612040658,\"dd\":0.4050681187141958,\"fills\":123,\"final\":5.70964372500736,\"financing\":1.0945660705186202e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.21149154122794728}}"
+  ],
+  [
+   21,
+   "2026-12-05T10:51:04.410308+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":false,\"window\":{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}}"
+  ],
+  [
+   22,
+   "2026-12-05T10:51:04.412212+00:00",
+   "9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308",
+   "complete",
+   "{\"result\":\"db5a29166c8b23d2cbffe58eb164c83750cb8d060a49cda9601ecc2b9f26de69\"}"
+  ],
+  [
+   23,
+   "2026-12-05T10:51:05.409266+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}}"
+  ],
+  [
+   24,
+   "2026-12-05T10:51:05.410826+00:00",
+   "1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647",
+   "complete",
+   "{\"result\":\"5e2369c4e620441da4ec8ce1273e7929436e9d52fb363e7f2cb4a08293bffd4e\"}"
+  ],
+  [
+   25,
+   "2026-12-05T10:52:42.436760+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "requested",
+   "{\"method\":\"fcef0cb760bf0e378409bf17c78f3259aa4633c8c89519504036286e65eefe79\",\"plan\":{\"reference\":{\"cagr\":0.0884,\"dd\":0.504,\"end\":\"2026-12-04\",\"scope\":\"cuatro ETFs originales\",\"start\":\"2000-05-26\"},\"round\":2,\"source\":{\"captured\":\"2026-12-05\",\"excerpt\":\"lb=126, top1, abs\",\"published\":\"2026-12-05\",\"sha256\":\"61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4\",\"url\":\"https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md\"},\"strategy\":\"dual_momentum_126\",\"train_start\":\"2005-01-03\",\"variants\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1}}],\"windows\":[{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"},{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"},{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}]},\"snapshot\":\"f17f301e51ad1f3360f95808a22e5d1b843f28ad4b276c7bafc4387e1393efae\"}"
+  ],
+  [
+   26,
+   "2026-12-05T10:52:42.438835+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "requested",
+   "{\"method\":\"fcef0cb760bf0e378409bf17c78f3259aa4633c8c89519504036286e65eefe79\",\"plan\":{\"reference\":{\"cagr\":0.0884,\"dd\":0.504,\"end\":\"2026-12-04\",\"scope\":\"cuatro ETFs originales\",\"start\":\"2000-05-26\"},\"round\":2,\"source\":{\"captured\":\"2026-12-05\",\"excerpt\":\"lb=126, top1, abs\",\"published\":\"2026-12-05\",\"sha256\":\"61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4\",\"url\":\"https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md\"},\"strategy\":\"dual_momentum_126_ampliado\",\"train_start\":\"2005-01-03\",\"variants\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1}}],\"windows\":[{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"},{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"},{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}]},\"snapshot\":\"f17f301e51ad1f3360f95808a22e5d1b843f28ad4b276c7bafc4387e1393efae\"}"
+  ],
+  [
+   27,
+   "2026-12-05T10:52:42.436755+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "requested",
+   "{\"method\":\"fcef0cb760bf0e378409bf17c78f3259aa4633c8c89519504036286e65eefe79\",\"plan\":{\"reference\":{\"cagr\":0.26,\"dd\":0.064,\"end\":\"2026-12-04\",\"scope\":\"SPY\",\"start\":\"2000-01-03\"},\"round\":2,\"source\":{\"captured\":\"2026-12-05\",\"excerpt\":\"golden_cross 10x200 SPY\",\"published\":\"2026-12-05\",\"sha256\":\"61aab1c915f4b54ec94451f0db25a7929929f5a99af9e98e587da7e524cf2ef4\",\"url\":\"https://github.com/0xstylus-wq/quantus-hunter/blob/e74aa0c0e66e6162d50502f1aaa8018d199ba3f6/EVALUACION_PENDIENTES.md\"},\"strategy\":\"gc10x200_spy_deathcross\",\"train_start\":\"2005-01-03\",\"variants\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200}}],\"windows\":[{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"},{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"},{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}]},\"snapshot\":\"f17f301e51ad1f3360f95808a22e5d1b843f28ad4b276c7bafc4387e1393efae\"}"
+  ],
+  [
+   28,
+   "2026-12-05T10:52:42.620671+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "training",
+   "{\"end\":\"2010-12-31\",\"fit\":{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.06593740215752586,\"costs\":0.00958622458888189,\"dd\":0.14092998548401903,\"fills\":17,\"final\":1.4664935625660476,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11188423386368064}}"
+  ],
+  [
+   29,
+   "2026-12-05T10:52:42.703268+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "training",
+   "{\"end\":\"2010-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.0386370350472125,\"costs\":0.014908179697869114,\"dd\":0.3233284320275094,\"fills\":29,\"final\":1.2552131875665808,\"financing\":1.0908671005101118e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.16481759942790677}}"
+  ],
+  [
+   30,
+   "2026-12-05T10:52:42.854608+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "training",
+   "{\"end\":\"2010-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09281928354401714,\"costs\":0.01485671179825052,\"dd\":0.4050681187141958,\"fills\":25,\"final\":1.7026960531182578,\"financing\":9.148295681218752e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.25248452657092263}}"
+  ],
+  [
+   31,
+   "2026-12-05T10:52:43.154883+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":false,\"window\":{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"}}"
+  ],
+  [
+   32,
+   "2026-12-05T10:52:43.183666+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "training",
+   "{\"end\":\"2015-12-31\",\"fit\":{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.0702032909738799,\"costs\":0.01522676852845207,\"dd\":0.1730806513761689,\"fills\":23,\"final\":2.107552075553379,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11661818465841427}}"
+  ],
+  [
+   33,
+   "2026-12-05T10:52:43.333405+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"}}"
+  ],
+  [
+   34,
+   "2026-12-05T10:52:43.369759+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "training",
+   "{\"end\":\"2015-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.07132205358839583,\"costs\":0.033994336017247016,\"dd\":0.3233284320275094,\"fills\":57,\"final\":2.1318876090652337,\"financing\":1.0908671005101118e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.17032522034016712}}"
+  ],
+  [
+   35,
+   "2026-12-05T10:52:43.767579+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2015-12-31\",\"start\":\"2011-01-03\",\"train_end\":\"2010-12-31\"}}"
+  ],
+  [
+   36,
+   "2026-12-05T10:52:43.825908+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "training",
+   "{\"end\":\"2015-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09586251218098618,\"costs\":0.06186364504264482,\"dd\":0.4050681187141958,\"fills\":71,\"final\":2.734283176040488,\"financing\":1.0456787286085237e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.22208572896134782}}"
+  ],
+  [
+   37,
+   "2026-12-05T10:52:43.863728+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":false,\"window\":{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"}}"
+  ],
+  [
+   38,
+   "2026-12-05T10:52:43.902833+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "training",
+   "{\"end\":\"2020-12-31\",\"fit\":{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.07810070593397711,\"costs\":0.0253358208766518,\"dd\":0.19667237133314097,\"fills\":31,\"final\":3.3268321098458573,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.12205596051626064}}"
+  ],
+  [
+   39,
+   "2026-12-05T10:52:44.160770+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"}}"
+  ],
+  [
+   40,
+   "2026-12-05T10:52:44.219658+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "training",
+   "{\"end\":\"2020-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09419157855093996,\"costs\":0.06374288379548419,\"dd\":0.3233284320275094,\"fills\":83,\"final\":4.215735518479438,\"financing\":1.0908671005101118e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.18473315220177297}}"
+  ],
+  [
+   41,
+   "2026-12-05T10:52:44.713605+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":false,\"window\":{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}}"
+  ],
+  [
+   42,
+   "2026-12-05T10:52:44.715085+00:00",
+   "6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892",
+   "complete",
+   "{\"result\":\"f0137b52c8f03797068957b926e154ebcc91f6c153a7ebc552813768e02361db\"}"
+  ],
+  [
+   43,
+   "2026-12-05T10:52:44.845382+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2020-12-31\",\"start\":\"2016-01-04\",\"train_end\":\"2015-12-31\"}}"
+  ],
+  [
+   44,
+   "2026-12-05T10:52:44.919950+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "training",
+   "{\"end\":\"2020-12-31\",\"fit\":{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.11515445175144312,\"costs\":0.142087612040658,\"dd\":0.4050681187141958,\"fills\":123,\"final\":5.70964372500736,\"financing\":1.0945660705186202e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.21149154122794728}}"
+  ],
+  [
+   45,
+   "2026-12-05T10:52:45.153387+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}}"
+  ],
+  [
+   46,
+   "2026-12-05T10:52:45.155017+00:00",
+   "31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa",
+   "complete",
+   "{\"result\":\"bbf892112b0e18c01206203bc36bdf4cc5d36d367cfa4707caf51963c7ce6f50\"}"
+  ],
+  [
+   47,
+   "2026-12-05T10:52:46.167356+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "scored",
+   "{\"decision\":\"inconclusa\",\"prediction_met\":true,\"window\":{\"end\":\"2026-12-04\",\"start\":\"2021-01-04\",\"train_end\":\"2020-12-31\"}}"
+  ],
+  [
+   48,
+   "2026-12-05T10:52:46.169115+00:00",
+   "76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961",
+   "complete",
+   "{\"result\":\"c4f8c6e75524665322918d0bfeef945e1ea51c377e313b6cf578a60ff3fb2571\"}"
+  ]
+ ],
+ "selections": [
+  [
+   "dual_momentum_126",
+   1,
+   "2011-01-03",
+   "{\"identity\":\"9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.05102235498362728,\"costs\":0.01751630918977271,\"dd\":0.2793380597715712,\"fills\":33,\"final\":1.3476774420897053,\"financing\":3.906103631301272e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.167532901959704}]}"
+  ],
+  [
+   "dual_momentum_126",
+   1,
+   "2016-01-04",
+   "{\"identity\":\"9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.0773975921110972,\"costs\":0.04055064660563417,\"dd\":0.2908410943276559,\"fills\":63,\"final\":2.268561608034584,\"financing\":4.935643169815246e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.1703468067142118}]}"
+  ],
+  [
+   "dual_momentum_126",
+   1,
+   "2021-01-04",
+   "{\"identity\":\"9cccc078f5784cdd9fb643e43ef4d726a06ff851264041daf42f1d2684bbb308\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.10588997936424493,\"costs\":0.07629999763925514,\"dd\":0.2908410943276559,\"fills\":89,\"final\":4.996857056486457,\"financing\":1.3200922423071262e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.18442840618453785}]}"
+  ],
+  [
+   "dual_momentum_126",
+   2,
+   "2011-01-03",
+   "{\"identity\":\"31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.0386370350472125,\"costs\":0.014908179697869114,\"dd\":0.3233284320275094,\"fills\":29,\"final\":1.2552131875665808,\"financing\":1.0908671005101118e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.16481759942790677}]}"
+  ],
+  [
+   "dual_momentum_126",
+   2,
+   "2016-01-04",
+   "{\"identity\":\"31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.07132205358839583,\"costs\":0.033994336017247016,\"dd\":0.3233284320275094,\"fills\":57,\"final\":2.1318876090652337,\"financing\":1.0908671005101118e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.17032522034016712}]}"
+  ],
+  [
+   "dual_momentum_126",
+   2,
+   "2021-01-04",
+   "{\"identity\":\"31e4f4c71231603652a335f405f4d2ddd1798106bf6a66317590e0528255effa\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09419157855093996,\"costs\":0.06374288379548419,\"dd\":0.3233284320275094,\"fills\":83,\"final\":4.215735518479438,\"financing\":1.0908671005101118e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.18473315220177297}]}"
+  ],
+  [
+   "dual_momentum_126_ampliado",
+   1,
+   "2011-01-03",
+   "{\"identity\":\"1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09281928354401714,\"costs\":0.01485671179825052,\"dd\":0.4050681187141958,\"fills\":25,\"final\":1.7026960531182578,\"financing\":9.148295681218752e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.25248452657092263}]}"
+  ],
+  [
+   "dual_momentum_126_ampliado",
+   1,
+   "2016-01-04",
+   "{\"identity\":\"1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09586251218098618,\"costs\":0.06186364504264482,\"dd\":0.4050681187141958,\"fills\":71,\"final\":2.734283176040488,\"financing\":1.0456787286085237e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.22208572896134782}]}"
+  ],
+  [
+   "dual_momentum_126_ampliado",
+   1,
+   "2021-01-04",
+   "{\"identity\":\"1099c09dd7c44ee65bfb0e710d410ff7e40fcedf6de57c3d8bc35231b51ab647\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.11515445175144312,\"costs\":0.142087612040658,\"dd\":0.4050681187141958,\"fills\":123,\"final\":5.70964372500736,\"financing\":1.0945660705186202e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.21149154122794728}]}"
+  ],
+  [
+   "dual_momentum_126_ampliado",
+   2,
+   "2011-01-03",
+   "{\"identity\":\"76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09281928354401714,\"costs\":0.01485671179825052,\"dd\":0.4050681187141958,\"fills\":25,\"final\":1.7026960531182578,\"financing\":9.148295681218752e-18},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.25248452657092263}]}"
+  ],
+  [
+   "dual_momentum_126_ampliado",
+   2,
+   "2016-01-04",
+   "{\"identity\":\"76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.09586251218098618,\"costs\":0.06186364504264482,\"dd\":0.4050681187141958,\"fills\":71,\"final\":2.734283176040488,\"financing\":1.0456787286085237e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.22208572896134782}]}"
+  ],
+  [
+   "dual_momentum_126_ampliado",
+   2,
+   "2021-01-04",
+   "{\"identity\":\"76894a79a34f4b9c1ea1817a88067d0569544950631e2bd1786ab572742db961\",\"selected\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"training\":[{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"id\":\"e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175\",\"metrics\":{\"cagr\":0.11515445175144312,\"costs\":0.142087612040658,\"dd\":0.4050681187141958,\"fills\":123,\"final\":5.70964372500736,\"financing\":1.0945660705186202e-17},\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1},\"vol\":0.21149154122794728}]}"
+  ],
+  [
+   "gc10x200_spy_deathcross",
+   1,
+   "2011-01-03",
+   "{\"identity\":\"86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a\",\"selected\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"training\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.06593740215752586,\"costs\":0.00958622458888189,\"dd\":0.14092998548401903,\"fills\":17,\"final\":1.4664935625660476,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11188423386368064}]}"
+  ],
+  [
+   "gc10x200_spy_deathcross",
+   1,
+   "2016-01-04",
+   "{\"identity\":\"86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a\",\"selected\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"training\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.0702032909738799,\"costs\":0.01522676852845207,\"dd\":0.1730806513761689,\"fills\":23,\"final\":2.107552075553379,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11661818465841427}]}"
+  ],
+  [
+   "gc10x200_spy_deathcross",
+   1,
+   "2021-01-04",
+   "{\"identity\":\"86ccaab5cc339ef79c815bce4c1c0056bdf3e7472ae74436a44efa43067c511a\",\"selected\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"training\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.07810070593397711,\"costs\":0.0253358208766518,\"dd\":0.19667237133314097,\"fills\":31,\"final\":3.3268321098458573,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.12205596051626064}]}"
+  ],
+  [
+   "gc10x200_spy_deathcross",
+   2,
+   "2011-01-03",
+   "{\"identity\":\"6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892\",\"selected\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"training\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.06593740215752586,\"costs\":0.00958622458888189,\"dd\":0.14092998548401903,\"fills\":17,\"final\":1.4664935625660476,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11188423386368064}]}"
+  ],
+  [
+   "gc10x200_spy_deathcross",
+   2,
+   "2016-01-04",
+   "{\"identity\":\"6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892\",\"selected\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"training\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.0702032909738799,\"costs\":0.01522676852845207,\"dd\":0.1730806513761689,\"fills\":23,\"final\":2.107552075553379,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.11661818465841427}]}"
+  ],
+  [
+   "gc10x200_spy_deathcross",
+   2,
+   "2021-01-04",
+   "{\"identity\":\"6a309a9580878a602bf3ccf6e81a944a13c8ce5b11b21585c8d2b642832a6892\",\"selected\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"training\":[{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"id\":\"ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc\",\"metrics\":{\"cagr\":0.07810070593397711,\"costs\":0.0253358208766518,\"dd\":0.19667237133314097,\"fills\":31,\"final\":3.3268321098458573,\"financing\":0.0},\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200},\"vol\":0.12205596051626064}]}"
+  ]
+ ],
+ "variants": [
+  [
+   "rotación",
+   1,
+   "e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175",
+   "{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1}}"
+  ],
+  [
+   "rotación",
+   2,
+   "e5ac30ceaca0e63f174f1aa5358e29c80e158894d3905de99b2ea6588351e175",
+   "{\"hypothesis\":\"Ampliar el horizonte de ranking de 126 a 189 ruedas reduce la rotación.\",\"prediction\":\"lower_turnover\",\"rule\":{\"every\":21,\"kind\":\"momentum\",\"lookback\":189,\"skip\":21,\"top\":1}}"
+  ],
+  [
+   "tendencia",
+   1,
+   "ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc",
+   "{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200}}"
+  ],
+  [
+   "tendencia",
+   2,
+   "ed6f8fdb444fe1de9980f308b163e2a149e1d48aea9671510123aa46ab1db8fc",
+   "{\"hypothesis\":\"Confirmar dos cierres consecutivos reduce los cambios de posición cerca del cruce.\",\"prediction\":\"lower_turnover\",\"rule\":{\"confirm\":2,\"fast\":10,\"kind\":\"cross\",\"slow\":200}}"
+  ]
+ ]
+}
