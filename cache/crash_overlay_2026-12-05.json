@@ -1,0 +1,203 @@
+{
+ "preregistro": {
+  "breadth_enter": 0.8,
+  "dd_enter": 0.15,
+  "breadth_exit": 0.6,
+  "dd_exit": 0.1,
+  "start": "2004-11-18"
+ },
+ "alert_days": 910,
+ "ventana": [
+  "2004-11-18",
+  "2026-12-04"
+ ],
+ "pasivo": {
+  "base": {
+   "n": 5546,
+   "total": 568.8,
+   "cagr": 9.02,
+   "dd": 40.22,
+   "calmar": 0.224,
+   "sharpe": 0.67
+  },
+  "overlay": {
+   "n": 5546,
+   "total": 567.9,
+   "cagr": 9.01,
+   "dd": 14.33,
+   "calmar": 0.629,
+   "sharpe": 0.861
+  },
+  "bootstrap": {
+   "ci": [
+    -0.0398,
+    0.0387
+   ],
+   "significativo": false
+  }
+ },
+ "estrategias": [
+  {
+   "nombre": "piloto::gc10x200_spy_deathcross@SPY",
+   "tipo": "lab_sleeve",
+   "base": {
+    "n": 5546,
+    "total": 561.9,
+    "cagr": 8.97,
+    "dd": 20.61,
+    "calmar": 0.435,
+    "sharpe": 0.773
+   },
+   "overlay": {
+    "n": 5546,
+    "total": 568.3,
+    "cagr": 9.01,
+    "dd": 18.95,
+    "calmar": 0.476,
+    "sharpe": 0.803
+   },
+   "bootstrap_overlay_vs_base": {
+    "ci": [
+     -0.0214,
+     0.0168
+    ],
+    "significativo": false
+   }
+  },
+  {
+   "nombre": "spec::Cutler RSI3-10 QQQ exit sma5",
+   "tipo": "engine",
+   "base": {
+    "n": 5546,
+    "total": 484.3,
+    "cagr": 8.35,
+    "dd": 21.21,
+    "calmar": 0.394,
+    "sharpe": 0.67
+   },
+   "overlay": {
+    "n": 5546,
+    "total": 500.1,
+    "cagr": 8.48,
+    "dd": 14.56,
+    "calmar": 0.582,
+    "sharpe": 0.614
+   },
+   "bootstrap_overlay_vs_base": {
+    "ci": [
+     -0.0651,
+     -0.0018
+    ],
+    "significativo": false
+   }
+  },
+  {
+   "nombre": "rsi2_all4_sl3_tp6",
+   "tipo": "engine",
+   "base": {
+    "n": 5546,
+    "total": 191.5,
+    "cagr": 4.98,
+    "dd": 13.05,
+    "calmar": 0.382,
+    "sharpe": 0.601
+   },
+   "overlay": {
+    "n": 5546,
+    "total": 194.4,
+    "cagr": 5.03,
+    "dd": 13.05,
+    "calmar": 0.386,
+    "sharpe": 0.628
+   },
+   "bootstrap_overlay_vs_base": {
+    "ci": [
+     -0.0107,
+     0.0095
+    ],
+    "significativo": false
+   }
+  },
+  {
+   "nombre": "sma50_pullback_3down",
+   "tipo": "engine",
+   "base": {
+    "n": 5546,
+    "total": 81.8,
+    "cagr": 2.75,
+    "dd": 7.33,
+    "calmar": 0.376,
+    "sharpe": 0.67
+   },
+   "overlay": {
+    "n": 5546,
+    "total": 81.8,
+    "cagr": 2.75,
+    "dd": 7.33,
+    "calmar": 0.376,
+    "sharpe": 0.494
+   },
+   "bootstrap_overlay_vs_base": {
+    "ci": [
+     -0.0202,
+     -0.0015
+    ],
+    "significativo": false
+   }
+  },
+  {
+   "nombre": "piloto::gc10x200_spy_deathcross@QQQ",
+   "tipo": "lab_sleeve",
+   "base": {
+    "n": 5546,
+    "total": 753.8,
+    "cagr": 10.23,
+    "dd": 29.89,
+    "calmar": 0.342,
+    "sharpe": 0.688
+   },
+   "overlay": {
+    "n": 5546,
+    "total": 753.8,
+    "cagr": 10.23,
+    "dd": 27.2,
+    "calmar": 0.376,
+    "sharpe": 0.69
+   },
+   "bootstrap_overlay_vs_base": {
+    "ci": [
+     -0.0318,
+     0.0163
+    ],
+    "significativo": false
+   }
+  },
+  {
+   "nombre": "ibs_buy02_exit08_notrend",
+   "tipo": "bb2",
+   "base": {
+    "n": 5546,
+    "total": 179.6,
+    "cagr": 4.78,
+    "dd": 16.19,
+    "calmar": 0.295,
+    "sharpe": 0.546
+   },
+   "overlay": {
+    "n": 5546,
+    "total": 182.7,
+    "cagr": 4.83,
+    "dd": 10.48,
+    "calmar": 0.462,
+    "sharpe": 0.558
+   },
+   "bootstrap_overlay_vs_base": {
+    "ci": [
+     -0.0372,
+     0.0067
+    ],
+    "significativo": false
+   }
+  }
+ ]
+}
