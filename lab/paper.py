@@ -5,7 +5,7 @@ import json
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from lab.market import verify
-from lab.research import key, save, metrics, simulate, engine, ROOT, digest
+from lab.research import load_bars, key, save, metrics, simulate, engine, ROOT, digest
 
 
 def freeze(run, output):
@@ -29,7 +29,7 @@ def mark(lock, snapshot, out):
     syms=PILOTS[lock['strategy']][1]
     if min(manifest['symbols'][s]['end'] for s in syms)<start:
         raise ValueError('Aún no hay ruedas posteriores a la congelación')
-    data={s:engine.load_csv(snapshot/f'{s}.csv') for s in syms}
+    data=load_bars(snapshot,lock['strategy'],syms)
     with (snapshot/'DFF.csv').open() as f:
         rates={r['observation_date']:float(r['DFF'])/100 for r in csv.DictReader(f) if r['DFF'] not in ('','.')}
     book=simulate(data,lock['rule'],start=start,rates=rates,spread=manifest['borrow_spread_bps']/10000)

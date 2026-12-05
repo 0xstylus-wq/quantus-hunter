@@ -20,6 +20,7 @@ def simulate(data, rule, start=None, end=None, rates=None, fee=.0005, spread=.01
     passive_units = {}
     passive_rets = []
     last_passive = None
+    benchmark_started = False
     prev_date = None
     decision_date = None
     active = set()
@@ -79,6 +80,7 @@ def simulate(data, rule, start=None, end=None, rates=None, fee=.0005, spread=.01
         # All changes below use only this close, for the following open.
         for s,r in bars.items():
             history[s].append(r['c'])
+        prev_for_gap = prev
         prev = {s:r['c'] for s,r in bars.items()}
         decision_date,prev_date = d,d
         kind = rule['kind']
@@ -112,6 +114,18 @@ def simulate(data, rule, start=None, end=None, rates=None, fee=.0005, spread=.01
                 target = {s:1/len(active) for s in active}
         elif kind in ('passive','risk'):
             # Maintain a passive index with one reserved cash sleeve per ETF until inception.
+            # At the first evaluation open the passive comparator allocates equally.
+            # Its risk overlay inherits that same starting composition; pre-window
+            # index history is used solely to estimate the initial volatility.
+            if trading and not benchmark_started:
+                if last_passive is None:
+                    last_passive = 1.
+                old_value = last_passive
+                if prev_for_gap:
+                    old_value += sum(passive_units.get(s,0)*(bars[s]['o']-px)
+                                     for s,px in prev_for_gap.items())
+                passive_units = {s:old_value/len(syms)/r['o'] for s,r in bars.items()}
+                benchmark_started = True
             for s,r in bars.items():
                 passive_units.setdefault(s,1/len(syms)/r['c'])
             value = sum(passive_units[s]*prev[s] for s in bars)+(len(syms)-len(bars))/len(syms)
