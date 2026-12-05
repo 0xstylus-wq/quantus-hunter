@@ -1,0 +1,4698 @@
+{
+ "fecha": "2026-12-05",
+ "snapshot": {
+  "hash": "104029214aacce3415ccab88707b0fc6f5978b60f854d240f51e11ccd096d672",
+  "through": "2026-12-04"
+ },
+ "ventana_comun_desde": "2020-01-02",
+ "criterio": "Calmar neto (único, ex-ante)",
+ "comision_pb_lado": 5.0,
+ "min_trades_elegibilidad": 30,
+ "referencia_pasiva_u10": {
+  "n": 1741,
+  "total": 81.4,
+  "cagr": 9.0,
+  "dd": 25.77,
+  "calmar": 0.349,
+  "sharpe": 0.657
+ },
+ "estrategias": {
+  "sma200_pullback_3down": {
+   "nombre": "sma200_pullback_3down",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 821,
+    "avg_cash_exposure": 0.868,
+    "por_activo": {
+     "SPY": {
+      "trades": 210,
+      "calmar": 0.16,
+      "dd": 14.83,
+      "cagr": 2.37
+     },
+     "QQQ": {
+      "trades": 204,
+      "calmar": 0.227,
+      "dd": 12.52,
+      "cagr": 2.84
+     },
+     "DIA": {
+      "trades": 206,
+      "calmar": 0.001,
+      "dd": 20.75,
+      "cagr": 0.03
+     },
+     "IWM": {
+      "trades": 201,
+      "calmar": 0.097,
+      "dd": 20.95,
+      "cagr": 2.03
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.227,
+     "dd": 12.52,
+     "cagr": 2.84
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 19.7,
+    "cagr": 2.64,
+    "dd": 9.7,
+    "calmar": 0.272,
+    "sharpe": 0.531
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.172,
+     0.0501
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 13.9,
+     "cagr": 2.64,
+     "dd": 14.9,
+     "calmar": 0.177,
+     "sharpe": 0.413
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 2.0,
+     "cagr": 0.39,
+     "dd": 13.23,
+     "calmar": 0.03,
+     "sharpe": 0.097
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 20.2,
+     "cagr": 3.16,
+     "dd": 4.23,
+     "calmar": 0.748,
+     "sharpe": 0.732
+    }
+   }
+  },
+  "sma50_pullback_3down": {
+   "nombre": "sma50_pullback_3down",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 167,
+    "avg_cash_exposure": 0.905,
+    "por_activo": {
+     "SPY": {
+      "trades": 167,
+      "calmar": 0.283,
+      "dd": 7.82,
+      "cagr": 2.21
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.283,
+     "dd": 7.82,
+     "cagr": 2.21
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 30.8,
+    "cagr": 3.96,
+    "dd": 2.93,
+    "calmar": 1.351,
+    "sharpe": 0.989
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1651,
+     0.0694
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 12.7,
+     "cagr": 2.42,
+     "dd": 4.16,
+     "calmar": 0.582,
+     "sharpe": 0.559
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 3.7,
+     "cagr": 0.74,
+     "dd": 7.33,
+     "calmar": 0.101,
+     "sharpe": 0.193
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 27.1,
+     "cagr": 4.15,
+     "dd": 2.93,
+     "calmar": 1.417,
+     "sharpe": 1.051
+    }
+   }
+  },
+  "golden_cross_200x50_in": {
+   "nombre": "golden_cross_200x50_in",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 64,
+    "avg_cash_exposure": 0.291,
+    "por_activo": {
+     "SPY": {
+      "trades": 13,
+      "calmar": 0.229,
+      "dd": 33.72,
+      "cagr": 7.71
+     },
+     "QQQ": {
+      "trades": 16,
+      "calmar": 0.375,
+      "dd": 28.56,
+      "cagr": 10.7
+     },
+     "DIA": {
+      "trades": 16,
+      "calmar": 0.137,
+      "dd": 39.23,
+      "cagr": 5.38
+     },
+     "IWM": {
+      "trades": 19,
+      "calmar": 0.036,
+      "dd": 50.46,
+      "cagr": 1.81
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.375,
+     "dd": 28.56,
+     "cagr": 10.7
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 73.7,
+    "cagr": 8.32,
+    "dd": 33.64,
+    "calmar": 0.247,
+    "sharpe": 0.547
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0906,
+     0.0836
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 47.1,
+     "cagr": 8.04,
+     "dd": 17.75,
+     "calmar": 0.453,
+     "sharpe": 0.655
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 45.9,
+     "cagr": 7.86,
+     "dd": 33.37,
+     "calmar": 0.235,
+     "sharpe": 0.532
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 72.1,
+     "cagr": 9.63,
+     "dd": 17.59,
+     "calmar": 0.548,
+     "sharpe": 0.73
+    }
+   }
+  },
+  "rsi2_below_10": {
+   "nombre": "rsi2_below_10",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 195,
+    "avg_cash_exposure": 0.872,
+    "por_activo": {
+     "SPY": {
+      "trades": 195,
+      "calmar": 0.15,
+      "dd": 14.99,
+      "cagr": 2.25
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.15,
+     "dd": 14.99,
+     "cagr": 2.25
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 28.8,
+    "cagr": 3.74,
+    "dd": 8.83,
+    "calmar": 0.423,
+    "sharpe": 0.597
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1617,
+     0.0587
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 16.6,
+     "cagr": 3.12,
+     "dd": 14.99,
+     "calmar": 0.208,
+     "sharpe": 0.454
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 7.0,
+     "cagr": 1.37,
+     "dd": 12.98,
+     "calmar": 0.105,
+     "sharpe": 0.232
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 21.3,
+     "cagr": 3.33,
+     "dd": 7.48,
+     "calmar": 0.445,
+     "sharpe": 0.582
+    }
+   }
+  },
+  "rsi2_below_5": {
+   "nombre": "rsi2_below_5",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 100,
+    "avg_cash_exposure": 0.936,
+    "por_activo": {
+     "SPY": {
+      "trades": 100,
+      "calmar": 0.089,
+      "dd": 15.72,
+      "cagr": 1.4
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.089,
+     "dd": 15.72,
+     "cagr": 1.4
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 18.4,
+    "cagr": 2.48,
+    "dd": 8.83,
+    "calmar": 0.281,
+    "sharpe": 0.486
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1703,
+     0.05
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -0.1,
+     "cagr": -0.03,
+     "dd": 15.72,
+     "calmar": -0.002,
+     "sharpe": 0.028
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 3.3,
+     "cagr": 0.66,
+     "dd": 10.79,
+     "calmar": 0.061,
+     "sharpe": 0.14
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 16.3,
+     "cagr": 2.59,
+     "dd": 6.51,
+     "calmar": 0.398,
+     "sharpe": 0.576
+    }
+   }
+  },
+  "rsi14_below_30": {
+   "nombre": "rsi14_below_30",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 12,
+    "avg_cash_exposure": 0.992,
+    "por_activo": {
+     "SPY": {
+      "trades": 12,
+      "calmar": 0.075,
+      "dd": 6.13,
+      "cagr": 0.46
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.075,
+     "dd": 6.13,
+     "cagr": 0.46
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 1.4,
+    "cagr": 0.2,
+    "dd": 5.75,
+    "calmar": 0.034,
+    "sharpe": 0.088
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.2024,
+     0.0288
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 4.5,
+     "cagr": 0.88,
+     "dd": 1.29,
+     "calmar": 0.685,
+     "sharpe": 0.587
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 5.0,
+     "cagr": 0.97,
+     "dd": 6.13,
+     "calmar": 0.159,
+     "sharpe": 0.249
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 3.0,
+     "cagr": 0.5,
+     "dd": 0.74,
+     "calmar": 0.678,
+     "sharpe": 0.423
+    }
+   }
+  },
+  "dip_2down_above200": {
+   "nombre": "dip_2down_above200",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 469,
+    "avg_cash_exposure": 0.722,
+    "por_activo": {
+     "SPY": {
+      "trades": 469,
+      "calmar": 0.183,
+      "dd": 17.23,
+      "cagr": 3.15
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.183,
+     "dd": 17.23,
+     "cagr": 3.15
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 58.8,
+    "cagr": 6.92,
+    "dd": 9.01,
+    "calmar": 0.768,
+    "sharpe": 0.847
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1283,
+     0.0938
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 18.2,
+     "cagr": 3.41,
+     "dd": 16.52,
+     "calmar": 0.206,
+     "sharpe": 0.407
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 6.5,
+     "cagr": 1.27,
+     "dd": 17.23,
+     "calmar": 0.074,
+     "sharpe": 0.192
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 53.8,
+     "cagr": 7.56,
+     "dd": 8.24,
+     "calmar": 0.918,
+     "sharpe": 0.975
+    }
+   }
+  },
+  "dip_4down_above200": {
+   "nombre": "dip_4down_above200",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 82,
+    "avg_cash_exposure": 0.951,
+    "por_activo": {
+     "SPY": {
+      "trades": 82,
+      "calmar": 0.053,
+      "dd": 14.7,
+      "cagr": 0.78
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.053,
+     "dd": 14.7,
+     "cagr": 0.78
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 4.6,
+    "cagr": 0.65,
+    "dd": 7.17,
+    "calmar": 0.091,
+    "sharpe": 0.167
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1957,
+     0.0326
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 2.9,
+     "cagr": 0.58,
+     "dd": 14.62,
+     "calmar": 0.039,
+     "sharpe": 0.124
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 2.0,
+     "cagr": 0.4,
+     "dd": 6.22,
+     "calmar": 0.065,
+     "sharpe": 0.107
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 5.2,
+     "cagr": 0.87,
+     "dd": 7.17,
+     "calmar": 0.121,
+     "sharpe": 0.247
+    }
+   }
+  },
+  "gapdown_1pct_above200_tp_sl": {
+   "nombre": "gapdown_1pct_above200_tp_sl",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 93,
+    "avg_cash_exposure": 0.954,
+    "por_activo": {
+     "SPY": {
+      "trades": 93,
+      "calmar": -0.015,
+      "dd": 21.91,
+      "cagr": -0.33
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": -0.015,
+     "dd": 21.91,
+     "cagr": -0.33
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": -7.9,
+    "cagr": -1.19,
+    "dd": 18.56,
+    "calmar": -0.064,
+    "sharpe": -0.203
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.2166,
+     0.0022
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -7.4,
+     "cagr": -1.52,
+     "dd": 10.95,
+     "calmar": -0.139,
+     "sharpe": -0.329
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -10.9,
+     "cagr": -2.29,
+     "dd": 16.66,
+     "calmar": -0.138,
+     "sharpe": -0.461
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 6.8,
+     "cagr": 1.11,
+     "dd": 9.48,
+     "calmar": 0.117,
+     "sharpe": 0.278
+    }
+   }
+  },
+  "dip_3down_hold5": {
+   "nombre": "dip_3down_hold5",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 202,
+    "avg_cash_exposure": 0.821,
+    "por_activo": {
+     "SPY": {
+      "trades": 202,
+      "calmar": 0.148,
+      "dd": 14.07,
+      "cagr": 2.08
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.148,
+     "dd": 14.07,
+     "cagr": 2.08
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 29.9,
+    "cagr": 3.85,
+    "dd": 10.49,
+    "calmar": 0.367,
+    "sharpe": 0.541
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1567,
+     0.0537
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 5.8,
+     "cagr": 1.13,
+     "dd": 9.51,
+     "calmar": 0.119,
+     "sharpe": 0.197
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 16.3,
+     "cagr": 3.08,
+     "dd": 11.0,
+     "calmar": 0.28,
+     "sharpe": 0.449
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 26.2,
+     "cagr": 4.03,
+     "dd": 10.49,
+     "calmar": 0.384,
+     "sharpe": 0.605
+    }
+   }
+  },
+  "dip_3down_tp4_sl2": {
+   "nombre": "dip_3down_tp4_sl2",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 165,
+    "avg_cash_exposure": 0.665,
+    "por_activo": {
+     "SPY": {
+      "trades": 165,
+      "calmar": 0.148,
+      "dd": 15.93,
+      "cagr": 2.36
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.148,
+     "dd": 15.93,
+     "cagr": 2.36
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 12.1,
+    "cagr": 1.66,
+    "dd": 15.93,
+    "calmar": 0.104,
+    "sharpe": 0.247
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1764,
+     0.0344
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 3.5,
+     "cagr": 0.7,
+     "dd": 9.97,
+     "calmar": 0.07,
+     "sharpe": 0.125
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 25.1,
+     "cagr": 4.59,
+     "dd": 11.29,
+     "calmar": 0.406,
+     "sharpe": 0.625
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 18.3,
+     "cagr": 2.89,
+     "dd": 15.93,
+     "calmar": 0.182,
+     "sharpe": 0.398
+    }
+   }
+  },
+  "scherman_qqq_only": {
+   "nombre": "scherman_qqq_only",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 204,
+    "avg_cash_exposure": 0.872,
+    "por_activo": {
+     "QQQ": {
+      "trades": 204,
+      "calmar": 0.227,
+      "dd": 12.52,
+      "cagr": 2.84
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.227,
+     "dd": 12.52,
+     "cagr": 2.84
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 25.9,
+    "cagr": 3.4,
+    "dd": 9.61,
+    "calmar": 0.353,
+    "sharpe": 0.45
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1762,
+     0.0625
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 36.6,
+     "cagr": 6.45,
+     "dd": 12.44,
+     "calmar": 0.518,
+     "sharpe": 0.805
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 2.7,
+     "cagr": 0.54,
+     "dd": 11.62,
+     "calmar": 0.047,
+     "sharpe": 0.108
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 25.7,
+     "cagr": 3.95,
+     "dd": 7.43,
+     "calmar": 0.531,
+     "sharpe": 0.529
+    }
+   }
+  },
+  "scherman_iwm_only": {
+   "nombre": "scherman_iwm_only",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 201,
+    "avg_cash_exposure": 0.863,
+    "por_activo": {
+     "IWM": {
+      "trades": 201,
+      "calmar": 0.097,
+      "dd": 20.95,
+      "cagr": 2.03
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "IWM",
+     "calmar": 0.097,
+     "dd": 20.95,
+     "cagr": 2.03
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 15.2,
+    "cagr": 2.06,
+    "dd": 12.57,
+    "calmar": 0.164,
+    "sharpe": 0.31
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1798,
+     0.0409
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 8.5,
+     "cagr": 1.64,
+     "dd": 20.95,
+     "calmar": 0.078,
+     "sharpe": 0.225
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -2.1,
+     "cagr": -0.43,
+     "dd": 16.68,
+     "calmar": -0.026,
+     "sharpe": -0.031
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 16.7,
+     "cagr": 2.65,
+     "dd": 12.57,
+     "calmar": 0.211,
+     "sharpe": 0.407
+    }
+   }
+  },
+  "dip_3down_nofilter": {
+   "nombre": "dip_3down_nofilter",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 332,
+    "avg_cash_exposure": 0.791,
+    "por_activo": {
+     "SPY": {
+      "trades": 332,
+      "calmar": 0.102,
+      "dd": 33.01,
+      "cagr": 3.36
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.102,
+     "dd": 33.01,
+     "cagr": 3.36
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 36.9,
+    "cagr": 4.65,
+    "dd": 24.84,
+    "calmar": 0.187,
+    "sharpe": 0.43
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1404,
+     0.0587
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 13.5,
+     "cagr": 2.57,
+     "dd": 14.83,
+     "calmar": 0.173,
+     "sharpe": 0.343
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -13.7,
+     "cagr": -2.9,
+     "dd": 30.01,
+     "calmar": -0.097,
+     "sharpe": -0.171
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 51.5,
+     "cagr": 7.29,
+     "dd": 8.23,
+     "calmar": 0.886,
+     "sharpe": 0.819
+    }
+   }
+  },
+  "deep_dip_below200": {
+   "nombre": "deep_dip_below200",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 19,
+    "avg_cash_exposure": 0.8,
+    "por_activo": {
+     "SPY": {
+      "trades": 19,
+      "calmar": 0.011,
+      "dd": 61.91,
+      "cagr": 0.7
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.011,
+     "dd": 61.91,
+     "cagr": 0.7
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 39.3,
+    "cagr": 4.91,
+    "dd": 22.25,
+    "calmar": 0.221,
+    "sharpe": 0.416
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1304,
+     0.0457
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 18.7,
+     "cagr": 3.5,
+     "dd": 9.59,
+     "calmar": 0.364,
+     "sharpe": 0.421
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 17.8,
+     "cagr": 3.33,
+     "dd": 22.25,
+     "calmar": 0.15,
+     "sharpe": 0.317
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 30.6,
+     "cagr": 4.62,
+     "dd": 14.55,
+     "calmar": 0.318,
+     "sharpe": 0.492
+    }
+   }
+  },
+  "rsi14_below_25_nofilter": {
+   "nombre": "rsi14_below_25_nofilter",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 17,
+    "avg_cash_exposure": 0.944,
+    "por_activo": {
+     "SPY": {
+      "trades": 17,
+      "calmar": 0.028,
+      "dd": 28.92,
+      "cagr": 0.8
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.028,
+     "dd": 28.92,
+     "cagr": 0.8
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 5.6,
+    "cagr": 0.79,
+    "dd": 21.36,
+    "calmar": 0.037,
+    "sharpe": 0.136
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1927,
+     0.0262
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 3.6,
+     "cagr": 0.71,
+     "dd": 10.05,
+     "calmar": 0.07,
+     "sharpe": 0.126
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -1.5,
+     "cagr": -0.31,
+     "dd": 18.22,
+     "calmar": -0.017,
+     "sharpe": 0.004
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 19.2,
+     "cagr": 3.02,
+     "dd": 9.02,
+     "calmar": 0.334,
+     "sharpe": 0.48
+    }
+   }
+  },
+  "momentum_3up_above200": {
+   "nombre": "momentum_3up_above200",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 224,
+    "avg_cash_exposure": 0.521,
+    "por_activo": {
+     "SPY": {
+      "trades": 224,
+      "calmar": 0.141,
+      "dd": 15.54,
+      "cagr": 2.19
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.141,
+     "dd": 15.54,
+     "cagr": 2.19
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 36.4,
+    "cagr": 4.6,
+    "dd": 11.24,
+    "calmar": 0.409,
+    "sharpe": 0.547
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.143,
+     0.0561
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -3.6,
+     "cagr": -0.72,
+     "dd": 13.91,
+     "calmar": -0.052,
+     "sharpe": -0.072
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 22.3,
+     "cagr": 4.11,
+     "dd": 14.81,
+     "calmar": 0.278,
+     "sharpe": 0.54
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 34.1,
+     "cagr": 5.09,
+     "dd": 10.54,
+     "calmar": 0.483,
+     "sharpe": 0.645
+    }
+   }
+  },
+  "rsi2_below_10_x2": {
+   "nombre": "rsi2_below_10_x2",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 195,
+    "avg_cash_exposure": 0.872,
+    "por_activo": {
+     "SPY": {
+      "trades": 195,
+      "calmar": 0.147,
+      "dd": 29.68,
+      "cagr": 4.36
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.147,
+     "dd": 29.68,
+     "cagr": 4.36
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 63.5,
+    "cagr": 7.38,
+    "dd": 17.6,
+    "calmar": 0.419,
+    "sharpe": 0.602
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1314,
+     0.1055
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 33.3,
+     "cagr": 5.92,
+     "dd": 29.68,
+     "calmar": 0.2,
+     "sharpe": 0.446
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 13.2,
+     "cagr": 2.51,
+     "dd": 25.41,
+     "calmar": 0.099,
+     "sharpe": 0.248
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 45.8,
+     "cagr": 6.59,
+     "dd": 14.78,
+     "calmar": 0.446,
+     "sharpe": 0.589
+    }
+   }
+  },
+  "rsi2_below_10_all4": {
+   "nombre": "rsi2_below_10_all4",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 809,
+    "avg_cash_exposure": 0.862,
+    "por_activo": {
+     "SPY": {
+      "trades": 195,
+      "calmar": 0.15,
+      "dd": 14.99,
+      "cagr": 2.25
+     },
+     "QQQ": {
+      "trades": 208,
+      "calmar": 0.205,
+      "dd": 14.02,
+      "cagr": 2.87
+     },
+     "DIA": {
+      "trades": 212,
+      "calmar": 0.117,
+      "dd": 13.2,
+      "cagr": 1.54
+     },
+     "IWM": {
+      "trades": 194,
+      "calmar": 0.129,
+      "dd": 20.32,
+      "cagr": 2.62
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.205,
+     "dd": 14.02,
+     "cagr": 2.87
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 26.3,
+    "cagr": 3.44,
+    "dd": 8.93,
+    "calmar": 0.385,
+    "sharpe": 0.617
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1636,
+     0.0517
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 15.8,
+     "cagr": 2.97,
+     "dd": 15.47,
+     "calmar": 0.192,
+     "sharpe": 0.453
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 0.4,
+     "cagr": 0.08,
+     "dd": 13.53,
+     "calmar": 0.006,
+     "sharpe": 0.044
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 25.9,
+     "cagr": 3.98,
+     "dd": 5.04,
+     "calmar": 0.79,
+     "sharpe": 0.802
+    }
+   }
+  },
+  "dip_3down_atr2sl": {
+   "nombre": "dip_3down_atr2sl",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 228,
+    "avg_cash_exposure": 0.883,
+    "por_activo": {
+     "SPY": {
+      "trades": 228,
+      "calmar": 0.129,
+      "dd": 14.22,
+      "cagr": 1.84
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.129,
+     "dd": 14.22,
+     "cagr": 1.84
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 19.6,
+    "cagr": 2.62,
+    "dd": 6.5,
+    "calmar": 0.403,
+    "sharpe": 0.542
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1719,
+     0.0491
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 11.8,
+     "cagr": 2.26,
+     "dd": 7.45,
+     "calmar": 0.303,
+     "sharpe": 0.498
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 5.3,
+     "cagr": 1.04,
+     "dd": 14.22,
+     "calmar": 0.073,
+     "sharpe": 0.209
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 15.2,
+     "cagr": 2.43,
+     "dd": 5.64,
+     "calmar": 0.43,
+     "sharpe": 0.547
+    }
+   }
+  },
+  "rsi2_below_10_volsl3x": {
+   "nombre": "rsi2_below_10_volsl3x",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 237,
+    "avg_cash_exposure": 0.885,
+    "por_activo": {
+     "SPY": {
+      "trades": 237,
+      "calmar": 0.067,
+      "dd": 17.21,
+      "cagr": 1.15
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.067,
+     "dd": 17.21,
+     "cagr": 1.15
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 5.1,
+    "cagr": 0.72,
+    "dd": 12.79,
+    "calmar": 0.057,
+    "sharpe": 0.164
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.19,
+     0.0276
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 23.2,
+     "cagr": 4.27,
+     "dd": 5.52,
+     "calmar": 0.775,
+     "sharpe": 0.863
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -3.3,
+     "cagr": -0.66,
+     "dd": 17.21,
+     "calmar": -0.038,
+     "sharpe": -0.092
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 5.5,
+     "cagr": 0.91,
+     "dd": 12.79,
+     "calmar": 0.071,
+     "sharpe": 0.207
+    }
+   }
+  },
+  "gapdown_2pct_nofilter_tp_sl": {
+   "nombre": "gapdown_2pct_nofilter_tp_sl",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 70,
+    "avg_cash_exposure": 0.989,
+    "por_activo": {
+     "SPY": {
+      "trades": 70,
+      "calmar": -0.041,
+      "dd": 28.78,
+      "cagr": -1.19
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": -0.041,
+     "dd": 28.78,
+     "cagr": -1.19
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": -9.1,
+    "cagr": -1.37,
+    "dd": 10.7,
+    "calmar": -0.128,
+    "sharpe": -0.691
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.2154,
+     0.0053
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -1.0,
+     "cagr": -0.21,
+     "dd": 3.26,
+     "calmar": -0.064,
+     "sharpe": -0.142
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -9.2,
+     "cagr": -1.92,
+     "dd": 9.23,
+     "calmar": -0.208,
+     "sharpe": -1.021
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": -2.0,
+     "cagr": -0.35,
+     "dd": 4.63,
+     "calmar": -0.075,
+     "sharpe": -0.243
+    }
+   }
+  },
+  "dip_2down_hold3": {
+   "nombre": "dip_2down_hold3",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 483,
+    "avg_cash_exposure": 0.715,
+    "por_activo": {
+     "SPY": {
+      "trades": 483,
+      "calmar": -0.0,
+      "dd": 28.82,
+      "cagr": -0.01
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": -0.0,
+     "dd": 28.82,
+     "cagr": -0.01
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 7.9,
+    "cagr": 1.1,
+    "dd": 14.82,
+    "calmar": 0.075,
+    "sharpe": 0.174
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1803,
+     0.0278
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -7.3,
+     "cagr": -1.51,
+     "dd": 14.73,
+     "calmar": -0.102,
+     "sharpe": -0.142
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -7.6,
+     "cagr": -1.57,
+     "dd": 22.09,
+     "calmar": -0.071,
+     "sharpe": -0.147
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 19.6,
+     "cagr": 3.08,
+     "dd": 14.46,
+     "calmar": 0.213,
+     "sharpe": 0.416
+    }
+   }
+  },
+  "dip_3down_exit_sma50": {
+   "nombre": "dip_3down_exit_sma50",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 140,
+    "avg_cash_exposure": 0.679,
+    "por_activo": {
+     "SPY": {
+      "trades": 140,
+      "calmar": 0.107,
+      "dd": 18.26,
+      "cagr": 1.96
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.107,
+     "dd": 18.26,
+     "cagr": 1.96
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 36.0,
+    "cagr": 4.55,
+    "dd": 11.31,
+    "calmar": 0.403,
+    "sharpe": 0.581
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1554,
+     0.0665
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -6.6,
+     "cagr": -1.36,
+     "dd": 14.87,
+     "calmar": -0.092,
+     "sharpe": -0.156
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 4.5,
+     "cagr": 0.88,
+     "dd": 15.02,
+     "calmar": 0.059,
+     "sharpe": 0.153
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 33.9,
+     "cagr": 5.07,
+     "dd": 9.08,
+     "calmar": 0.559,
+     "sharpe": 0.692
+    }
+   }
+  },
+  "deep_dip_below200_exit50": {
+   "nombre": "deep_dip_below200_exit50",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 67,
+    "avg_cash_exposure": 0.878,
+    "por_activo": {
+     "SPY": {
+      "trades": 67,
+      "calmar": 0.004,
+      "dd": 48.5,
+      "cagr": 0.19
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.004,
+     "dd": 48.5,
+     "cagr": 0.19
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 25.1,
+    "cagr": 3.3,
+    "dd": 22.25,
+    "calmar": 0.148,
+    "sharpe": 0.325
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.152,
+     0.0451
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 7.0,
+     "cagr": 1.36,
+     "dd": 9.59,
+     "calmar": 0.142,
+     "sharpe": 0.216
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 14.7,
+     "cagr": 2.79,
+     "dd": 22.25,
+     "calmar": 0.125,
+     "sharpe": 0.287
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 22.6,
+     "cagr": 3.51,
+     "dd": 12.16,
+     "calmar": 0.288,
+     "sharpe": 0.456
+    }
+   }
+  },
+  "rsi2_all4_sl3_tp6": {
+   "nombre": "rsi2_all4_sl3_tp6",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 736,
+    "avg_cash_exposure": 0.54,
+    "por_activo": {
+     "SPY": {
+      "trades": 160,
+      "calmar": 0.455,
+      "dd": 14.1,
+      "cagr": 6.42
+     },
+     "QQQ": {
+      "trades": 209,
+      "calmar": 0.223,
+      "dd": 26.97,
+      "cagr": 6.0
+     },
+     "DIA": {
+      "trades": 162,
+      "calmar": 0.146,
+      "dd": 20.92,
+      "cagr": 3.05
+     },
+     "IWM": {
+      "trades": 205,
+      "calmar": 0.068,
+      "dd": 27.56,
+      "cagr": 1.88
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.455,
+     "dd": 14.1,
+     "cagr": 6.42
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 54.3,
+    "cagr": 6.48,
+    "dd": 11.91,
+    "calmar": 0.544,
+    "sharpe": 0.739
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1136,
+     0.0731
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 27.8,
+     "cagr": 5.03,
+     "dd": 10.75,
+     "calmar": 0.468,
+     "sharpe": 0.574
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 43.3,
+     "cagr": 7.46,
+     "dd": 13.43,
+     "calmar": 0.556,
+     "sharpe": 0.866
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 40.2,
+     "cagr": 5.88,
+     "dd": 11.45,
+     "calmar": 0.514,
+     "sharpe": 0.697
+    }
+   }
+  },
+  "momentum_4up_qqq_exit20": {
+   "nombre": "momentum_4up_qqq_exit20",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 146,
+    "avg_cash_exposure": 0.638,
+    "por_activo": {
+     "QQQ": {
+      "trades": 146,
+      "calmar": 0.101,
+      "dd": 22.21,
+      "cagr": 2.25
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.101,
+     "dd": 22.21,
+     "cagr": 2.25
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 53.0,
+    "cagr": 6.35,
+    "dd": 16.73,
+    "calmar": 0.38,
+    "sharpe": 0.618
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1402,
+     0.0888
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -4.8,
+     "cagr": -0.98,
+     "dd": 17.57,
+     "calmar": -0.056,
+     "sharpe": -0.08
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 43.1,
+     "cagr": 7.44,
+     "dd": 16.73,
+     "calmar": 0.444,
+     "sharpe": 0.75
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 30.4,
+     "cagr": 4.59,
+     "dd": 12.19,
+     "calmar": 0.377,
+     "sharpe": 0.53
+    }
+   }
+  },
+  "rsi14_below_20_exit5": {
+   "nombre": "rsi14_below_20_exit5",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 7,
+    "avg_cash_exposure": 0.997,
+    "por_activo": {
+     "SPY": {
+      "trades": 7,
+      "calmar": 0.225,
+      "dd": 4.42,
+      "cagr": 0.99
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.225,
+     "dd": 4.42,
+     "cagr": 0.99
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 3.7,
+    "cagr": 0.52,
+    "dd": 0.0,
+    "calmar": null,
+    "sharpe": 0.389
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.2023,
+     0.0395
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 5.2,
+     "cagr": 1.02,
+     "dd": 4.42,
+     "calmar": 0.232,
+     "sharpe": 0.264
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 7.8,
+     "cagr": 1.51,
+     "dd": 1.52,
+     "calmar": 0.997,
+     "sharpe": 0.553
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 0.0,
+     "cagr": 0.0,
+     "dd": 0.0,
+     "calmar": null,
+     "sharpe": null
+    }
+   }
+  },
+  "sma100_pullback_3down": {
+   "nombre": "sma100_pullback_3down",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 199,
+    "avg_cash_exposure": 0.884,
+    "por_activo": {
+     "SPY": {
+      "trades": 199,
+      "calmar": 0.202,
+      "dd": 12.95,
+      "cagr": 2.62
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.202,
+     "dd": 12.95,
+     "cagr": 2.62
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 42.8,
+    "cagr": 5.29,
+    "dd": 8.59,
+    "calmar": 0.616,
+    "sharpe": 0.976
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.152,
+     0.0778
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 12.2,
+     "cagr": 2.32,
+     "dd": 5.79,
+     "calmar": 0.402,
+     "sharpe": 0.51
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 7.2,
+     "cagr": 1.41,
+     "dd": 12.07,
+     "calmar": 0.117,
+     "sharpe": 0.255
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 42.3,
+     "cagr": 6.16,
+     "dd": 3.18,
+     "calmar": 1.937,
+     "sharpe": 1.337
+    }
+   }
+  },
+  "rsi2_below_20_fastexit": {
+   "nombre": "rsi2_below_20_fastexit",
+   "fuente": "catalog.py",
+   "tipo": "engine",
+   "stats": {
+    "trades": 224,
+    "avg_cash_exposure": 0.914,
+    "por_activo": {
+     "SPY": {
+      "trades": 224,
+      "calmar": 0.052,
+      "dd": 12.42,
+      "cagr": 0.65
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.052,
+     "dd": 12.42,
+     "cagr": 0.65
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 16.7,
+    "cagr": 2.26,
+    "dd": 3.11,
+    "calmar": 0.728,
+    "sharpe": 0.628
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1755,
+     0.0431
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -2.0,
+     "cagr": -0.41,
+     "dd": 8.68,
+     "calmar": -0.047,
+     "sharpe": -0.093
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -0.4,
+     "cagr": -0.07,
+     "dd": 8.26,
+     "calmar": -0.009,
+     "sharpe": -0.017
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 13.0,
+     "cagr": 2.1,
+     "dd": 3.11,
+     "calmar": 0.675,
+     "sharpe": 0.569
+    }
+   }
+  },
+  "ibs_buy02_exit08_notrend": {
+   "nombre": "ibs_buy02_exit08_notrend",
+   "fuente": "catalog.py(kind_bb2)",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 6442,
+    "avg_cash_exposure": 0.529,
+    "por_activo": {
+     "SPY": {
+      "trades": 688,
+      "calmar": 0.207,
+      "dd": 28.97,
+      "cagr": 6.01
+     },
+     "QQQ": {
+      "trades": 690,
+      "calmar": 0.13,
+      "dd": 54.52,
+      "cagr": 7.09
+     },
+     "DIA": {
+      "trades": 681,
+      "calmar": 0.163,
+      "dd": 32.47,
+      "cagr": 5.31
+     },
+     "IWM": {
+      "trades": 718,
+      "calmar": 0.154,
+      "dd": 31.36,
+      "cagr": 4.83
+     },
+     "EFA": {
+      "trades": 649,
+      "calmar": 0.02,
+      "dd": 43.07,
+      "cagr": 0.85
+     },
+     "EEM": {
+      "trades": 661,
+      "calmar": 0.157,
+      "dd": 35.78,
+      "cagr": 5.6
+     },
+     "IEF": {
+      "trades": 647,
+      "calmar": -0.012,
+      "dd": 22.3,
+      "cagr": -0.26
+     },
+     "TLT": {
+      "trades": 646,
+      "calmar": 0.038,
+      "dd": 31.0,
+      "cagr": 1.19
+     },
+     "GLD": {
+      "trades": 474,
+      "calmar": 0.052,
+      "dd": 38.56,
+      "cagr": 1.99
+     },
+     "VNQ": {
+      "trades": 588,
+      "calmar": 0.224,
+      "dd": 31.81,
+      "cagr": 7.14
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "VNQ",
+     "calmar": 0.224,
+     "dd": 31.81,
+     "cagr": 7.14
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 41.5,
+    "cagr": 5.16,
+    "dd": 11.08,
+    "calmar": 0.465,
+    "sharpe": 0.634
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1199,
+     0.043
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 14.0,
+     "cagr": 2.66,
+     "dd": 11.22,
+     "calmar": 0.237,
+     "sharpe": 0.433
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 28.0,
+     "cagr": 5.06,
+     "dd": 14.51,
+     "calmar": 0.349,
+     "sharpe": 0.743
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 19.9,
+     "cagr": 3.12,
+     "dd": 10.71,
+     "calmar": 0.292,
+     "sharpe": 0.432
+    }
+   }
+  },
+  "willr90_exit_sma10": {
+   "nombre": "willr90_exit_sma10",
+   "fuente": "catalog.py(kind_bb2)",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 1097,
+    "avg_cash_exposure": 0.871,
+    "por_activo": {
+     "SPY": {
+      "trades": 117,
+      "calmar": 0.097,
+      "dd": 30.81,
+      "cagr": 3.0
+     },
+     "QQQ": {
+      "trades": 116,
+      "calmar": 0.361,
+      "dd": 13.23,
+      "cagr": 4.78
+     },
+     "DIA": {
+      "trades": 126,
+      "calmar": 0.055,
+      "dd": 33.55,
+      "cagr": 1.85
+     },
+     "IWM": {
+      "trades": 118,
+      "calmar": 0.054,
+      "dd": 39.79,
+      "cagr": 2.16
+     },
+     "EFA": {
+      "trades": 114,
+      "calmar": 0.249,
+      "dd": 15.39,
+      "cagr": 3.84
+     },
+     "EEM": {
+      "trades": 99,
+      "calmar": 0.247,
+      "dd": 18.59,
+      "cagr": 4.6
+     },
+     "IEF": {
+      "trades": 124,
+      "calmar": 0.054,
+      "dd": 5.65,
+      "cagr": 0.3
+     },
+     "TLT": {
+      "trades": 100,
+      "calmar": 0.059,
+      "dd": 16.74,
+      "cagr": 0.99
+     },
+     "GLD": {
+      "trades": 91,
+      "calmar": 0.078,
+      "dd": 20.0,
+      "cagr": 1.56
+     },
+     "VNQ": {
+      "trades": 92,
+      "calmar": 0.068,
+      "dd": 18.07,
+      "cagr": 1.23
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.361,
+     "dd": 13.23,
+     "cagr": 4.78
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 20.9,
+    "cagr": 2.79,
+    "dd": 11.1,
+    "calmar": 0.251,
+    "sharpe": 0.62
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1656,
+     0.0336
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 11.8,
+     "cagr": 2.26,
+     "dd": 6.03,
+     "calmar": 0.374,
+     "sharpe": 0.622
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 10.2,
+     "cagr": 1.96,
+     "dd": 10.88,
+     "calmar": 0.18,
+     "sharpe": 0.423
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 22.2,
+     "cagr": 3.45,
+     "dd": 3.78,
+     "calmar": 0.912,
+     "sharpe": 0.984
+    }
+   }
+  },
+  "willr5_90_exit_sma5": {
+   "nombre": "willr5_90_exit_sma5",
+   "fuente": "catalog.py(kind_bb2)",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 3377,
+    "avg_cash_exposure": 0.734,
+    "por_activo": {
+     "SPY": {
+      "trades": 346,
+      "calmar": 0.197,
+      "dd": 25.03,
+      "cagr": 4.93
+     },
+     "QQQ": {
+      "trades": 341,
+      "calmar": 0.331,
+      "dd": 22.82,
+      "cagr": 7.56
+     },
+     "DIA": {
+      "trades": 346,
+      "calmar": 0.158,
+      "dd": 28.6,
+      "cagr": 4.53
+     },
+     "IWM": {
+      "trades": 365,
+      "calmar": 0.157,
+      "dd": 30.6,
+      "cagr": 4.82
+     },
+     "EFA": {
+      "trades": 329,
+      "calmar": 0.058,
+      "dd": 31.35,
+      "cagr": 1.83
+     },
+     "EEM": {
+      "trades": 340,
+      "calmar": 0.165,
+      "dd": 28.41,
+      "cagr": 4.69
+     },
+     "IEF": {
+      "trades": 373,
+      "calmar": -0.008,
+      "dd": 22.11,
+      "cagr": -0.18
+     },
+     "TLT": {
+      "trades": 376,
+      "calmar": 0.06,
+      "dd": 19.98,
+      "cagr": 1.2
+     },
+     "GLD": {
+      "trades": 265,
+      "calmar": 0.018,
+      "dd": 30.19,
+      "cagr": 0.54
+     },
+     "VNQ": {
+      "trades": 296,
+      "calmar": 0.129,
+      "dd": 36.1,
+      "cagr": 4.64
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.331,
+     "dd": 22.82,
+     "cagr": 7.56
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 14.2,
+    "cagr": 1.94,
+    "dd": 17.7,
+    "calmar": 0.11,
+    "sharpe": 0.274
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1598,
+     0.0154
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 16.3,
+     "cagr": 3.07,
+     "dd": 12.36,
+     "calmar": 0.248,
+     "sharpe": 0.496
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 10.5,
+     "cagr": 2.02,
+     "dd": 18.34,
+     "calmar": 0.11,
+     "sharpe": 0.287
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 11.1,
+     "cagr": 1.8,
+     "dd": 13.04,
+     "calmar": 0.138,
+     "sharpe": 0.307
+    }
+   }
+  },
+  "cmo_neg40_exit_pos_trend": {
+   "nombre": "cmo_neg40_exit_pos_trend",
+   "fuente": "catalog.py(kind_bb2)",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 829,
+    "avg_cash_exposure": 0.799,
+    "por_activo": {
+     "SPY": {
+      "trades": 81,
+      "calmar": 0.046,
+      "dd": 46.12,
+      "cagr": 2.12
+     },
+     "QQQ": {
+      "trades": 79,
+      "calmar": 0.023,
+      "dd": 64.28,
+      "cagr": 1.51
+     },
+     "DIA": {
+      "trades": 87,
+      "calmar": 0.067,
+      "dd": 31.67,
+      "cagr": 2.13
+     },
+     "IWM": {
+      "trades": 89,
+      "calmar": 0.065,
+      "dd": 35.93,
+      "cagr": 2.32
+     },
+     "EFA": {
+      "trades": 83,
+      "calmar": 0.058,
+      "dd": 29.18,
+      "cagr": 1.69
+     },
+     "EEM": {
+      "trades": 74,
+      "calmar": 0.019,
+      "dd": 39.12,
+      "cagr": 0.73
+     },
+     "IEF": {
+      "trades": 88,
+      "calmar": -0.011,
+      "dd": 13.72,
+      "cagr": -0.15
+     },
+     "TLT": {
+      "trades": 90,
+      "calmar": -0.003,
+      "dd": 25.68,
+      "cagr": -0.09
+     },
+     "GLD": {
+      "trades": 87,
+      "calmar": 0.27,
+      "dd": 13.93,
+      "cagr": 3.76
+     },
+     "VNQ": {
+      "trades": 71,
+      "calmar": 0.096,
+      "dd": 39.17,
+      "cagr": 3.77
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "GLD",
+     "calmar": 0.27,
+     "dd": 13.93,
+     "cagr": 3.76
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 11.9,
+    "cagr": 1.64,
+    "dd": 21.08,
+    "calmar": 0.078,
+    "sharpe": 0.223
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1622,
+     0.0112
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 22.4,
+     "cagr": 4.14,
+     "dd": 6.49,
+     "calmar": 0.638,
+     "sharpe": 0.704
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 11.5,
+     "cagr": 2.21,
+     "dd": 21.87,
+     "calmar": 0.101,
+     "sharpe": 0.278
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 15.7,
+     "cagr": 2.51,
+     "dd": 10.46,
+     "calmar": 0.24,
+     "sharpe": 0.405
+    }
+   }
+  },
+  "bb20_2_exit_mid": {
+   "nombre": "bb20_2_exit_mid",
+   "fuente": "catalog.py(kind_bb2)",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 1086,
+    "avg_cash_exposure": 0.762,
+    "por_activo": {
+     "SPY": {
+      "trades": 123,
+      "calmar": 0.074,
+      "dd": 40.27,
+      "cagr": 2.99
+     },
+     "QQQ": {
+      "trades": 118,
+      "calmar": 0.062,
+      "dd": 50.81,
+      "cagr": 3.14
+     },
+     "DIA": {
+      "trades": 120,
+      "calmar": 0.063,
+      "dd": 33.55,
+      "cagr": 2.11
+     },
+     "IWM": {
+      "trades": 122,
+      "calmar": 0.031,
+      "dd": 47.32,
+      "cagr": 1.45
+     },
+     "EFA": {
+      "trades": 114,
+      "calmar": 0.024,
+      "dd": 45.14,
+      "cagr": 1.11
+     },
+     "EEM": {
+      "trades": 103,
+      "calmar": 0.013,
+      "dd": 52.42,
+      "cagr": 0.68
+     },
+     "IEF": {
+      "trades": 93,
+      "calmar": -0.006,
+      "dd": 15.8,
+      "cagr": -0.09
+     },
+     "TLT": {
+      "trades": 95,
+      "calmar": 0.004,
+      "dd": 25.31,
+      "cagr": 0.1
+     },
+     "GLD": {
+      "trades": 94,
+      "calmar": 0.195,
+      "dd": 18.37,
+      "cagr": 3.59
+     },
+     "VNQ": {
+      "trades": 104,
+      "calmar": 0.147,
+      "dd": 41.75,
+      "cagr": 6.12
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "GLD",
+     "calmar": 0.195,
+     "dd": 18.37,
+     "cagr": 3.59
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 14.2,
+    "cagr": 1.94,
+    "dd": 20.69,
+    "calmar": 0.094,
+    "sharpe": 0.249
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1593,
+     0.0131
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 21.5,
+     "cagr": 3.98,
+     "dd": 9.37,
+     "calmar": 0.425,
+     "sharpe": 0.583
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 16.3,
+     "cagr": 3.08,
+     "dd": 21.58,
+     "calmar": 0.143,
+     "sharpe": 0.355
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 18.5,
+     "cagr": 2.92,
+     "dd": 8.47,
+     "calmar": 0.344,
+     "sharpe": 0.431
+    }
+   }
+  },
+  "bb20_2_trend_exit_mid": {
+   "nombre": "bb20_2_trend_exit_mid",
+   "fuente": "catalog.py(kind_bb2)",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 614,
+    "avg_cash_exposure": 0.878,
+    "por_activo": {
+     "SPY": {
+      "trades": 77,
+      "calmar": 0.087,
+      "dd": 29.01,
+      "cagr": 2.52
+     },
+     "QQQ": {
+      "trades": 74,
+      "calmar": 0.118,
+      "dd": 22.42,
+      "cagr": 2.65
+     },
+     "DIA": {
+      "trades": 79,
+      "calmar": 0.054,
+      "dd": 33.55,
+      "cagr": 1.8
+     },
+     "IWM": {
+      "trades": 75,
+      "calmar": 0.021,
+      "dd": 39.74,
+      "cagr": 0.83
+     },
+     "EFA": {
+      "trades": 66,
+      "calmar": 0.151,
+      "dd": 19.83,
+      "cagr": 3.0
+     },
+     "EEM": {
+      "trades": 54,
+      "calmar": 0.008,
+      "dd": 33.57,
+      "cagr": 0.28
+     },
+     "IEF": {
+      "trades": 53,
+      "calmar": 0.01,
+      "dd": 7.75,
+      "cagr": 0.08
+     },
+     "TLT": {
+      "trades": 39,
+      "calmar": 0.044,
+      "dd": 14.45,
+      "cagr": 0.63
+     },
+     "GLD": {
+      "trades": 44,
+      "calmar": 0.487,
+      "dd": 7.4,
+      "cagr": 3.61
+     },
+     "VNQ": {
+      "trades": 53,
+      "calmar": 0.183,
+      "dd": 16.41,
+      "cagr": 3.0
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "GLD",
+     "calmar": 0.487,
+     "dd": 7.4,
+     "cagr": 3.61
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 11.5,
+    "cagr": 1.59,
+    "dd": 14.34,
+    "calmar": 0.111,
+    "sharpe": 0.298
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1719,
+     0.0196
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 11.4,
+     "cagr": 2.18,
+     "dd": 5.68,
+     "calmar": 0.383,
+     "sharpe": 0.535
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 14.6,
+     "cagr": 2.76,
+     "dd": 15.01,
+     "calmar": 0.184,
+     "sharpe": 0.43
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 12.2,
+     "cagr": 1.97,
+     "dd": 4.74,
+     "calmar": 0.416,
+     "sharpe": 0.559
+    }
+   }
+  },
+  "bb20_2_trend_exit_upper": {
+   "nombre": "bb20_2_trend_exit_upper",
+   "fuente": "catalog.py(kind_bb2)",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 468,
+    "avg_cash_exposure": 0.665,
+    "por_activo": {
+     "SPY": {
+      "trades": 57,
+      "calmar": 0.267,
+      "dd": 28.83,
+      "cagr": 7.7
+     },
+     "QQQ": {
+      "trades": 51,
+      "calmar": 0.22,
+      "dd": 32.65,
+      "cagr": 7.18
+     },
+     "DIA": {
+      "trades": 61,
+      "calmar": 0.15,
+      "dd": 36.7,
+      "cagr": 5.52
+     },
+     "IWM": {
+      "trades": 56,
+      "calmar": 0.107,
+      "dd": 42.84,
+      "cagr": 4.58
+     },
+     "EFA": {
+      "trades": 47,
+      "calmar": 0.097,
+      "dd": 34.91,
+      "cagr": 3.37
+     },
+     "EEM": {
+      "trades": 43,
+      "calmar": 0.066,
+      "dd": 51.97,
+      "cagr": 3.45
+     },
+     "IEF": {
+      "trades": 42,
+      "calmar": 0.01,
+      "dd": 15.74,
+      "cagr": 0.15
+     },
+     "TLT": {
+      "trades": 33,
+      "calmar": -0.033,
+      "dd": 35.58,
+      "cagr": -1.19
+     },
+     "GLD": {
+      "trades": 35,
+      "calmar": 0.251,
+      "dd": 18.16,
+      "cagr": 4.55
+     },
+     "VNQ": {
+      "trades": 43,
+      "calmar": 0.196,
+      "dd": 24.3,
+      "cagr": 4.76
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.267,
+     "dd": 28.83,
+     "cagr": 7.7
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 34.7,
+    "cagr": 4.41,
+    "dd": 18.72,
+    "calmar": 0.235,
+    "sharpe": 0.534
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1245,
+     0.0274
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 26.7,
+     "cagr": 4.86,
+     "dd": 7.57,
+     "calmar": 0.641,
+     "sharpe": 0.714
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 29.1,
+     "cagr": 5.24,
+     "dd": 20.85,
+     "calmar": 0.251,
+     "sharpe": 0.575
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 28.8,
+     "cagr": 4.38,
+     "dd": 13.94,
+     "calmar": 0.314,
+     "sharpe": 0.656
+    }
+   }
+  },
+  "ibs_buy01_exit07": {
+   "nombre": "ibs_buy01_exit07",
+   "fuente": "bb_extra2.py",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 3811,
+    "avg_cash_exposure": 0.778,
+    "por_activo": {
+     "SPY": {
+      "trades": 410,
+      "calmar": 0.13,
+      "dd": 13.69,
+      "cagr": 1.79
+     },
+     "QQQ": {
+      "trades": 409,
+      "calmar": 0.194,
+      "dd": 16.96,
+      "cagr": 3.28
+     },
+     "DIA": {
+      "trades": 434,
+      "calmar": 0.065,
+      "dd": 19.03,
+      "cagr": 1.23
+     },
+     "IWM": {
+      "trades": 404,
+      "calmar": 0.004,
+      "dd": 21.43,
+      "cagr": 0.09
+     },
+     "EFA": {
+      "trades": 376,
+      "calmar": 0.037,
+      "dd": 20.82,
+      "cagr": 0.77
+     },
+     "EEM": {
+      "trades": 356,
+      "calmar": 0.004,
+      "dd": 32.67,
+      "cagr": 0.13
+     },
+     "IEF": {
+      "trades": 425,
+      "calmar": -0.007,
+      "dd": 15.96,
+      "cagr": -0.11
+     },
+     "TLT": {
+      "trades": 364,
+      "calmar": 0.02,
+      "dd": 22.2,
+      "cagr": 0.44
+     },
+     "GLD": {
+      "trades": 301,
+      "calmar": 0.038,
+      "dd": 24.53,
+      "cagr": 0.94
+     },
+     "VNQ": {
+      "trades": 332,
+      "calmar": -0.053,
+      "dd": 33.37,
+      "cagr": -1.77
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.194,
+     "dd": 16.96,
+     "cagr": 3.28
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 15.1,
+    "cagr": 2.06,
+    "dd": 4.68,
+    "calmar": 0.44,
+    "sharpe": 0.525
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1759,
+     0.0352
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -0.5,
+     "cagr": -0.1,
+     "dd": 6.52,
+     "calmar": -0.016,
+     "sharpe": -0.013
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 14.8,
+     "cagr": 2.79,
+     "dd": 4.72,
+     "calmar": 0.591,
+     "sharpe": 0.795
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 6.5,
+     "cagr": 1.07,
+     "dd": 4.65,
+     "calmar": 0.23,
+     "sharpe": 0.296
+    }
+   }
+  },
+  "willr80_exit_sma5": {
+   "nombre": "willr80_exit_sma5",
+   "fuente": "bb_extra2.py",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 1798,
+    "avg_cash_exposure": 0.863,
+    "por_activo": {
+     "SPY": {
+      "trades": 193,
+      "calmar": 0.166,
+      "dd": 16.49,
+      "cagr": 2.74
+     },
+     "QQQ": {
+      "trades": 200,
+      "calmar": 0.391,
+      "dd": 12.59,
+      "cagr": 4.92
+     },
+     "DIA": {
+      "trades": 195,
+      "calmar": 0.088,
+      "dd": 15.59,
+      "cagr": 1.37
+     },
+     "IWM": {
+      "trades": 185,
+      "calmar": 0.083,
+      "dd": 20.26,
+      "cagr": 1.68
+     },
+     "EFA": {
+      "trades": 182,
+      "calmar": 0.198,
+      "dd": 12.19,
+      "cagr": 2.41
+     },
+     "EEM": {
+      "trades": 174,
+      "calmar": 0.125,
+      "dd": 19.19,
+      "cagr": 2.39
+     },
+     "IEF": {
+      "trades": 191,
+      "calmar": -0.012,
+      "dd": 8.47,
+      "cagr": -0.11
+     },
+     "TLT": {
+      "trades": 170,
+      "calmar": 0.071,
+      "dd": 13.77,
+      "cagr": 0.97
+     },
+     "GLD": {
+      "trades": 164,
+      "calmar": 0.099,
+      "dd": 20.65,
+      "cagr": 2.05
+     },
+     "VNQ": {
+      "trades": 144,
+      "calmar": -0.011,
+      "dd": 30.01,
+      "cagr": -0.33
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.391,
+     "dd": 12.59,
+     "cagr": 4.92
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 21.2,
+    "cagr": 2.82,
+    "dd": 4.89,
+    "calmar": 0.577,
+    "sharpe": 0.757
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1767,
+     0.0487
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 7.8,
+     "cagr": 1.51,
+     "dd": 8.5,
+     "calmar": 0.178,
+     "sharpe": 0.39
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 6.7,
+     "cagr": 1.3,
+     "dd": 6.51,
+     "calmar": 0.2,
+     "sharpe": 0.356
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 17.2,
+     "cagr": 2.73,
+     "dd": 3.78,
+     "calmar": 0.722,
+     "sharpe": 0.78
+    }
+   }
+  },
+  "cmo_neg60_exit_pos": {
+   "nombre": "cmo_neg60_exit_pos",
+   "fuente": "bb_extra2.py",
+   "tipo": "bb2",
+   "stats": {
+    "trades": 302,
+    "avg_cash_exposure": 0.92,
+    "por_activo": {
+     "SPY": {
+      "trades": 27,
+      "calmar": 0.038,
+      "dd": 28.32,
+      "cagr": 1.08
+     },
+     "QQQ": {
+      "trades": 27,
+      "calmar": 0.026,
+      "dd": 45.25,
+      "cagr": 1.17
+     },
+     "DIA": {
+      "trades": 35,
+      "calmar": 0.074,
+      "dd": 31.08,
+      "cagr": 2.29
+     },
+     "IWM": {
+      "trades": 30,
+      "calmar": 0.005,
+      "dd": 35.71,
+      "cagr": 0.19
+     },
+     "EFA": {
+      "trades": 31,
+      "calmar": 0.026,
+      "dd": 27.8,
+      "cagr": 0.72
+     },
+     "EEM": {
+      "trades": 29,
+      "calmar": 0.116,
+      "dd": 15.17,
+      "cagr": 1.76
+     },
+     "IEF": {
+      "trades": 30,
+      "calmar": -0.038,
+      "dd": 14.47,
+      "cagr": -0.55
+     },
+     "TLT": {
+      "trades": 29,
+      "calmar": -0.012,
+      "dd": 27.42,
+      "cagr": -0.34
+     },
+     "GLD": {
+      "trades": 39,
+      "calmar": 0.305,
+      "dd": 11.1,
+      "cagr": 3.39
+     },
+     "VNQ": {
+      "trades": 25,
+      "calmar": 0.049,
+      "dd": 33.39,
+      "cagr": 1.63
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "GLD",
+     "calmar": 0.305,
+     "dd": 11.1,
+     "cagr": 3.39
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 6.9,
+    "cagr": 0.96,
+    "dd": 12.46,
+    "calmar": 0.077,
+    "sharpe": 0.202
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1767,
+     0.016
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 10.2,
+     "cagr": 1.96,
+     "dd": 4.23,
+     "calmar": 0.462,
+     "sharpe": 0.504
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 3.0,
+     "cagr": 0.6,
+     "dd": 13.19,
+     "calmar": 0.045,
+     "sharpe": 0.136
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 10.6,
+     "cagr": 1.72,
+     "dd": 8.86,
+     "calmar": 0.194,
+     "sharpe": 0.414
+    }
+   }
+  },
+  "spec::QS SPY 3-down-1-day-hold": {
+   "nombre": "spec::QS SPY 3-down-1-day-hold",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 414,
+    "avg_cash_exposure": 0.878,
+    "por_activo": {
+     "SPY": {
+      "trades": 414,
+      "calmar": -0.004,
+      "dd": 34.29,
+      "cagr": -0.14
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": -0.004,
+     "dd": 34.29,
+     "cagr": -0.14
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 3.3,
+    "cagr": 0.46,
+    "dd": 13.52,
+    "calmar": 0.034,
+    "sharpe": 0.098
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1855,
+     0.0272
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -9.9,
+     "cagr": -2.06,
+     "dd": 16.14,
+     "calmar": -0.128,
+     "sharpe": -0.274
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -13.1,
+     "cagr": -2.77,
+     "dd": 22.72,
+     "calmar": -0.122,
+     "sharpe": -0.419
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 17.7,
+     "cagr": 2.81,
+     "dd": 10.34,
+     "calmar": 0.271,
+     "sharpe": 0.398
+    }
+   }
+  },
+  "spec::QS RSI2-15 same-close hold1d": {
+   "nombre": "spec::QS RSI2-15 same-close hold1d",
+   "fuente": "queue.json",
+   "tipo": "excluida",
+   "motivo": "entrada same_close: no causal (pendiente de especificación)"
+  },
+  "spec::TurnaroundTue gap1 close-hold1d": {
+   "nombre": "spec::TurnaroundTue gap1 close-hold1d",
+   "fuente": "queue.json",
+   "tipo": "excluida",
+   "motivo": "entrada same_close: no causal (pendiente de especificación)"
+  },
+  "spec::QS buy-weakness 5day-low hold1d": {
+   "nombre": "spec::QS buy-weakness 5day-low hold1d",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 1029,
+    "avg_cash_exposure": 0.696,
+    "por_activo": {
+     "SPY": {
+      "trades": 1029,
+      "calmar": -0.006,
+      "dd": 40.74,
+      "cagr": -0.23
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": -0.006,
+     "dd": 40.74,
+     "cagr": -0.23
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 29.1,
+    "cagr": 3.76,
+    "dd": 14.95,
+    "calmar": 0.252,
+    "sharpe": 0.37
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1499,
+     0.054
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -9.0,
+     "cagr": -1.87,
+     "dd": 21.09,
+     "calmar": -0.088,
+     "sharpe": -0.161
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -4.7,
+     "cagr": -0.96,
+     "dd": 17.7,
+     "calmar": -0.054,
+     "sharpe": -0.027
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 27.1,
+     "cagr": 4.14,
+     "dd": 9.98,
+     "calmar": 0.415,
+     "sharpe": 0.459
+    }
+   }
+  },
+  "spec::IBS QQQ trend rp20 SMA200 hold3d": {
+   "nombre": "spec::IBS QQQ trend rp20 SMA200 hold3d",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 539,
+    "avg_cash_exposure": 0.682,
+    "por_activo": {
+     "QQQ": {
+      "trades": 539,
+      "calmar": 0.137,
+      "dd": 24.09,
+      "cagr": 3.3
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.137,
+     "dd": 24.09,
+     "cagr": 3.3
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 66.5,
+    "cagr": 7.66,
+    "dd": 19.33,
+    "calmar": 0.396,
+    "sharpe": 0.66
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1215,
+     0.1029
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -6.0,
+     "cagr": -1.23,
+     "dd": 23.97,
+     "calmar": -0.051,
+     "sharpe": -0.057
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 70.2,
+     "cagr": 11.23,
+     "dd": 13.79,
+     "calmar": 0.814,
+     "sharpe": 0.972
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 21.8,
+     "cagr": 3.4,
+     "dd": 19.33,
+     "calmar": 0.176,
+     "sharpe": 0.35
+    }
+   }
+  },
+  "spec::QS 5day-low SMA200 exit sma5": {
+   "nombre": "spec::QS 5day-low SMA200 exit sma5",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 434,
+    "avg_cash_exposure": 0.723,
+    "por_activo": {
+     "SPY": {
+      "trades": 434,
+      "calmar": 0.184,
+      "dd": 14.09,
+      "cagr": 2.59
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.184,
+     "dd": 14.09,
+     "cagr": 2.59
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 51.5,
+    "cagr": 6.2,
+    "dd": 8.64,
+    "calmar": 0.717,
+    "sharpe": 0.748
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1392,
+     0.0786
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 12.5,
+     "cagr": 2.38,
+     "dd": 14.09,
+     "calmar": 0.169,
+     "sharpe": 0.293
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 16.5,
+     "cagr": 3.1,
+     "dd": 14.06,
+     "calmar": 0.22,
+     "sharpe": 0.4
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 43.6,
+     "cagr": 6.32,
+     "dd": 8.64,
+     "calmar": 0.731,
+     "sharpe": 0.815
+    }
+   }
+  },
+  "spec::ReproQuant RSI2-10 SMA200 hold3d": {
+   "nombre": "spec::ReproQuant RSI2-10 SMA200 hold3d",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 210,
+    "avg_cash_exposure": 0.876,
+    "por_activo": {
+     "SPY": {
+      "trades": 210,
+      "calmar": 0.04,
+      "dd": 19.26,
+      "cagr": 0.77
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.04,
+     "dd": 19.26,
+     "cagr": 0.77
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 3.7,
+    "cagr": 0.53,
+    "dd": 12.0,
+    "calmar": 0.044,
+    "sharpe": 0.114
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1895,
+     0.0248
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 17.2,
+     "cagr": 3.22,
+     "dd": 7.69,
+     "calmar": 0.419,
+     "sharpe": 0.59
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -9.0,
+     "cagr": -1.87,
+     "dd": 19.26,
+     "calmar": -0.097,
+     "sharpe": -0.261
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 9.8,
+     "cagr": 1.6,
+     "dd": 12.0,
+     "calmar": 0.133,
+     "sharpe": 0.289
+    }
+   }
+  },
+  "spec::Cutler RSI3-10 QQQ exit sma5": {
+   "nombre": "spec::Cutler RSI3-10 QQQ exit sma5",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 448,
+    "avg_cash_exposure": 0.709,
+    "por_activo": {
+     "QQQ": {
+      "trades": 448,
+      "calmar": 0.35,
+      "dd": 28.17,
+      "cagr": 9.86
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.35,
+     "dd": 28.17,
+     "cagr": 9.86
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 84.2,
+    "cagr": 9.25,
+    "dd": 18.82,
+    "calmar": 0.491,
+    "sharpe": 0.652
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0978,
+     0.1113
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 72.9,
+     "cagr": 11.59,
+     "dd": 14.1,
+     "calmar": 0.822,
+     "sharpe": 1.104
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 5.1,
+     "cagr": 1.0,
+     "dd": 21.21,
+     "calmar": 0.047,
+     "sharpe": 0.142
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 94.2,
+     "cagr": 11.9,
+     "dd": 11.78,
+     "calmar": 1.01,
+     "sharpe": 0.903
+    }
+   }
+  },
+  "spec::WilliamsR5 QQQ low-close exit sma5": {
+   "nombre": "spec::WilliamsR5 QQQ low-close exit sma5",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 641,
+    "avg_cash_exposure": 0.568,
+    "por_activo": {
+     "QQQ": {
+      "trades": 641,
+      "calmar": 0.166,
+      "dd": 44.75,
+      "cagr": 7.45
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.166,
+     "dd": 44.75,
+     "cagr": 7.45
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 151.6,
+    "cagr": 14.29,
+    "dd": 17.05,
+    "calmar": 0.838,
+    "sharpe": 0.834
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0493,
+     0.1599
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 73.9,
+     "cagr": 11.73,
+     "dd": 14.81,
+     "calmar": 0.792,
+     "sharpe": 1.005
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 64.1,
+     "cagr": 10.42,
+     "dd": 17.05,
+     "calmar": 0.611,
+     "sharpe": 0.69
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 91.6,
+     "cagr": 11.64,
+     "dd": 14.44,
+     "calmar": 0.806,
+     "sharpe": 0.779
+    }
+   }
+  },
+  "spec::rsi2_tp6_sl3_lvl20": {
+   "nombre": "spec::rsi2_tp6_sl3_lvl20",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 1809,
+    "avg_cash_exposure": 0.301,
+    "por_activo": {
+     "SPY": {
+      "trades": 402,
+      "calmar": 0.083,
+      "dd": 62.39,
+      "cagr": 5.19
+     },
+     "QQQ": {
+      "trades": 538,
+      "calmar": 0.062,
+      "dd": 66.79,
+      "cagr": 4.15
+     },
+     "DIA": {
+      "trades": 385,
+      "calmar": 0.122,
+      "dd": 45.74,
+      "cagr": 5.57
+     },
+     "IWM": {
+      "trades": 484,
+      "calmar": 0.057,
+      "dd": 52.71,
+      "cagr": 3.03
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "DIA",
+     "calmar": 0.122,
+     "dd": 45.74,
+     "cagr": 5.57
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 95.4,
+    "cagr": 10.18,
+    "dd": 22.93,
+    "calmar": 0.444,
+    "sharpe": 0.77
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0452,
+     0.0784
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 60.1,
+     "cagr": 9.88,
+     "dd": 16.77,
+     "calmar": 0.589,
+     "sharpe": 0.821
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 70.2,
+     "cagr": 11.24,
+     "dd": 17.44,
+     "calmar": 0.644,
+     "sharpe": 0.951
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 59.2,
+     "cagr": 8.19,
+     "dd": 23.4,
+     "calmar": 0.35,
+     "sharpe": 0.644
+    }
+   }
+  },
+  "spec::rsi2_tp6_sl3_lvl15": {
+   "nombre": "spec::rsi2_tp6_sl3_lvl15",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 1635,
+    "avg_cash_exposure": 0.365,
+    "por_activo": {
+     "SPY": {
+      "trades": 366,
+      "calmar": 0.048,
+      "dd": 64.22,
+      "cagr": 3.1
+     },
+     "QQQ": {
+      "trades": 474,
+      "calmar": 0.041,
+      "dd": 67.08,
+      "cagr": 2.76
+     },
+     "DIA": {
+      "trades": 353,
+      "calmar": 0.166,
+      "dd": 39.04,
+      "cagr": 6.46
+     },
+     "IWM": {
+      "trades": 442,
+      "calmar": 0.066,
+      "dd": 48.08,
+      "cagr": 3.16
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "DIA",
+     "calmar": 0.166,
+     "dd": 39.04,
+     "cagr": 6.46
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 73.3,
+    "cagr": 8.28,
+    "dd": 25.92,
+    "calmar": 0.32,
+    "sharpe": 0.682
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0731,
+     0.0646
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 55.6,
+     "cagr": 9.26,
+     "dd": 16.08,
+     "calmar": 0.576,
+     "sharpe": 0.801
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 59.1,
+     "cagr": 9.74,
+     "dd": 18.3,
+     "calmar": 0.532,
+     "sharpe": 0.889
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 50.7,
+     "cagr": 7.19,
+     "dd": 25.7,
+     "calmar": 0.28,
+     "sharpe": 0.601
+    }
+   }
+  },
+  "spec::dip_2down_nosl_all4": {
+   "nombre": "spec::dip_2down_nosl_all4",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 2553,
+    "avg_cash_exposure": 0.541,
+    "por_activo": {
+     "SPY": {
+      "trades": 648,
+      "calmar": 0.19,
+      "dd": 32.06,
+      "cagr": 6.09
+     },
+     "QQQ": {
+      "trades": 633,
+      "calmar": 0.187,
+      "dd": 42.57,
+      "cagr": 7.95
+     },
+     "DIA": {
+      "trades": 626,
+      "calmar": 0.124,
+      "dd": 35.88,
+      "cagr": 4.45
+     },
+     "IWM": {
+      "trades": 646,
+      "calmar": 0.089,
+      "dd": 51.04,
+      "cagr": 4.56
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.19,
+     "dd": 32.06,
+     "cagr": 6.09
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 83.3,
+    "cagr": 9.17,
+    "dd": 26.14,
+    "calmar": 0.351,
+    "sharpe": 0.641
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0723,
+     0.0798
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 62.0,
+     "cagr": 10.14,
+     "dd": 16.01,
+     "calmar": 0.633,
+     "sharpe": 0.931
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 15.1,
+     "cagr": 2.86,
+     "dd": 30.06,
+     "calmar": 0.095,
+     "sharpe": 0.263
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 65.1,
+     "cagr": 8.86,
+     "dd": 17.56,
+     "calmar": 0.505,
+     "sharpe": 0.75
+    }
+   }
+  },
+  "spec::cutler_qqq_sl2_tp6": {
+   "nombre": "spec::cutler_qqq_sl2_tp6",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 529,
+    "avg_cash_exposure": 0.468,
+    "por_activo": {
+     "QQQ": {
+      "trades": 529,
+      "calmar": 0.101,
+      "dd": 47.29,
+      "cagr": 4.77
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.101,
+     "dd": 47.29,
+     "cagr": 4.77
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 61.8,
+    "cagr": 7.21,
+    "dd": 34.04,
+    "calmar": 0.212,
+    "sharpe": 0.545
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1163,
+     0.1013
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 56.1,
+     "cagr": 9.33,
+     "dd": 18.22,
+     "calmar": 0.512,
+     "sharpe": 0.738
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 64.3,
+     "cagr": 10.45,
+     "dd": 13.15,
+     "calmar": 0.795,
+     "sharpe": 0.903
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 34.0,
+     "cagr": 5.08,
+     "dd": 34.04,
+     "calmar": 0.149,
+     "sharpe": 0.4
+    }
+   }
+  },
+  "spec::cutler_qqq_sl3_tp8": {
+   "nombre": "spec::cutler_qqq_sl3_tp8",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 417,
+    "avg_cash_exposure": 0.416,
+    "por_activo": {
+     "QQQ": {
+      "trades": 417,
+      "calmar": 0.07,
+      "dd": 59.29,
+      "cagr": 4.13
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.07,
+     "dd": 59.29,
+     "cagr": 4.13
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 109.0,
+    "cagr": 11.26,
+    "dd": 25.71,
+    "calmar": 0.438,
+    "sharpe": 0.7
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.085,
+     0.1548
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 53.7,
+     "cagr": 9.0,
+     "dd": 18.08,
+     "calmar": 0.498,
+     "sharpe": 0.675
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 45.3,
+     "cagr": 7.77,
+     "dd": 20.4,
+     "calmar": 0.381,
+     "sharpe": 0.618
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 68.6,
+     "cagr": 9.25,
+     "dd": 25.71,
+     "calmar": 0.36,
+     "sharpe": 0.583
+    }
+   }
+  },
+  "spec::cutler_all4_exitsma5": {
+   "nombre": "spec::cutler_all4_exitsma5",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 1750,
+    "avg_cash_exposure": 0.711,
+    "por_activo": {
+     "SPY": {
+      "trades": 444,
+      "calmar": 0.121,
+      "dd": 35.82,
+      "cagr": 4.33
+     },
+     "QQQ": {
+      "trades": 448,
+      "calmar": 0.35,
+      "dd": 28.17,
+      "cagr": 9.86
+     },
+     "DIA": {
+      "trades": 431,
+      "calmar": 0.049,
+      "dd": 37.48,
+      "cagr": 1.84
+     },
+     "IWM": {
+      "trades": 427,
+      "calmar": 0.11,
+      "dd": 37.71,
+      "cagr": 4.16
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.35,
+     "dd": 28.17,
+     "cagr": 9.86
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 50.0,
+    "cagr": 6.05,
+    "dd": 26.72,
+    "calmar": 0.226,
+    "sharpe": 0.517
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1153,
+     0.0651
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 40.0,
+     "cagr": 6.98,
+     "dd": 16.08,
+     "calmar": 0.434,
+     "sharpe": 0.777
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": -3.4,
+     "cagr": -0.68,
+     "dd": 31.7,
+     "calmar": -0.022,
+     "sharpe": 0.015
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 55.4,
+     "cagr": 7.75,
+     "dd": 7.69,
+     "calmar": 1.008,
+     "sharpe": 0.822
+    }
+   }
+  },
+  "spec::cutler_qqq_exitsma5_sl3": {
+   "nombre": "spec::cutler_qqq_exitsma5_sl3",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 569,
+    "avg_cash_exposure": 0.731,
+    "por_activo": {
+     "QQQ": {
+      "trades": 569,
+      "calmar": 0.062,
+      "dd": 46.39,
+      "cagr": 2.87
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "QQQ",
+     "calmar": 0.062,
+     "dd": 46.39,
+     "cagr": 2.87
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 14.2,
+    "cagr": 1.94,
+    "dd": 15.71,
+    "calmar": 0.124,
+    "sharpe": 0.219
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.173,
+     0.0418
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 44.1,
+     "cagr": 7.59,
+     "dd": 12.06,
+     "calmar": 0.629,
+     "sharpe": 0.831
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 6.3,
+     "cagr": 1.22,
+     "dd": 12.42,
+     "calmar": 0.099,
+     "sharpe": 0.175
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 17.1,
+     "cagr": 2.72,
+     "dd": 15.71,
+     "calmar": 0.173,
+     "sharpe": 0.278
+    }
+   }
+  },
+  "spec::rsi2_lvl15_tp8_sl3_hold30": {
+   "nombre": "spec::rsi2_lvl15_tp8_sl3_hold30",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 1409,
+    "avg_cash_exposure": 0.282,
+    "por_activo": {
+     "SPY": {
+      "trades": 310,
+      "calmar": 0.08,
+      "dd": 58.14,
+      "cagr": 4.63
+     },
+     "QQQ": {
+      "trades": 420,
+      "calmar": 0.069,
+      "dd": 75.1,
+      "cagr": 5.19
+     },
+     "DIA": {
+      "trades": 294,
+      "calmar": 0.126,
+      "dd": 42.38,
+      "cagr": 5.36
+     },
+     "IWM": {
+      "trades": 385,
+      "calmar": 0.099,
+      "dd": 47.06,
+      "cagr": 4.68
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "DIA",
+     "calmar": 0.126,
+     "dd": 42.38,
+     "cagr": 5.36
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 83.0,
+    "cagr": 9.14,
+    "dd": 25.6,
+    "calmar": 0.357,
+    "sharpe": 0.698
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0528,
+     0.0699
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 68.5,
+     "cagr": 11.01,
+     "dd": 15.39,
+     "calmar": 0.715,
+     "sharpe": 0.877
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 73.0,
+     "cagr": 11.59,
+     "dd": 19.03,
+     "calmar": 0.609,
+     "sharpe": 0.973
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 60.9,
+     "cagr": 8.38,
+     "dd": 25.28,
+     "calmar": 0.332,
+     "sharpe": 0.648
+    }
+   }
+  },
+  "www.reddit.com/r/algotrading/comments/1fm5lfj/backtest_results_for_connors_rsi2_strategy/": {
+   "nombre": "www.reddit.com/r/algotrading/comments/1fm5lfj/backtest_results_for_connors_rsi2_strategy/",
+   "fuente": "queue.json",
+   "tipo": "engine",
+   "stats": {
+    "trades": 100,
+    "avg_cash_exposure": 0.936,
+    "por_activo": {
+     "SPY": {
+      "trades": 100,
+      "calmar": 0.089,
+      "dd": 15.72,
+      "cagr": 1.4
+     }
+    },
+    "mejor_sleeve": {
+     "sym": "SPY",
+     "calmar": 0.089,
+     "dd": 15.72,
+     "cagr": 1.4
+    }
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 18.4,
+    "cagr": 2.48,
+    "dd": 8.83,
+    "calmar": 0.281,
+    "sharpe": 0.486
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1703,
+     0.05
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -0.1,
+     "cagr": -0.03,
+     "dd": 15.72,
+     "calmar": -0.002,
+     "sharpe": 0.028
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 3.3,
+     "cagr": 0.66,
+     "dd": 10.79,
+     "calmar": 0.061,
+     "sharpe": 0.14
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 16.3,
+     "cagr": 2.59,
+     "dd": 6.51,
+     "calmar": 0.398,
+     "sharpe": 0.576
+    }
+   }
+  },
+  "piloto::gc10x200_spy_deathcross@SPY": {
+   "nombre": "piloto::gc10x200_spy_deathcross@SPY",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": 86.6,
+    "cagr": 9.45,
+    "dd": 20.61,
+    "calmar": 0.458,
+    "sharpe": 0.737
+   },
+   "stats": {
+    "trades": 14,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@QQQ": {
+   "nombre": "piloto::gc10x200_spy_deathcross@QQQ",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": 159.0,
+    "cagr": 14.77,
+    "dd": 29.89,
+    "calmar": 0.494,
+    "sharpe": 0.819
+   },
+   "stats": {
+    "trades": 10,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@DIA": {
+   "nombre": "piloto::gc10x200_spy_deathcross@DIA",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": 28.6,
+    "cagr": 3.71,
+    "dd": 20.73,
+    "calmar": 0.179,
+    "sharpe": 0.355
+   },
+   "stats": {
+    "trades": 28,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@IWM": {
+   "nombre": "piloto::gc10x200_spy_deathcross@IWM",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": 57.4,
+    "cagr": 6.78,
+    "dd": 22.83,
+    "calmar": 0.297,
+    "sharpe": 0.472
+   },
+   "stats": {
+    "trades": 18,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@EFA": {
+   "nombre": "piloto::gc10x200_spy_deathcross@EFA",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": 44.5,
+    "cagr": 5.47,
+    "dd": 19.8,
+    "calmar": 0.277,
+    "sharpe": 0.476
+   },
+   "stats": {
+    "trades": 16,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@EEM": {
+   "nombre": "piloto::gc10x200_spy_deathcross@EEM",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": 53.3,
+    "cagr": 6.38,
+    "dd": 20.12,
+    "calmar": 0.317,
+    "sharpe": 0.479
+   },
+   "stats": {
+    "trades": 24,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@IEF": {
+   "nombre": "piloto::gc10x200_spy_deathcross@IEF",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": -0.7,
+    "cagr": -0.1,
+    "dd": 17.12,
+    "calmar": -0.006,
+    "sharpe": 0.003
+   },
+   "stats": {
+    "trades": 18,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@TLT": {
+   "nombre": "piloto::gc10x200_spy_deathcross@TLT",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": -22.7,
+    "cagr": -3.66,
+    "dd": 38.86,
+    "calmar": -0.094,
+    "sharpe": -0.295
+   },
+   "stats": {
+    "trades": 32,
+    "avg_exposure": null
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@GLD": {
+   "nombre": "piloto::gc10x200_spy_deathcross@GLD",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": 124.2,
+    "cagr": 12.39,
+    "dd": 29.21,
+    "calmar": 0.424,
+    "sharpe": 0.791
+   },
+   "stats": {
+    "trades": 22,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::gc10x200_spy_deathcross@VNQ": {
+   "nombre": "piloto::gc10x200_spy_deathcross@VNQ",
+   "fuente": "lab/registry.py (tendencia, cruce por activo)",
+   "tipo": "lab_sleeve",
+   "u10_comun": {
+    "n": 1741,
+    "total": -12.6,
+    "cagr": -1.93,
+    "dd": 33.33,
+    "calmar": -0.058,
+    "sharpe": -0.096
+   },
+   "stats": {
+    "trades": 29,
+    "avg_exposure": null
+   },
+   "elegible_ranking": false,
+   "bootstrap_vs_pasiva": {
+    "error": "sleeve de un activo: calendario distinto al pasivo u10"
+   },
+   "walkforward_warmup": {}
+  },
+  "piloto::dual_momentum_126": {
+   "nombre": "piloto::dual_momentum_126",
+   "fuente": "lab/registry.py (rotación, universo=SPY,QQQ,DIA,IWM)",
+   "tipo": "lab",
+   "stats": {
+    "trades": 47,
+    "avg_exposure": 0.879
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 175.8,
+    "cagr": 15.81,
+    "dd": 28.56,
+    "calmar": 0.554,
+    "sharpe": 0.781
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.0419,
+     0.1815
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": 67.9,
+     "cagr": 10.93,
+     "dd": 18.48,
+     "calmar": 0.592,
+     "sharpe": 0.745
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 121.5,
+     "cagr": 17.25,
+     "dd": 28.56,
+     "calmar": 0.604,
+     "sharpe": 0.862
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 89.5,
+     "cagr": 11.43,
+     "dd": 26.45,
+     "calmar": 0.432,
+     "sharpe": 0.645
+    }
+   }
+  },
+  "piloto::dual_momentum_126_ampliado": {
+   "nombre": "piloto::dual_momentum_126_ampliado",
+   "fuente": "lab/registry.py (rotación, universo=SPY,QQQ,DIA,IWM,EFA,EEM,IEF,TLT,GLD,VNQ)",
+   "tipo": "lab",
+   "stats": {
+    "trades": 71,
+    "avg_exposure": 0.952
+   },
+   "u10_comun": {
+    "n": 1741,
+    "total": 46.0,
+    "cagr": 5.63,
+    "dd": 36.09,
+    "calmar": 0.156,
+    "sharpe": 0.354
+   },
+   "elegible_ranking": true,
+   "bootstrap_vs_pasiva": {
+    "ci": [
+     -0.1327,
+     0.0891
+    ],
+    "significativo": false
+   },
+   "walkforward_warmup": {
+    "W1 2011-2015": {
+     "n": 1258,
+     "total": -22.7,
+     "cagr": -5.02,
+     "dd": 33.08,
+     "calmar": -0.152,
+     "sharpe": -0.199
+    },
+    "W2 2016-2020": {
+     "n": 1259,
+     "total": 100.5,
+     "cagr": 14.93,
+     "dd": 28.56,
+     "calmar": 0.523,
+     "sharpe": 0.787
+    },
+    "W3 2021-2026": {
+     "n": 1488,
+     "total": 28.1,
+     "cagr": 4.28,
+     "dd": 36.09,
+     "calmar": 0.119,
+     "sharpe": 0.289
+    }
+   }
+  }
+ },
+ "_pasivo_dates": 1741
+}

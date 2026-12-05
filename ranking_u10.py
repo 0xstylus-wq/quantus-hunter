@@ -26,8 +26,9 @@ Diseño y convenciones declaradas:
   * Regla de elegibilidad al ranking principal: n >= 30 trades y dd > 0. Por debajo, fila
     separada "evidencia insuficiente" (mismo criterio que se aplicó al gc10x200 con n=24).
 
-Salida: cache/ranking_u10_2026-12-05.json + RANKING_U10_2026-12-05.md.
-No modifica artefactos publicados. Uso: python3 ranking_u10.py
+Salida por defecto: cache/ranking_u10_2026-12-05.json (histórico, ventana común desde 2004).
+La variante reciente usa --start 2020-01-02 y conserva la historia anterior sólo como warm-up.
+No modifica artefactos publicados. Uso: python3 ranking_u10.py [--start YYYY-MM-DD]
 """
 import json
 import math
@@ -301,12 +302,14 @@ def _bootstrap(port, passive):
         return dict(error=str(e))
 
 
-def main():
+def main(start_override=None):
     snap, manifest = canonical_snapshot()
     print(f"Snapshot canónico: {snap.name[:16]}… through {manifest['through']}")
     data = load_data(snap)
-    start = common_start(data)
-    print(f"Ventana común u10 desde {start} (primer día con los 10 listados)\n")
+    start = common_start(data) if start_override is None else start_override
+    # La historia previa a `start` se conserva en memoria sólo como warm-up causal para
+    # indicadores. Las métricas de la cartera y del benchmark empiezan en `start`.
+    print(f"Ventana evaluada u10 desde {start} (historia anterior: sólo warm-up)\n")
 
     # Canasta pasiva eq-peso de referencia (benchmark del bootstrap y del ranking).
     passive_book = book_curve(data, dict(kind="passive"), start=start)
@@ -386,9 +389,15 @@ def main():
             f"lab/registry.py ({fam}, universo={','.join(syms)})", passive=passive_book)
         print(f"  piloto: {pname}")
 
-    OUT_JSON.write_text(json.dumps(results, indent=1, ensure_ascii=False, default=str))
-    print(f"\nEscrito {OUT_JSON.relative_to(BASE)} con {len(results['estrategias'])} estrategias")
+    out_json = OUT_JSON if start_override is None else BASE / "cache" / f"ranking_u10_desde_{start_override}.json"
+    out_json.write_text(json.dumps(results, indent=1, ensure_ascii=False, default=str))
+    print(f"\nEscrito {out_json.relative_to(BASE)} con {len(results['estrategias'])} estrategias")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Torneo u10 por Calmar neto; --start fija la ventana evaluada y conserva historia anterior sólo como warm-up.")
+    parser.add_argument("--start", help="fecha inicial de evaluación (YYYY-MM-DD); ejemplo: 2020-01-02")
+    args = parser.parse_args()
+    main(args.start)
