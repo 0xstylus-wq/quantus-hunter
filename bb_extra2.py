@@ -80,7 +80,16 @@ def _sma(v, n):
 
 
 def run_bb_kind(rows, buy_sig_fn, exit_fn):
-    """buy_sig_fn(i)->bool en cierre i; entrada open i+1. exit_fn(j, closes)->bool => salida open j+1 (o close j si último)."""
+    """buy_sig_fn(i)->bool en cierre i; entrada open i+1. exit_fn(j, closes)->bool => salida open j (o close final).
+
+    FIX P0-1 2026-12-05: el drawdown se mide mark-to-market diario sobre la curva de
+    equity completa (engine._mtm_drawdown), no solo en las fronteras de trade. Antes este
+    runner reportaba dd de frontera y sus filas del leaderboard quedaban infladas respecto
+    del engine corregido. Se conservan las claves históricas y se agregan:
+      dd_exit_only -> convención vieja (comparabilidad con artefactos publicados)
+      trades       -> con entry_i/exit_i/px_in para reconstruir la curva diaria
+    """
+    from engine import _mtm_drawdown
     closes = [r['c'] for r in rows]
     trades = []
     i = 30
@@ -94,21 +103,56 @@ def run_bb_kind(rows, buy_sig_fn, exit_fn):
                 if j > e and exit_fn(j-1, closes):
                     exit_px, exit_i = rows[j]['o'], j; break
                 j += 1
+            reason = 'EXIT' if exit_px is not None else 'OPEN'
             if exit_px is None:
                 exit_px, exit_i = rows[-1]['c'], len(rows)-1
             gross = (exit_px/px_in - 1)*100
             net = ((exit_px*(1-COMMISSION))/(px_in/(1-COMMISSION)) - 1)*100
-            trades.append(dict(entry=rows[e]['date'], exit=rows[exit_i]['date'], gross=gross, net=net))
+            trades.append(dict(entry=rows[e]['date'], exit=rows[exit_i]['date'], gross=gross, net=net,
+                               entry_i=e, exit_i=exit_i, px_in=px_in, reason=reason))
             i = exit_i + 1
         else:
             i += 1
     wins = [t for t in trades if t['gross'] > 0]
-    eqg = eqn = peak = 1.0; dd = 0.0
+    eqg = eqn = peak = 1.0; dd_exit_only = 0.0
     for t in trades:
         eqg *= (1+t['gross']/100); eqn *= (1+t['net']/100)
-        peak = max(peak, eqn); dd = max(dd, (peak-eqn)/peak*100)
+        peak = max(peak, eqn); dd_exit_only = max(dd_exit_only, (peak-eqn)/peak*100)
+    dd_mtm, eq_n = _mtm_drawdown(rows, trades, 1, COMMISSION)
     return dict(n=len(trades), wr=round(100.0*len(wins)/len(trades), 1) if trades else None,
-                gross=round((eqg-1)*100, 1), net=round((eqn-1)*100, 1), dd=round(dd, 1))
+                gross=round((eqg-1)*100, 1), net=round((eqn-1)*100, 1), dd=round(dd_mtm, 1),
+                dd_exit_only=round(dd_exit_only, 2), eq_final=eq_n, trades=trades)
+
+
+def daily_equity(rows, trades):
+    """Curva de equity neta diaria (mark-to-market al cierre, comisión en la salida).
+
+    Misma convención que engine._mtm_drawdown —la comisión se aplica a cada marca mientras
+    la posición está abierta— pero expone la curva completa para que el ranking u10 construya
+    carteras diarias comparables entre runners. Fuera de posición el patrimonio queda en
+    efectivo y no rinde (convención del motor; ver P1-2).
+    """
+    n = len(rows)
+    eq = [None] * n          # None = barra sin marcar todavía (fuera de posición)
+    level = 1.0
+    for t in trades:
+        entry_equity = level
+        for i in range(t['entry_i'], t['exit_i'] + 1):
+            if i == t['exit_i']:
+                value = entry_equity * (1 + t['net'] / 100)
+            else:
+                ratio = rows[i]['c'] / t['px_in']
+                value = entry_equity * ratio * (1 - COMMISSION)
+            eq[i] = value
+        level = entry_equity * (1 + t['net'] / 100)
+    # Barras sin marcar: antes de la primera entrada y entre trades, al nivel vigente.
+    carried = 1.0
+    for i in range(n):
+        if eq[i] is None:
+            eq[i] = carried
+        else:
+            carried = eq[i]
+    return eq
 
 
 def make_fns(spec):
