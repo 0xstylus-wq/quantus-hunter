@@ -27,9 +27,10 @@ def _run_one(spec):
     except Exception as e:
         return {"name": spec["name"], "fam": spec.get("fam"), "side": "short",
                 "error": str(e)[:120], "agg": None}
+    from mine_specs import signature
     agg = agg_geo(per_sym)
     return {"name": spec["name"], "fam": spec.get("fam"), "side": "short",
-            "setup_tag": spec.get("setup_tag"), "exit_fam": spec.get("exit_fam"),
+            "firma": signature(spec), "setup_tag": spec.get("setup_tag"), "exit_fam": spec.get("exit_fam"),
             "per_sym": per_sym, "agg": agg}
 
 

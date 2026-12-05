@@ -53,12 +53,10 @@ trades_qqq, _ = run_trades_detailed(spec_sl, DATA)
 # con gap-fill el net cayo de +125.7 a ~+110.7 (verificado a mano). OJO auditor A: esta spec
 # del test es la variante WILDER; la fila 'cutler_qqq_exitsma5_sl3' del leaderboard usa RSI Cutler
 # autentico y da +55.0 post-gap-fix — los numeros de este comentario corresponden a la version wilder.
-net_qqq = None
-prod = 1.0
-for t in trades_qqq['QQQ']:
-    prod *= (1 + t['net']/100)
-net_qqq = (prod - 1) * 100
-check("gap-fill penaliza la estrategia con SL", net_qqq < 125, f"net={net_qqq:.1f} (esperado ~110)")
+gaps = [t for t in trades_qqq['QQQ'] if t['reason']=='SL'
+        and DATA['QQQ'][t['exit_i']]['o'] < t['px_in']*.97]
+check("stop atravesado ejecuta al open", bool(gaps) and all(
+    t['px_out'] == DATA['QQQ'][t['exit_i']]['o'] for t in gaps))
 
 print("=== 4. comision ida y vuelta ===")
 # net = (exit*(1-c))/(px_in/(1-c)) - 1 -> con c=0.0005 son 10bps por trade ida+vuelta.

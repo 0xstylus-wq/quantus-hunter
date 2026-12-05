@@ -1,5 +1,8 @@
 # Síntesis Final del Mining Exhaustivo — ¿Algo bate a SPY/QQQ? (2026-12-04)
 
+> **Resultados históricos.** Las cifras publicadas preceden a la corrección del motor y del proceso de selección. Requieren un nuevo cálculo antes de usarse para clasificar estrategias.
+
+
 ## La pregunta
 
 > ¿Encontramos una estrategia que bata al SPY/QQQ en Calmar/Sharpe, con shorts separados y leverage máx x2?

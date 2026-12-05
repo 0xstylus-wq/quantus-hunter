@@ -1,5 +1,8 @@
 # Evaluación de Pendientes — Estrategias 1 y 2 + Queue completo (2026-12-05)
 
+> **Resultados históricos.** Las cifras publicadas preceden a la corrección del motor y del proceso de selección. Requieren un nuevo cálculo antes de usarse para clasificar estrategias.
+
+
 ## Resumen ejecutivo
 
 Se evaluaron las **2 estrategias pendientes del diseño factorías** (vol_target_core y

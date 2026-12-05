@@ -1,0 +1,91 @@
+{
+  "borrow_spread_bps": 100,
+  "files": {
+    "DFF.csv": "ae0fa1d3f18503d2e125e472d8744312301f0477667396daba446006760b2cfd",
+    "DIA.csv": "f57ad643a989f249f1ace048ffd68c9510ed6a171e6cff06a4b6870eb83fc2c2",
+    "DIA.events.json": "d35eb2a94b33df974b975ddfdfda6613d07300331a7e83f76ed7ada99d385100",
+    "EEM.csv": "48280b101e52d34e39170c43b7df2bea075bfeea62a9ed52d16376c3cb173541",
+    "EEM.events.json": "3009576cb4f3d98df0947c902633db409ad0710572d58762bb34c2db3e5297e9",
+    "EFA.csv": "6370d65f2ece2b3dbd87acb6a50fffd4feb003f9a3bbcaca24f1c422515bd179",
+    "EFA.events.json": "053c2506ae70cf25fa3a7b479f455a89af7bb434e46c2b45ea41e3e8e12481c8",
+    "GLD.csv": "c64e5d2fac887d87e23129a7c6f824e55bc744bb4025f1b015935150d2273a30",
+    "GLD.events.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "IEF.csv": "cb17085a7deb1ce2a61cd22317562e3b4567f1f8d3bcd9e3553c0bb75df1783c",
+    "IEF.events.json": "f5fe7d363a793694ccf52534923ab0f2b6a0a58709687fcb6e29d1b7738bca36",
+    "IWM.csv": "21210413cfdc48f55eb7ccee6156a2943dc19167e5c4e5848ad250f11e8462b8",
+    "IWM.events.json": "7579eae947074f02c1b03a5dcc7c1707cdacd959adaeaee8f562649cfecd248d",
+    "QQQ.csv": "4274ac30afced7515fc15d51b0cf8cf2aa788d0c7a5748d75fc6cf0052fe676e",
+    "QQQ.events.json": "ca2b9014d0ae5ce16b205f317a3a6b2a0f9a7ef5cf2c5d2fc471510c26e0687b",
+    "SPY.csv": "6ae60f720cf7e66f9b75a3656e46d3e996f81a841e96c9223ab74bdec5d9a4b0",
+    "SPY.events.json": "bb775a1e07a57bb7646f2f9bf44df80482c7a11d947778252213af130c050318",
+    "TLT.csv": "f8ee2e07300c574f2a37efa5a2e4a88f9d8105e273d3a9e295002f1453e056a8",
+    "TLT.events.json": "f9337ad779e8fb17dd0cc44a6681652455be9eebdd3a35420c0650fb4387970c",
+    "VNQ.csv": "91f1c3140a784a419f7b01dff0ee3208206a3e032d39f8c1ab1534d813b05a5c",
+    "VNQ.events.json": "0d76a3dd352791c95abec78dd306fc5e3229df543c14740f1acdb37b4641e593"
+  },
+  "rate_series": "DFF",
+  "rate_source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF&cosd=1999-12-15",
+  "symbols": {
+    "DIA": {
+      "bars": 6772,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/DIA?period1=946684800",
+      "start": "2000-01-03"
+    },
+    "EEM": {
+      "bars": 5950,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/EEM?period1=946684800",
+      "start": "2003-04-14"
+    },
+    "EFA": {
+      "bars": 6356,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=946684800",
+      "start": "2001-08-27"
+    },
+    "GLD": {
+      "bars": 5546,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=946684800",
+      "start": "2004-11-18"
+    },
+    "IEF": {
+      "bars": 6128,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=946684800",
+      "start": "2002-07-30"
+    },
+    "IWM": {
+      "bars": 6671,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=946684800",
+      "start": "2000-05-26"
+    },
+    "QQQ": {
+      "bars": 6772,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=946684800",
+      "start": "2000-01-03"
+    },
+    "SPY": {
+      "bars": 6772,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=946684800",
+      "start": "2000-01-03"
+    },
+    "TLT": {
+      "bars": 6128,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=946684800",
+      "start": "2002-07-30"
+    },
+    "VNQ": {
+      "bars": 5582,
+      "end": "2026-12-04",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/VNQ?period1=946684800",
+      "start": "2004-09-29"
+    }
+  },
+  "through": "2026-12-04"
+}
